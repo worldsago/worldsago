@@ -175,7 +175,7 @@ nav .app:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 28px;
+  gap: 8px 20px;
   padding-top: 20px;
 }
 .brand {
@@ -193,9 +193,9 @@ nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 26px;
+  gap: 4px 20px;
   margin-left: auto;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
 }
 nav a,
@@ -683,4 +683,77 @@ nav .app {
 .entry li p {
   margin-bottom: 12px;
   text-align: center;
+}
+
+/* The manual */
+.camera {
+  padding: 32px 0 24px;
+}
+.camera h2,
+.steps h2 {
+  margin-bottom: 16px;
+  font-size: clamp(34px, 4vw, 52px);
+}
+.camera table {
+  width: 100%;
+  margin-top: 28px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.camera th,
+.camera td {
+  padding: 14px 20px 14px 0;
+  border-bottom: 1px solid rgb(36 18 10 / 35%);
+}
+.steps ol {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 8vw, 96px);
+  padding-block: 56px 40px;
+  list-style: none;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+  gap: 28px 64px;
+  align-items: center;
+}
+.steps p + p {
+  margin-top: 16px;
+}
+.steps p {
+  max-width: 34em;
+}
+.steps img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+/* On a phone each way to move the camera is a small list of its own. */
+@media (max-width: 700px) {
+  .camera thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .camera tr,
+  .camera tbody th,
+  .camera td {
+    display: block;
+  }
+  .camera tbody th {
+    padding-bottom: 4px;
+    border: 0;
+  }
+  .camera td {
+    padding: 2px 0;
+    border: 0;
+  }
+  .camera td:last-child {
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgb(36 18 10 / 35%);
+  }
+  .camera td::before {
+    content: attr(data-with) ': ';
+  }
 }

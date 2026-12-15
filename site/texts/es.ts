@@ -9,6 +9,7 @@ export const texts: SiteTexts = {
     home: 'Viaje en el tiempo',
     animals: 'Animales',
     myths: 'Mitos y cuestionario',
+    guide: 'Instrucciones',
   },
   open: 'Abrir la aplicación',
   language: 'Idioma',
@@ -80,6 +81,78 @@ export const texts: SiteTexts = {
     wrong: 'No es correcto.',
     nextQuestion: 'Siguiente pregunta',
     closing: 'Ahora míralos en movimiento. En la aplicación puedes decirles qué hacer.',
+  },
+  guide: {
+    title: 'Cómo usar la aplicación',
+    heading: 'Cómo usar la aplicación',
+    lead: 'La aplicación funciona en el navegador, en el ordenador y en el teléfono. No hay que instalar nada ni crear una cuenta. La primera carga puede tardar un momento, porque el navegador descarga los modelos de los animales.',
+    camera: {
+      title: 'Mira a tu alrededor',
+      text: 'Puedes girar, acercar y mover la vista.',
+      does: 'Qué quieres hacer',
+      mouse: 'Ratón',
+      touch: 'Dedos',
+      keys: 'Teclado',
+      moves: [
+        ['Girar la vista', 'arrastra con el botón izquierdo', 'arrastra con un dedo', 'flechas'],
+        ['Acercar o alejar', 'gira la rueda', 'separa o junta dos dedos', 'más y menos'],
+        ['Mover la vista', 'arrastra con el botón derecho', 'arrastra con dos dedos', '–'],
+      ],
+    },
+    steps: (app) => [
+      {
+        title: 'Elige un animal',
+        text: [
+          `Haz clic en un animal y aparecerán botones a su alrededor. Con «${app.ring.observe}», la cámara lo sigue. Los botones verdes le dicen qué hacer, por ejemplo «${app.behaviour.command.drink}» o «${app.behaviour.command.rest}».`,
+          `¿No ves el animal que buscas? Abre la pestaña «${app.animals.title}» en el borde izquierdo y elígelo de la lista. La cámara lo encontrará.`,
+        ],
+        picture: 'animal',
+        alt: 'Un triceratops con los botones de acciones a su alrededor',
+      },
+      {
+        title: 'Descubre más sobre él',
+        text: [
+          `El botón «${app.ring.details}» abre un panel con el animal de cerca. Puedes girarlo y hacer clic en las partes de su cuerpo: la cabeza, las patas, la cola. Más abajo están su tamaño, su masa, su dieta y un mito con lo que dice la ciencia.`,
+          `Los datos indican hasta qué punto son seguros: «${app.confidence.ok.short}», «${app.confidence.mid.short}» o «${app.confidence.hyp.short}».`,
+        ],
+        picture: 'panel',
+        alt: 'El panel con el modelo del triceratops y la lista de partes del cuerpo',
+      },
+      {
+        title: 'Viaja a otra época',
+        text: [
+          `Haz clic en el logo, en la esquina superior izquierda. Elige un lugar o ajusta el tiempo en el eje y pulsa «${app.time.go}». Debajo de la fecha se ve qué animales vivían entonces.`,
+          `En el mismo menú están «${app.learn.guide}», que habla del lugar en el que estás, y «${app.learn.quiz}».`,
+        ],
+        picture: 'menu',
+        alt: 'El menú bajo el logo: el eje del tiempo, la guía y el cuestionario',
+      },
+      {
+        title: 'Cambia la hora y el tiempo',
+        text: [
+          `Haz clic en la hora, en la esquina superior derecha. Puedes hacer que sea de noche o provocar una tormenta o niebla. Si activas «${app.sky.flows}», las horas pasan solas.`,
+        ],
+        picture: 'sky',
+        alt: 'El control de la hora del día y los botones del tiempo',
+      },
+      {
+        title: 'Ajusta la aplicación',
+        text: [
+          `Los ajustes están en la esquina inferior izquierda. «${app.settings.human}» pone a una persona junto al animal elegido, para ver lo grande que era. «${app.settings.labels}» muestra u oculta los nombres sobre los animales. Aquí también se cambia el idioma.`,
+          `El navegador recuerda el idioma, la calidad de imagen y las etiquetas para la próxima vez.`,
+        ],
+        picture: 'settings',
+        alt: 'Los ajustes: vista, calidad de imagen e idioma',
+      },
+      {
+        title: 'Si algo no funciona',
+        text: [
+          `¿La imagen va a tirones? Elige en los ajustes una calidad de imagen más baja: «${app.quality.medium}» o «${app.quality.low}».`,
+          `¿La escena no se carga? Comprueba la conexión a internet y actualiza el navegador. Tiene que ser compatible con WebGL, es decir, con gráficos 3D.`,
+        ],
+      },
+    ],
+    closing: 'Eso es todo lo que necesitas. El resto lo descubrirás haciendo clic.',
   },
   missing: { heading: 'Esta página no existe', back: 'Vuelve a la página principal' },
   credits: {

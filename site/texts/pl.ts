@@ -1,9 +1,28 @@
+import type { Texts } from '@/i18n/texts.pl';
+
+/** A way to move the camera: what it does, and how with a mouse, with fingers and with the keys. */
+export type Move = [does: string, mouse: string, touch: string, keys: string];
+
+/** A part of the manual; `picture` names the picture of the application beside it. */
+export interface Step {
+  title: string;
+  text: string[];
+  picture?: 'animal' | 'panel' | 'menu' | 'sky' | 'settings';
+  alt?: string;
+}
+
 /** What the site itself says, in Polish. What it tells of the animals is the application's. */
 export const texts = {
   title: 'Worlds Ago: podróż w czasie',
   description:
     'Kiedy żyły dinozaury, jak duże były i które historie o nich to mity. W aplikacji zobaczysz je w 3D.',
-  nav: { label: 'Główne', home: 'Podróż w czasie', animals: 'Zwierzęta', myths: 'Mity i quiz' },
+  nav: {
+    label: 'Główne',
+    home: 'Podróż w czasie',
+    animals: 'Zwierzęta',
+    myths: 'Mity i quiz',
+    guide: 'Instrukcja',
+  },
   open: 'Otwórz aplikację',
   language: 'Język',
   skip: 'Przejdź do treści',
@@ -73,6 +92,79 @@ export const texts = {
     wrong: 'Niestety nie.',
     nextQuestion: 'Następne pytanie',
     closing: 'Teraz zobacz je w ruchu. W aplikacji możesz im powiedzieć, co mają zrobić.',
+  },
+  guide: {
+    title: 'Jak używać aplikacji',
+    heading: 'Jak używać aplikacji',
+    lead: 'Aplikacja działa w przeglądarce, na komputerze i w telefonie. Niczego nie instalujesz i nie zakładasz konta. Pierwsze wczytanie może chwilę potrwać, bo przeglądarka pobiera modele zwierząt.',
+    camera: {
+      title: 'Rozejrzyj się',
+      text: 'Widok możesz obracać, przybliżać i przesuwać.',
+      does: 'Co chcesz zrobić',
+      mouse: 'Mysz',
+      touch: 'Palce',
+      keys: 'Klawiatura',
+      moves: [
+        ['Obrócić widok', 'przeciągnij lewym przyciskiem', 'przeciągnij jednym palcem', 'strzałki'],
+        ['Przybliżyć lub oddalić', 'kręć kółkiem', 'rozsuń lub zsuń dwa palce', 'plus i minus'],
+        ['Przesunąć widok', 'przeciągnij prawym przyciskiem', 'przeciągnij dwoma palcami', '–'],
+      ] as Move[],
+    },
+    /** Every button is called as the application calls it. */
+    steps: (app: Texts): Step[] => [
+      {
+        title: 'Wybierz zwierzę',
+        text: [
+          `Kliknij zwierzę, a wokół niego pojawią się przyciski. Po „${app.ring.observe}” kamera pójdzie za nim. Zielone przyciski mówią mu, co ma zrobić, na przykład „${app.behaviour.command.drink}” albo „${app.behaviour.command.rest}”.`,
+          `Nie widzisz zwierzęcia, którego szukasz? Otwórz zakładkę „${app.animals.title}” przy lewej krawędzi i wybierz je z listy. Kamera sama je znajdzie.`,
+        ],
+        picture: 'animal',
+        alt: 'Triceratops, a wokół niego przyciski z akcjami',
+      },
+      {
+        title: 'Dowiedz się o nim więcej',
+        text: [
+          `Przycisk „${app.ring.details}” otwiera panel ze zwierzęciem z bliska. Możesz je obracać i klikać części ciała: głowę, nogi, ogon. Niżej są wymiary, masa, dieta oraz mit i to, co mówi o nim nauka.`,
+          `Przy informacjach jest napisane, na ile są pewne: „${app.confidence.ok.short}”, „${app.confidence.mid.short}” albo „${app.confidence.hyp.short}”.`,
+        ],
+        picture: 'panel',
+        alt: 'Panel z modelem triceratopsa i listą części ciała',
+      },
+      {
+        title: 'Przenieś się w inny czas',
+        text: [
+          `Kliknij logo w lewym górnym rogu. Wybierz miejsce albo ustaw czas na osi i naciśnij „${app.time.go}”. Pod datą widać, jakie zwierzęta wtedy żyły.`,
+          `W tym samym menu są „${app.learn.guide}”, który opowiada o miejscu, w którym jesteś, i „${app.learn.quiz}”.`,
+        ],
+        picture: 'menu',
+        alt: 'Menu pod logo: oś czasu, przewodnik i quiz',
+      },
+      {
+        title: 'Zmień porę dnia i pogodę',
+        text: [
+          `Kliknij godzinę w prawym górnym rogu. Możesz przesunąć ją na noc, wywołać burzę albo mgłę. Po włączeniu „${app.sky.flows}” godziny mijają same.`,
+        ],
+        picture: 'sky',
+        alt: 'Suwak pory dnia i przyciski pogody',
+      },
+      {
+        title: 'Dopasuj ustawienia',
+        text: [
+          `Ustawienia są w lewym dolnym rogu. „${app.settings.human}” stawia człowieka obok wybranego zwierzęcia, więc widać, jak było duże. „${app.settings.labels}” pokazuje lub ukrywa nazwy nad zwierzętami. Tu zmienisz też język.`,
+          `Język, jakość obrazu i etykiety przeglądarka zapamięta do następnego razu.`,
+        ],
+        picture: 'settings',
+        alt: 'Ustawienia: widok, jakość obrazu i język',
+      },
+      {
+        title: 'Gdy coś nie działa',
+        text: [
+          `Obraz się zacina? Wybierz w ustawieniach niższą jakość obrazu: „${app.quality.medium}” albo „${app.quality.low}”.`,
+          `Scena się nie wczytuje? Sprawdź połączenie z internetem i zaktualizuj przeglądarkę. Musi obsługiwać WebGL, czyli grafikę 3D.`,
+        ],
+      },
+    ],
+    closing: 'To wszystko, czego potrzebujesz. Resztę odkryjesz, klikając.',
   },
   missing: { heading: 'Nie ma takiej strony', back: 'Wróć na stronę główną' },
   credits: {

@@ -113,16 +113,18 @@ the water. A new scene needs an entry in all these places.
 ## The site
 
 `site/` is a second Next.js application, exported to plain files like the first: the site at
-https://worlds-ago.com that leads to the simulator at https://app.worlds-ago.com. It has three
-pages (the journey through time, the animals to one scale, the myths and the quiz), each in every
-language at an address of its own: `/pl`, `/en/animals`, `/es/myths`. The bare address goes on to
-the language chosen before, or that of the browser, or English.
+https://worlds-ago.com that leads to the simulator at https://app.worlds-ago.com. It has four
+pages (the journey through time, the animals to one scale, the myths and the quiz, and the manual
+of the application), each in every language at an address of its own: `/pl`, `/en/animals`,
+`/es/myths`. The bare address goes on to the language chosen before, or that of the browser, or
+English.
 
 What it tells of the animals comes from `src/`: their names, facts, myths, outlines and the
 questions on the scenes. So a new species or a corrected fact is on both. Its own are only the
 words around them, in `site/texts/` (one dictionary a language), and the pictures of the
-application in `site/public/`. A new species needs the part its card tells of in `TOLD`
-(`site/animals.ts`).
+application in `site/public/`, which `node tools/site.js` takes from `npm run preview` (to be run
+after a change of how the application looks). The manual calls every button as the dictionaries of
+the application do. A new species needs the part its card tells of in `TOLD` (`site/animals.ts`).
 
 Its links open the application on a world or on an animal, in the language of the reader
 (`appAt` in `site/places.ts`). `npm run dev:site` links to the application of `npm run dev` on
