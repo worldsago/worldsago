@@ -283,7 +283,7 @@ export async function createSimulation(
       // Opened within the click itself, or some browsers keep it silent.
       const output = openOutput();
       const { Soundscape } = await import('./sound/Soundscape');
-      if (!signal.aborted) soundscape = new Soundscape(output);
+      if (!signal.aborted) soundscape = new Soundscape(output, land);
     }
     whenAllowed(() => {
       begin().catch((error) => console.error('The sound did not start', error));
@@ -743,7 +743,7 @@ export async function createSimulation(
 
     showcase!.draw(dt, view.oldPose);
     if (!covered) drawScene();
-    soundscape?.update(dt, { weather, covered });
+    soundscape?.update(dt, { ear: earOf(camera), weather, covered });
     placeRing(dt);
     placeLabels();
 
@@ -849,6 +849,11 @@ export async function createSimulation(
 function activityOf({ creature }: AnimalHandle): Activity {
   const { action, settled, locomotion, threat } = creature;
   return { behaviour: action, settled, locomotion, from: threat?.species };
+}
+
+/** The learner listens from where the camera is. */
+function earOf({ position: { x, y, z }, matrixWorld: { elements } }: THREE.Camera) {
+  return { x, y, z, right: { x: elements[0], z: elements[2] } };
 }
 
 function disposeObject(object: THREE.Object3D) {

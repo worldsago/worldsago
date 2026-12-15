@@ -152,6 +152,12 @@
     "targetId": "4142a40e-bc1e-4599-a02d-37e949e279eb"
   },
   {
+    "id": "136a8f57-dff4-4502-9cf5-333252c449d5",
+    "relationType": "satisfies",
+    "sourceId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c",
+    "targetId": "c8218051-b8bf-46b8-950e-afd6a9b1806c"
+  },
+  {
     "id": "13a8009c-81d1-460c-a885-20041b4b890f",
     "relationType": "satisfies",
     "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
@@ -209,11 +215,25 @@
     "targetId": "63818aef-30b5-41ce-9c41-9a401e498f46"
   },
   {
+    "id": "164e7fb4-5bae-46bb-9758-d2b33edfe1c4",
+    "quote": "thunder after the lightning",
+    "relationType": "derives",
+    "sourceId": "e30a1f34-2b0e-4c32-8a4e-407be695948b",
+    "targetId": "37f4697d-bd28-4a45-8d40-16e87d45919f"
+  },
+  {
     "id": "171bc11e-7534-459b-9f01-88cbf8c2d95c",
     "quote": "in a few places I see that there are holes and blue shows through",
     "relationType": "derives",
     "sourceId": "71975236-ffa5-47c1-9145-77825f712ef1",
     "targetId": "401d2960-0b8c-490e-b287-b5fd8d6ff085"
+  },
+  {
+    "id": "17aa1904-d1e2-47e7-bebd-b251640cc320",
+    "label": "asks where the river and the waterfall are",
+    "relationType": "interacts",
+    "sourceId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c",
+    "targetId": "421ba4d6-8970-4622-b8ab-e6273d146c40"
   },
   {
     "id": "17b16935-8817-4165-bca3-babd67fc86f5",
@@ -446,6 +466,12 @@
     "targetId": "ad922df8-36fc-40f9-a46e-66d86f36b41c"
   },
   {
+    "id": "2cefdd99-b757-435e-8c19-e964a3095fff",
+    "relationType": "satisfies",
+    "sourceId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c",
+    "targetId": "e30a1f34-2b0e-4c32-8a4e-407be695948b"
+  },
+  {
     "id": "2d332ab0-8a92-4425-a5d9-65fdb1c8c2da",
     "relationType": "verifies",
     "sourceId": "f6d47ead-3969-42eb-8283-b1a066bfed9b",
@@ -572,6 +598,13 @@
     "relationType": "verifies",
     "sourceId": "4f79b835-038d-418d-9299-18c1ec0eae96",
     "targetId": "7337133a-f1f5-4c69-ae3a-8d04495ca49d"
+  },
+  {
+    "id": "3412a5c4-201b-481b-b4da-b90446092d0a",
+    "quote": "wind and rain that follow the weather",
+    "relationType": "derives",
+    "sourceId": "2343f106-f474-45d2-a26f-9bb3f9ccf190",
+    "targetId": "37f4697d-bd28-4a45-8d40-16e87d45919f"
   },
   {
     "id": "3481c433-32dd-48e4-8269-242bfc7cdf40",
@@ -828,6 +861,12 @@
     "targetId": "b3eef90d-6394-4e49-9b8a-ce3f6df0515e"
   },
   {
+    "id": "4d072e3f-2ab8-4b1e-8b78-19e64ad05d3d",
+    "relationType": "verifies",
+    "sourceId": "4740e29c-d995-4694-94da-5dc187643206",
+    "targetId": "2343f106-f474-45d2-a26f-9bb3f9ccf190"
+  },
+  {
     "id": "4d3d386f-5240-49dc-b246-e5c06f66c0b7",
     "quote": "when I click on an animal a panel slides in from the right .... at the top the animal will be turning ... below there will be information about it\nwhen I enlarge it, it turns on the stand - it does not move ... I want it to move a little",
     "relationType": "derives",
@@ -877,6 +916,12 @@
     "relationType": "verifies",
     "sourceId": "d0b51f32-2cd5-4f05-931f-1bb8b0b09c9e",
     "targetId": "62dde1e1-4531-4685-9b8d-1cdfdc68a5ad"
+  },
+  {
+    "id": "52cf326a-82c9-43b3-9907-01635f4113d1",
+    "relationType": "verifies",
+    "sourceId": "35dc9860-fe4f-4081-ac46-2f543d795bf4",
+    "targetId": "e30a1f34-2b0e-4c32-8a4e-407be695948b"
   },
   {
     "id": "5343125f-99fa-486c-8c7a-b1f99a3c1e9a",
@@ -1628,6 +1673,12 @@
     "targetId": "d816ff77-258c-4993-8d4e-4c9c48fe3f12"
   },
   {
+    "id": "913e7790-cd41-45db-bc48-12bba6abf15d",
+    "relationType": "verifies",
+    "sourceId": "b9cfe160-b370-4d85-89c3-455216004c0d",
+    "targetId": "c8218051-b8bf-46b8-950e-afd6a9b1806c"
+  },
+  {
     "id": "9179f30a-4681-485c-ae19-80ba499f39c0",
     "relationType": "satisfies",
     "sourceId": "a3c7420d-cea0-4301-820a-7adaf04d646f",
@@ -1727,6 +1778,13 @@
     "relationType": "derives",
     "sourceId": "e44aac53-72ba-4336-98f7-00035714c162",
     "targetId": "0bca5856-46c7-4901-a108-eff4ea3f2b61"
+  },
+  {
+    "id": "9a5ece29-1149-45a9-af04-be9f704ef31f",
+    "label": "takes wind, rain and thunder from",
+    "relationType": "interacts",
+    "sourceId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c",
+    "targetId": "cbd6a9a1-99fe-407c-99dc-5d5c0e08e6f9"
   },
   {
     "id": "9a958f11-5c8e-40c1-a047-680a9c7d2e64",
@@ -2753,6 +2811,13 @@
     "targetId": "4e0f2eb2-10a9-4674-93dd-e063274abe75"
   },
   {
+    "id": "ee6b3ce0-3a13-433d-b41b-f0dbf569c93c",
+    "quote": "a river and a waterfall louder the nearer the camera is",
+    "relationType": "derives",
+    "sourceId": "c8218051-b8bf-46b8-950e-afd6a9b1806c",
+    "targetId": "37f4697d-bd28-4a45-8d40-16e87d45919f"
+  },
+  {
     "id": "ef39a0e2-fff9-4b7f-9a98-0fe679e6ddbf",
     "relationType": "satisfies",
     "sourceId": "26cef1b0-4d73-43fd-8f8a-3fed200d01a7",
@@ -2919,6 +2984,12 @@
     "relationType": "implements",
     "sourceId": "416eea0b-c7c9-491e-8dae-942bcbb7255b",
     "targetId": "d545417c-9382-423e-9397-c07c84aa978a"
+  },
+  {
+    "id": "fb459a46-e29b-480e-81be-f6ffde192eb5",
+    "relationType": "satisfies",
+    "sourceId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c",
+    "targetId": "2343f106-f474-45d2-a26f-9bb3f9ccf190"
   },
   {
     "id": "fb65e676-6815-4e2d-a12d-3bacb1568634",

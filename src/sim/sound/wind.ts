@@ -23,9 +23,9 @@ export function createWind(mixer: Mixer): Layer {
       const gust =
         0.5 + (Math.sin(time * 0.31) + Math.sin(time * 0.47 + 2) + Math.sin(time * 0.83 + 4)) / 6;
       const strength = force * (0.4 + 0.6 * gust);
-      air.set(0.9 * strength);
+      air.set(1.1 * strength);
       whistle.set(0.35 * strength ** 2);
-      leaves.set(0.1 * strength);
+      leaves.set(0.4 * strength);
       mixer.glide(dull.frequency, 260 + 500 * strength, 0.5);
       mixer.glide(howl.frequency, 380 + 420 * strength, 0.8);
     },
