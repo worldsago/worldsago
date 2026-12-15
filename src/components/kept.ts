@@ -8,6 +8,10 @@ export interface Kept {
   quality?: QualityChoice;
   /** Whether the names of the animals are shown. */
   labels?: boolean;
+  /** Whether the scene sounds. */
+  sound?: boolean;
+  /** How loud every sound is, 0 to 1. */
+  volume?: number;
 }
 
 /** Under this name they lie in the local storage of the browser; nothing else is stored. */
@@ -20,11 +24,14 @@ const listeners = new Set<() => void>();
 /** What is stored, without what this version does not know. A browser may refuse storage. */
 function stored(): Kept {
   try {
-    const { lang, quality, labels } = JSON.parse(localStorage.getItem(KEPT_AS) ?? '{}') ?? {};
+    const kept = JSON.parse(localStorage.getItem(KEPT_AS) ?? '{}') ?? {};
+    const { lang, quality, labels, sound, volume } = kept;
     return {
       ...(isLang(lang) && { lang }),
       ...((quality === 'auto' || QUALITIES.includes(quality)) && { quality }),
       ...(typeof labels === 'boolean' && { labels }),
+      ...(typeof sound === 'boolean' && { sound }),
+      ...(typeof volume === 'number' && volume >= 0 && volume <= 1 && { volume }),
     };
   } catch {
     return {};

@@ -137,10 +137,11 @@ export const texts: SiteTexts = {
         title: 'Adjust the settings',
         text: [
           `The settings are in the bottom left corner. “${app.settings.human}” puts a person next to the chosen animal, so you can see how big it was. “${app.settings.labels}” shows or hides the names above the animals. You can change the language here too.`,
-          `Your browser remembers the language, the picture quality and the labels for next time.`,
+          `The scene is silent at first. Switch on “${app.settings.soundOn}” and set the volume with the slider.`,
+          `Your browser remembers the language, the picture quality, the labels and the sound for next time.`,
         ],
         picture: 'settings',
-        alt: 'The settings: view, picture quality and language',
+        alt: 'The settings: view, sound, picture quality and language',
       },
       {
         title: 'If something doesn’t work',

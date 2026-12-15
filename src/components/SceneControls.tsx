@@ -17,6 +17,7 @@ const ICONS = {
   free: 'M3 7h12v10H3zM15 11l6-3v8l-6-3',
   guide: 'M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2c2-1.5 5-2 9-2V4c-4 0-7 .5-9 2v14',
   quiz: 'M4 4h16v13h-8l-5 4v-4H4zM9.8 8.5a2.2 2.2 0 1 1 3.2 2c-.7.4-1 .8-1 1.3M12 14h.01',
+  sound: 'M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11',
   // A dial that finds its place, and bars that grow with the detail.
   auto: 'M4.5 17a9 9 0 1 1 15 0M12 14l4-5M12 13a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3',
   low: 'M4 20v-4M9.3 20h.01M14.6 20h.01M20 20h.01',
@@ -113,11 +114,14 @@ interface SettingsProps {
   onQuality(choice: QualityChoice): void;
   switches: Record<SceneSwitch, boolean>;
   onToggle(name: SceneSwitch): void;
+  sound: boolean;
+  volume: number;
+  onSound(change: { sound?: boolean; volume?: number }): void;
 }
 
-/** The settings: what the view shows, how much detail the picture has, and the language. */
+/** The settings: what the view shows, how much detail the picture has, the sound and the language. */
 export function SettingsControls(props: SettingsProps) {
-  const { quality, drawn, onQuality, switches, onToggle } = props;
+  const { quality, drawn, onQuality, switches, onToggle, sound, volume, onSound } = props;
   const { settings: t, quality: names, human } = useTexts();
   const lang = useLang();
   const setLang = useSetLang();
@@ -141,6 +145,26 @@ export function SettingsControls(props: SettingsProps) {
             }}
           />
         )}
+      </Section>
+      <Section id="sound" title={t.sound}>
+        <div className="tiles">
+          <Tile
+            icon="sound"
+            label={t.soundOn}
+            on={sound}
+            onClick={() => onSound({ sound: !sound })}
+          />
+        </div>
+        <input
+          type="range"
+          id="volume"
+          aria-label={t.volume}
+          min="0.1"
+          max="1"
+          step="0.05"
+          value={volume}
+          onChange={(e) => onSound({ volume: Number(e.target.value) })}
+        />
       </Section>
       <Section id="quality" title={t.quality}>
         <div className="tiles">

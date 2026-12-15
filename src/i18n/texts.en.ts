@@ -252,6 +252,9 @@ export const texts = {
     autoNote: (drawn) =>
       `It chooses the detail itself to keep the motion smooth. Now: ${drawn.toLowerCase()}.`,
     fixedNote: 'The detail will not change, even when the motion stops being smooth.',
+    sound: 'Sound',
+    soundOn: 'Sounds of the scene',
+    volume: 'Volume',
     language: 'Language',
   },
   learn: {

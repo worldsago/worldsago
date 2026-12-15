@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Quality, QualityChoice } from '@/data/quality';
 import { sceneAt, SCENES } from '@/data/scenes';
+import { VOLUME } from '@/data/sound';
 import type { Weather } from '@/data/weather';
 import { useNaming, useSpecies, useTexts } from '@/i18n/Language';
 import type { Choice, SceneTexts, SelectedAnimal, Simulation } from '@/sim/createSimulation';
@@ -89,15 +90,16 @@ export function Simulator({ time, onTime, animal, quality, onQuality }: Props) {
   /** What the picture has now, which the simulator may have found on its own. */
   const [drawn, setDrawn] = useState<Quality>('high');
   const [switched, setSwitches] = useState({ flow: false, human: false, free: false });
-  // Whether the names are shown is kept in the browser with the other settings.
-  const { labels = true } = useKept();
+  // Whether the names are shown, and the sound, are kept in the browser with the other settings.
+  const { labels = true, sound = false, volume = VOLUME } = useKept();
   const switches: Record<SceneSwitch, boolean> = { ...switched, labels };
   /** The settings as they are when the scene is ready for them. */
-  const asked = useRef({ quality, labels, animal });
+  const asked = useRef({ quality, labels, sound, volume, animal });
   useEffect(() => {
-    asked.current = { quality, labels, animal };
+    asked.current = { quality, labels, sound, volume, animal };
     simulation.current?.setLabels(labels);
-  }, [quality, labels, animal]);
+    simulation.current?.setSound(sound, volume);
+  }, [quality, labels, sound, volume, animal]);
   // Another animal in the address of a scene that is already there.
   useEffect(() => {
     if (animal) simulation.current?.selectSpecies(animal);
@@ -169,6 +171,7 @@ export function Simulator({ time, onTime, animal, quality, onQuality }: Props) {
       created?.setLanguage(spoken.current);
       if (asked.current.quality !== 'auto') created?.setQuality(asked.current.quality);
       created?.setLabels(asked.current.labels);
+      created?.setSound(asked.current.sound, asked.current.volume);
       if (asked.current.animal) created?.selectSpecies(asked.current.animal);
     }
 
@@ -446,6 +449,9 @@ export function Simulator({ time, onTime, animal, quality, onQuality }: Props) {
             }}
             switches={switches}
             onToggle={toggle}
+            sound={sound}
+            volume={volume}
+            onSound={keep}
           />
         </Drawer>
         <SidePanel

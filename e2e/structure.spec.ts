@@ -263,6 +263,19 @@ test('Assets only in JSON', () => {
   expect(files('out').filter((file) => !/\.(html|js|css|json|txt)$/.test(file))).toEqual([]);
 });
 
+test('Sound loaded when asked for', () => {
+  // The output alone comes with the scene; what plays there comes only once it is switched on.
+  const eager = sources
+    .filter((file) => !file.startsWith('src/sim/sound/'))
+    .flatMap((file) =>
+      [...readFileSync(file, 'utf8').matchAll(/^import (?!type).*'(.*\/sound\/.*)';$/gm)].map(
+        ([, name]) => name.split('/').pop(),
+      ),
+    );
+  expect(new Set(eager)).toEqual(new Set(['output']));
+  expect(imports('src/sim/sound/output.ts')).toEqual(['src/data/sound']);
+});
+
 test('Dependencies pinned and free to use', () => {
   const { dependencies } = JSON.parse(readFileSync('package.json', 'utf8'));
   for (const version of Object.values(dependencies)) expect(version).toMatch(/^\d+\.\d+\.\d+$/);
