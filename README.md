@@ -15,6 +15,9 @@ npm install
 npm run dev        # development: http://localhost:3000
 npm run build      # the finished site in out/
 npm run preview    # serves out/: http://127.0.0.1:8137
+
+npm run dev:site     # the site about the dinosaurs: http://127.0.0.1:3001
+npm run build:site   # the finished site in site/out/
 ```
 
 `out/` holds plain files that any static host can serve. To serve the site from a subfolder, build
@@ -27,7 +30,8 @@ other servers.
 
 ```
 npm run check                              # everything below and radical check, before each commit
-npm run build && npm run test:e2e          # the tests alone
+npm run build && npm run build:site        # what the tests need
+npm run test:e2e                           # the tests alone
 npm run build && npm run measure           # what a frame costs on a computer and on a phone
 npm audit                                  # after changing dependencies
 ```
@@ -40,8 +44,9 @@ within its budget"). Run it with no other heavy program running. "Phone" here me
 the settings of a phone on the same computer, not a real phone.
 
 Changes reach `master` through pull requests: the branch has to be up to date and its check green.
-On GitHub every push and pull request builds the site and checks the rules of its code (the tests
-that open no page), and a push to `master` that passes is deployed: see
+On GitHub every push and pull request builds the application and the site, checks the rules of the
+code (the tests that open no page) and opens the pages of the site, and a push to `master` that
+passes is deployed: see
 `.github/workflows/deploy.yml` and `infra/README.md`. The tests of the 3D scene, the cost of a
 frame and radical check are run only here, with `npm run check`: GitHub's runners have no graphics
 processor to draw the scene with.
@@ -77,6 +82,7 @@ processor to draw the scene with.
   hand loads its models and builds the animals again where they stand; in the automatic mode the
   models of the level the device began with stay
 - `public/fonts.json`: the typefaces Inter and Barlow Condensed (WOFF2 in base64, SIL OFL 1.1)
+- `site/`: the site about the dinosaurs, see "The site"
 - `e2e/`: the tests in the browser
 - `blender/`: Blender scripts. `tyrannosaurus.py` gives the model of the Tyrannosaurus a skeleton,
   and `pack.py` packs into JSON a model that has one. `pose.py` puts a model into a new rest pose
@@ -104,12 +110,31 @@ Each scene has its own land, river and plants in `src/sim/lands/`. Hell Creek is
 river, with a waterfall and mountains added; Morrison is a flat, dry plain with trees mostly by
 the water. A new scene needs an entry in all these places.
 
+## The site
+
+`site/` is a second Next.js application, exported to plain files like the first: the site at
+https://worlds-ago.com that leads to the simulator at https://app.worlds-ago.com. It has three
+pages (the journey through time, the animals to one scale, the myths and the quiz), each in every
+language at an address of its own: `/pl`, `/en/animals`, `/es/myths`. The bare address goes on to
+the language chosen before, or that of the browser, or English.
+
+What it tells of the animals comes from `src/`: their names, facts, myths, outlines and the
+questions on the scenes. So a new species or a corrected fact is on both. Its own are only the
+words around them, in `site/texts/` (one dictionary a language), and the pictures of the
+application in `site/public/`. A new species needs the part its card tells of in `TOLD`
+(`site/animals.ts`).
+
+Its links open the application on a world or on an animal, in the language of the reader
+(`appAt` in `site/places.ts`). `npm run dev:site` links to the application of `npm run dev` on
+port 3000; `NEXT_PUBLIC_APP_URL` sets another address.
+
 ## Languages
 
 The interface is in Polish, English and Spanish. The language is changed in the settings (lower
 left corner), without loading the scene again. At first it is the language of the browser, or
 English when that is none of the three. A chosen language goes into the address after the time
-(`/#152,es`), so that a link opens in it.
+(`/#152,es`), so that a link opens in it. An animal of that time may be named there too, by its key in
+`src/species/index.ts`: `/#152,stego` or `/#152,es,stego` opens the scene with the camera on it.
 
 - `src/i18n/languages.ts`: the list of the languages, their own names and how each writes numbers
 - `src/i18n/texts.pl.ts`: the dictionary of every text of the interface, in Polish. Its type

@@ -50,13 +50,15 @@ interface Props {
   /** In millions of years ago: it stays as it is, and tells the scene and who lives in it. */
   time: number;
   onTime(time: number): void;
+  /** The animal of this time that the address names: the camera goes to it. */
+  animal?: SpeciesKey;
   /** How much detail the picture has. */
   quality: QualityChoice;
   onQuality(choice: QualityChoice): void;
 }
 
 /** The scene with its interface. The scene runs outside React and reports what the panel shows. */
-export function Simulator({ time, onTime, quality, onQuality }: Props) {
+export function Simulator({ time, onTime, animal, quality, onQuality }: Props) {
   const land = sceneAt(time)!;
   const { name: place } = SCENES[land];
   const t = useTexts();
@@ -91,11 +93,15 @@ export function Simulator({ time, onTime, quality, onQuality }: Props) {
   const { labels = true } = useKept();
   const switches: Record<SceneSwitch, boolean> = { ...switched, labels };
   /** The settings as they are when the scene is ready for them. */
-  const asked = useRef({ quality, labels });
+  const asked = useRef({ quality, labels, animal });
   useEffect(() => {
-    asked.current = { quality, labels };
+    asked.current = { quality, labels, animal };
     simulation.current?.setLabels(labels);
-  }, [quality, labels]);
+  }, [quality, labels, animal]);
+  // Another animal in the address of a scene that is already there.
+  useEffect(() => {
+    if (animal) simulation.current?.selectSpecies(animal);
+  }, [animal]);
   const [oldPose, setOldPose] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
   const [click, setClick] = useState<{ x: number; y: number; count: number } | null>(null);
@@ -163,6 +169,7 @@ export function Simulator({ time, onTime, quality, onQuality }: Props) {
       created?.setLanguage(spoken.current);
       if (asked.current.quality !== 'auto') created?.setQuality(asked.current.quality);
       created?.setLabels(asked.current.labels);
+      if (asked.current.animal) created?.selectSpecies(asked.current.animal);
     }
 
     start().catch((error) => {

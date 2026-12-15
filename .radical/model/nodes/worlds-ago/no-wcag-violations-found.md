@@ -9,4 +9,4 @@ scope: "holistic"
 trigger: "pull-request"
 ---
 
-axe finds no violation of WCAG 2.2, level A or AA, in the guide, a panel and the quiz, on a phone and on a computer. Escape closes the quiz and gives the focus back. Lightning never flashes more than three times within a second.
+axe finds no violation of WCAG 2.2, level A or AA, in the guide, a panel and the quiz of the application and on the pages of the site, on a phone and on a computer. Escape closes the quiz and gives the focus back. Lightning never flashes more than three times within a second.

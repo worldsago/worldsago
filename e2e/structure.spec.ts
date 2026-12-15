@@ -22,6 +22,10 @@ const files = (folder: string) =>
     .map((entry) => join(entry.parentPath, entry.name));
 
 const sources = files('src').filter((file) => /\.(js|tsx?)$/.test(file));
+/** The site about the dinosaurs, without what its build writes. */
+const siteSources = files('site').filter(
+  (file) => /\.tsx?$/.test(file) && !/^site\/(\.next|out|next-env)/.test(file),
+);
 
 /** What a file imports: files of src/ by their path, packages by their name. */
 const imports = (file: string) =>
@@ -93,6 +97,22 @@ test('Module boundaries', () => {
     'src/components/Logo.tsx imports src/species/brontosaurus/outlines',
     'src/components/Logo.tsx imports src/species/triceratops/outlines',
   ]);
+});
+
+test('Site tells what the application knows', () => {
+  expect(siteSources.length).toBeGreaterThan(15);
+  // Of the application it takes the facts, the species, the texts and the logo, and nothing of the
+  // scene; and the application knows nothing of the site.
+  const allowed =
+    /^site\/|^src\/(data|i18n)\/|^src\/species$|^src\/components\/Logo$|^(react|next|next\/(link|navigation)|react-dom|node:path)$/;
+  expect(
+    siteSources.flatMap((file) =>
+      imports(file)
+        .filter((name) => !allowed.test(name))
+        .map((name) => `${file} imports ${name}`),
+    ),
+  ).toEqual([]);
+  expect(sources.flatMap(imports).filter((name) => name.startsWith('site/'))).toEqual([]);
 });
 
 /** The folders of the species: all beside their list but `lang`, which gathers their translations. */
@@ -224,13 +244,16 @@ test('Code formatted and typed', () => {
   test.setTimeout(120_000);
   const run = (tool: string, ...args: string[]) =>
     execFileSync(join('node_modules/.bin', tool), args, { encoding: 'utf8', stdio: 'pipe' });
-  run('prettier', '--check', 'src', 'e2e');
+  run('prettier', '--check', 'src', 'site', 'e2e');
   run('tsc', '--noEmit');
+  run('tsc', '--noEmit', '-p', 'site');
   const { compilerOptions } = JSON.parse(readFileSync('tsconfig.json', 'utf8'));
   expect(compilerOptions.strict).toBe(true);
   // What is still to do is kept in the model, not in comments.
   expect(
-    sources.filter((file) => /\b(TODO|FIXME|HACK)\b/.test(readFileSync(file, 'utf8'))),
+    [...sources, ...siteSources].filter((file) =>
+      /\b(TODO|FIXME|HACK)\b/.test(readFileSync(file, 'utf8')),
+    ),
   ).toEqual([]);
 });
 
@@ -274,15 +297,16 @@ const LICENCES: (string | undefined)[] = [
 ];
 
 test('No HTML from text', () => {
-  const breaking = sources.filter((file) =>
+  const all = [...sources, ...siteSources];
+  const breaking = all.filter((file) =>
     /\.(inner|outer)HTML|insertAdjacentHTML|document\.write|\beval\(|new Function/.test(
       readFileSync(file, 'utf8'),
     ),
   );
   expect(breaking).toEqual([]);
-  const inline = sources.filter((file) =>
+  const inline = all.filter((file) =>
     readFileSync(file, 'utf8').includes('dangerouslySetInnerHTML'),
   );
-  // Only our own script that reports a failed start.
-  expect(inline).toEqual(['src/app/layout.tsx']);
+  // Only our own scripts: one reports a failed start, one goes on to the reader's language.
+  expect(inline).toEqual(['src/app/layout.tsx', 'site/app/(entry)/page.tsx']);
 });

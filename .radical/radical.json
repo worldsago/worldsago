@@ -1,7 +1,8 @@
 {
   "implements": [
     { "element": "96f133c9-ac86-454d-8974-0d18813a13d6", "name": "Simulator", "paths": ["src", "public"] },
-    { "element": "26cef1b0-4d73-43fd-8f8a-3fed200d01a7", "name": "3D Model Workshop", "paths": ["blender", "tools/packglb.py"] }
+    { "element": "26cef1b0-4d73-43fd-8f8a-3fed200d01a7", "name": "3D Model Workshop", "paths": ["blender", "tools/packglb.py"] },
+    { "element": "c3518753-6228-4154-9ab7-868c64afba35", "name": "Site", "paths": ["site"] }
   ],
   "verifies": [
     { "element": "3548ed20-ebcb-42a2-8465-9befc1ede8d6", "name": "Triceratops selected", "tests": [
@@ -121,7 +122,8 @@
       "e2e/interface.spec.ts › On a phone › Accessible",
       "e2e/interface.spec.ts › On a computer › Accessible",
       "e2e/scene.spec.ts › Camera from the keyboard",
-      "e2e/weather.spec.ts › Lightning that harms nobody"
+      "e2e/weather.spec.ts › Lightning that harms nobody",
+      "e2e/site.spec.ts › Site readable by everyone"
     ] },
     { "element": "6b2e7ad5-40b8-4c1a-9a71-c66673e4af61", "name": "Start within its limits", "tests": [
       "e2e/interface.spec.ts › On a phone › Start-up",
@@ -317,6 +319,36 @@
     ] },
     { "element": "129ed3ba-c12e-448f-a93c-6971cb57d346", "name": "Settings after a reload", "tests": [
       "e2e/language.spec.ts › Settings after a reload"
+    ] },
+    { "element": "9083ca61-a421-4532-9d94-10e46cc0d6d5", "name": "Site in three languages", "tests": [
+      "e2e/site.spec.ts › Site in three languages"
+    ] },
+    { "element": "73b9409e-b9d5-4e82-82a0-e5cf8be41007", "name": "Site opens in the language of the reader", "tests": [
+      "e2e/site.spec.ts › Site opens in the language of the reader"
+    ] },
+    { "element": "851ac9fe-3d01-4952-a29f-c8d26b0888a8", "name": "Header still while the pages change", "tests": [
+      "e2e/site.spec.ts › Header still while the pages change"
+    ] },
+    { "element": "d0224aad-1de3-416f-95f9-e98cf052b020", "name": "Site leads to the application", "tests": [
+      "e2e/site.spec.ts › Site leads to the application"
+    ] },
+    { "element": "e605d447-21cf-4879-83e2-37fbe0a81e2b", "name": "Animals of the site filtered", "tests": [
+      "e2e/site.spec.ts › Animals of the site filtered"
+    ] },
+    { "element": "0539adf6-9d34-4fe4-8924-5f1fa383e8b4", "name": "Myth answered by science", "tests": [
+      "e2e/site.spec.ts › Myth answered by science"
+    ] },
+    { "element": "f4e41ef0-f9a4-46cf-9344-a8b86cafa442", "name": "Quiz of the site explains its answers", "tests": [
+      "e2e/site.spec.ts › Quiz of the site explains its answers"
+    ] },
+    { "element": "23ac4a57-98d4-430c-a0f9-4f6503e1318b", "name": "Site credits the models", "tests": [
+      "e2e/site.spec.ts › Site credits the models"
+    ] },
+    { "element": "7e0c42be-a044-4a37-9abf-6d7edaa9a2cc", "name": "Animal named in the address", "tests": [
+      "e2e/time.spec.ts › Animal named in the address"
+    ] },
+    { "element": "76e3da2b-797f-41bb-9215-be44130fc62c", "name": "Site tells what the application knows", "tests": [
+      "e2e/structure.spec.ts › Site tells what the application knows"
     ] }
   ]
 }

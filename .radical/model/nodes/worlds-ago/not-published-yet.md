@@ -8,5 +8,5 @@ consequences: "The check stops asking about them. Decide all four before the fir
 context: "Radical Check asks where the site is hosted, how a change is approved, reaches its visitors and is taken back. The project owner keeps the simulator on their own computer for now."
 date: "2026-12-14"
 decision: "Leave out hosting, the delivery pipeline, deployment and the approval of changes to production until the site is to be published."
-status: "accepted"
+status: "superseded"
 ---

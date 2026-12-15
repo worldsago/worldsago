@@ -1,14 +1,16 @@
-# CI/CD: on each push and pull request the app is built and the rules of its code are
-# checked (the tests that open no page: the boundaries of the modules, the species and their texts in
-# every language, the models and their licences, formatting and types, dependencies). On master, once
-# they pass, the very build goes to the domain. The tests of the 3D scene, what a picture costs and
-# radical check against the model, which needs them, are run on the maker's computer (npm run check)
-# and not here: the owner's decision, as GitHub's Linux runners have no graphics processor (the scene
-# takes half a minute to appear there, and the tests run out of their time) and its macOS runners
-# were not to be had or drew the picture differently. AWS is reached with OIDC (infra/github.tf): no
-# keys in GitHub. Secrets of the repository (infra/README.md): AWS_DEPLOY_ROLE_ARN and APP_BUCKET, which
-# hold the number of the AWS account and so stay out of the logs, open to all in a public repository;
-# its variables: APP_DISTRIBUTION_ID (and AWS_REGION if not eu-central-1).
+# CI/CD: on each push and pull request the app and the site are built, the rules of the code are
+# checked (the tests that open no page: the boundaries of the modules, the species and their texts
+# in every language, the models and their licences, formatting and types, dependencies) and the
+# pages of the site are opened, which have no 3D scene. On master, once they pass, the very builds
+# go to the domain. The tests of the 3D scene, what a picture costs and radical check against the
+# model, which needs them, are run on the maker's computer (npm run check) and not here: the owner's
+# decision, as GitHub's Linux runners have no graphics processor (the scene takes half a minute to
+# appear there, and the tests run out of their time) and its macOS runners were not to be had or
+# drew the picture differently. AWS is reached with OIDC (infra/github.tf): no keys in GitHub.
+# Secrets of the repository (infra/README.md): AWS_DEPLOY_ROLE_ARN, APP_BUCKET and SITE_BUCKET,
+# which hold the number of the AWS account and so stay out of the logs, open to all in a public
+# repository; its variables: APP_DISTRIBUTION_ID and SITE_DISTRIBUTION_ID (and AWS_REGION if not
+# eu-central-1).
 #
 # A tree is checked once: a check that passes leaves a mark named after the tree's hash (an artifact
 # checked-<tree>, gone after 3 days). The commit a merge leaves on master holds the very tree the pull
@@ -71,13 +73,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
-      - name: Build the app
-        run: npm run -s build
+      - name: Build the app and the site
+        run: |
+          npm run -s build
+          npm run -s build:site
       # No browser is opened: the page they would be served from is the build of the step before.
       - name: Rules of the code
         run: |
           npx playwright test --project=code
           npx playwright test --project=page e2e/language.spec.ts --grep "Every text in every language"
+      # In the Chrome the runner comes with.
+      - name: Pages of the site
+        run: npx playwright test --project=site
       # The tree passed: its mark, so a push to master of the same tree runs no test again.
       - name: Write the mark of the tree
         run: echo "${{ github.run_id }}-${{ github.run_attempt }} ${{ github.sha }}" > checked.txt
@@ -92,7 +99,7 @@ jobs:
       # The build that was checked: the one deployed.
       - name: Pack the build
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
-        run: tar -czf build.tgz out
+        run: tar -czf build.tgz out site/out
       - name: Keep the build for the deploy
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -113,10 +120,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
-      - name: Build the app
+      - name: Build the app and the site
         run: |
           npm run -s build
-          tar -czf build.tgz out
+          npm run -s build:site
+          tar -czf build.tgz out site/out
       - name: Keep the build for the deploy
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -171,3 +179,12 @@ jobs:
           aws s3 sync out/_next/static "s3://$APP_BUCKET/_next/static" --cache-control "public,max-age=31536000,immutable"
           aws s3 sync out "s3://$APP_BUCKET" --delete --exclude "_next/static/*" --cache-control "no-cache"
           aws cloudfront create-invalidation --distribution-id "$APP_DISTRIBUTION_ID" --paths "/*" --query Invalidation.Id --output text
+      - name: Deploy the site
+        if: env.DEPLOY == 'true'
+        env:
+          SITE_BUCKET: ${{ secrets.SITE_BUCKET }}
+          SITE_DISTRIBUTION_ID: ${{ vars.SITE_DISTRIBUTION_ID }}
+        run: |
+          aws s3 sync site/out/_next/static "s3://$SITE_BUCKET/_next/static" --cache-control "public,max-age=31536000,immutable"
+          aws s3 sync site/out "s3://$SITE_BUCKET" --delete --exclude "_next/static/*" --cache-control "no-cache"
+          aws cloudfront create-invalidation --distribution-id "$SITE_DISTRIBUTION_ID" --paths "/*" --query Invalidation.Id --output text

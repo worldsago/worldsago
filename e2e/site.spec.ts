@@ -1,0 +1,234 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { SCENES } from '../src/data/scenes';
+import { LANGS, LANGUAGES, type Lang } from '../src/i18n/languages';
+import { texts as en } from '../src/i18n/texts.en';
+import { texts as es } from '../src/i18n/texts.es';
+import { texts as pl } from '../src/i18n/texts.pl';
+import { SPECIES, SPECIES_ORDER } from '../src/species';
+import { knowledge as english } from '../src/species/lang/en';
+import { knowledge as spanish } from '../src/species/lang/es';
+import { pageAt, PAGES, type PageKey } from '../site/places';
+import { SITE_TEXTS } from '../site/texts';
+
+// The site about the dinosaurs, as built into site/out/. It draws no 3D scene.
+const APP = 'https://app.worlds-ago.com';
+const KINDS = Object.keys(PAGES) as PageKey[];
+const TOLD = { pl: SPECIES, en: english, es: spanish };
+const SCENE_TEXTS = { pl, en, es };
+
+const headingOf = (lang: Lang, page: PageKey) => SITE_TEXTS[lang][page].heading;
+
+/** Where the application opens on each animal, in the order of the list. */
+const animalLinks = (lang: Lang) =>
+  SPECIES_ORDER.map((key) => `${APP}/#${SCENES[SPECIES[key].found].best},${lang},${key}`);
+
+test('Site in three languages', async ({ page, baseURL }) => {
+  expect(LANGS).toHaveLength(3);
+  const wrong: string[] = [];
+  page.on('pageerror', ({ message }) => wrong.push(message));
+  page.on('console', (message) => message.type() === 'error' && wrong.push(message.text()));
+  page.on('request', (request) => {
+    const url = request.url();
+    if (!url.startsWith(baseURL!) && !url.startsWith('data:')) wrong.push(`fetches ${url}`);
+  });
+  for (const lang of LANGS)
+    for (const kind of KINDS) {
+      await page.goto(pageAt(lang, kind));
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('h1')).toHaveText(headingOf(lang, kind));
+      // The same page in each language, for the reader and for search engines.
+      const languages = page.getByRole('list', { name: SITE_TEXTS[lang].language });
+      for (const other of LANGS) {
+        const link = languages.getByRole('link', { name: LANGUAGES[other].name });
+        await expect(link).toHaveAttribute('href', pageAt(other, kind));
+        await expect(page.locator(`link[rel="alternate"][hreflang="${other}"]`)).toHaveAttribute(
+          'href',
+          `https://worlds-ago.com${pageAt(other, kind)}`,
+        );
+      }
+      await expect(languages.locator('[aria-current]')).toHaveText(lang.toUpperCase());
+    }
+  expect(wrong).toEqual([]);
+});
+
+test('Site opens in the language of the reader', async ({ page, browser, baseURL }) => {
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/pl$/);
+  // A language chosen before comes first.
+  await page.getByRole('link', { name: 'Español' }).click();
+  await expect(page).toHaveURL(/\/es$/);
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/es$/);
+  // English for a browser that asks for none of the three.
+  const german = await browser.newPage({ locale: 'de-DE', baseURL });
+  await german.goto('/');
+  await expect(german).toHaveURL(/\/en$/);
+  await german.close();
+});
+
+test('Header still while the pages change', async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/pl');
+    await page.evaluate(() => document.fonts.ready);
+    const brand = page.locator('.brand');
+    const before = await brand.boundingBox();
+    await page.evaluate(() => {
+      const kept = window as unknown as { first: boolean; moves: number };
+      kept.first = true;
+      kept.moves = 0;
+      new ResizeObserver(() => kept.moves++).observe(document.querySelector('.brand')!);
+    });
+    for (const kind of ['animals', 'myths', 'home'] as const) {
+      await page
+        .getByRole('navigation')
+        .getByRole('link', { name: SITE_TEXTS.pl.nav[kind] })
+        .click();
+      await expect(page).toHaveURL(new RegExp(`${pageAt('pl', kind)}$`));
+      await expect(page.locator('h1')).toHaveText(headingOf('pl', kind));
+      await expect(page.locator('nav [aria-current]')).toHaveText(SITE_TEXTS.pl.nav[kind]);
+      expect(await brand.boundingBox()).toEqual(before);
+    }
+    // The same page all along, not one loaded after another; the observer reports once at first.
+    expect(
+      await page.evaluate(() => {
+        const { first, moves } = window as unknown as { first?: boolean; moves?: number };
+        return { first, moves };
+      }),
+    ).toEqual({ first: true, moves: 1 });
+  }
+});
+
+test('Site leads to the application', async ({ page }) => {
+  for (const lang of LANGS) {
+    const { open, home, animals } = SITE_TEXTS[lang];
+    for (const kind of KINDS) {
+      await page.goto(pageAt(lang, kind));
+      const links = page.getByRole('link', { name: open, exact: true });
+      await expect(links.first()).toBeVisible();
+      for (const link of await links.all())
+        await expect(link).toHaveAttribute('href', `${APP}/#66,${lang}`);
+    }
+
+    // Each world, and each animal in it, from the front page.
+    await page.goto(pageAt(lang, 'home'));
+    for (const { name, best } of Object.values(SCENES))
+      await expect(page.getByRole('link', { name: home.enter(name) })).toHaveAttribute(
+        'href',
+        `${APP}/#${best},${lang}`,
+      );
+    const herds = await page
+      .locator('.herd a')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(herds.sort()).toEqual(animalLinks(lang).sort());
+
+    // And from its card.
+    await page.goto(pageAt(lang, 'animals'));
+    for (const [i, key] of SPECIES_ORDER.entries())
+      await expect(
+        page.getByRole('link', { name: animals.meet(TOLD[lang][key].name), exact: true }),
+      ).toHaveAttribute('href', animalLinks(lang)[i]);
+  }
+});
+
+test('Animals of the site filtered', async ({ page }) => {
+  await page.goto('/pl/animals');
+  const names = page.locator('article h3');
+  const of = (keys: typeof SPECIES_ORDER) => keys.map((key) => SPECIES[key].name).sort();
+  const shown = async () => (await names.allTextContents()).sort();
+  expect(await shown()).toEqual(of(SPECIES_ORDER));
+
+  const filters = page.getByRole('group', { name: 'Pokaż' });
+  const { meat, plants, hellCreek, morrison } = SITE_TEXTS.pl.animals;
+  for (const [name, fits] of [
+    [meat, (key) => SPECIES[key].eats === 'meat'],
+    [plants, (key) => SPECIES[key].eats === 'plants'],
+    [hellCreek, (key) => SPECIES[key].found === 'hellCreek'],
+    [morrison, (key) => SPECIES[key].found === 'morrison'],
+  ] as [string, (key: (typeof SPECIES_ORDER)[number]) => boolean][]) {
+    await filters.getByRole('button', { name }).click();
+    await expect(filters.getByRole('button', { pressed: true })).toHaveText(name);
+    expect(await shown()).toEqual(of(SPECIES_ORDER.filter(fits)));
+  }
+});
+
+test('Myth answered by science', async ({ page }) => {
+  for (const lang of LANGS) {
+    const { science, next, said } = SITE_TEXTS[lang].myths;
+    await page.goto(pageAt(lang, 'myths'));
+    const myth = page.locator('.myth');
+    const seen: string[] = [];
+    for (const _ of SPECIES_ORDER) {
+      seen.push((await myth.locator('.said').textContent())!);
+      // What science says comes only when asked for, each point with how sure it is.
+      await expect(myth.locator('.science')).toHaveCount(0);
+      await myth.getByRole('button', { name: science }).click();
+      const key = SPECIES_ORDER.find((key) => said(TOLD[lang][key].myth) === seen.at(-1))!;
+      await expect(myth.locator('.science p')).toHaveText(
+        TOLD[lang][key].science.map(
+          ([sure, text]) => `${SCENE_TEXTS[lang].confidence[sure].short}. ${text}`,
+        ),
+      );
+      await myth.getByRole('button', { name: next }).click();
+    }
+    expect(new Set(seen).size).toBe(SPECIES_ORDER.length);
+  }
+});
+
+test('Quiz of the site explains its answers', async ({ page }) => {
+  for (const lang of LANGS) {
+    const { right, wrong, nextQuestion } = SITE_TEXTS[lang].myths;
+    const { hellCreek, morrison } = SCENE_TEXTS[lang].scenes;
+    await page.goto(pageAt(lang, 'myths'));
+    const quiz = page.locator('.quiz');
+    for (const [i, [ask, answers, correct, [, why]]] of [
+      ...hellCreek.quiz,
+      ...morrison.quiz,
+    ].entries()) {
+      await expect(quiz.locator('h2')).toHaveText(ask);
+      const good = i % 2 === 0;
+      const pick = good ? correct : answers.findIndex((_, j) => j !== correct);
+      await quiz.getByRole('button', { name: answers[pick], exact: true }).click();
+      await expect(quiz.locator('.verdict p')).toHaveText(`${good ? right : wrong} ${why}`);
+      await quiz.getByRole('button', { name: nextQuestion }).click();
+    }
+  }
+});
+
+test('Site credits the models', async ({ page }) => {
+  for (const kind of KINDS) {
+    await page.goto(pageAt('en', kind));
+    const credits = page.locator('.credits');
+    await credits.locator('summary').click();
+    for (const key of SPECIES_ORDER) {
+      const { model } = SPECIES[key];
+      if (!model) continue;
+      const { url, author, licence, licenceUrl } = model.credit;
+      const one = credits.locator('li', { has: page.locator(`a[href="${url}"]`) });
+      await expect(one).toBeVisible();
+      await expect(one).toContainText(author);
+      await expect(one.getByRole('link', { name: licence })).toHaveAttribute('href', licenceUrl);
+    }
+  }
+});
+
+test('Site readable by everyone', async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ['/pl', '/es/animals', '/en/myths', '/404']) {
+      await page.goto(path);
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(
+        violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ html }) => html).join(' | ')}`),
+        `${path} at ${width}`,
+      ).toEqual([]);
+      const over = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(over, `${path} at ${width}`).toBe(0);
+    }
+  }
+});

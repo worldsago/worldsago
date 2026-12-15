@@ -261,6 +261,12 @@
     "targetId": "21b05a66-daad-4b2b-bf57-7066d5f161a0"
   },
   {
+    "id": "1ec90c07-140d-4841-a4da-ca0f547de49f",
+    "relationType": "satisfies",
+    "sourceId": "c3518753-6228-4154-9ab7-868c64afba35",
+    "targetId": "f13fbf5d-cc91-4726-9097-ddf3dea6fa13"
+  },
+  {
     "id": "1eddcab3-eb38-4112-89d7-27aca3be752a",
     "relationType": "verifies",
     "sourceId": "dc1fabe1-7f92-4ed0-98d9-755eb1c62029",
@@ -292,6 +298,12 @@
     "targetId": "0e619369-245d-4624-9b0a-af8ff4c2c15a"
   },
   {
+    "id": "21b41711-c8c2-4a0d-8376-35de3f721295",
+    "relationType": "verifies",
+    "sourceId": "7e0c42be-a044-4a37-9abf-6d7edaa9a2cc",
+    "targetId": "9a6e6064-2928-41f4-93b5-465434fdc756"
+  },
+  {
     "id": "22430b64-1fd5-496f-afe5-e92cc5afba48",
     "relationType": "implements",
     "sourceId": "08b14b98-c24f-4a47-8e77-37ee700b35a7",
@@ -302,6 +314,12 @@
     "label": "watches and learns about dinosaurs in",
     "relationType": "interacts",
     "sourceId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051",
+    "targetId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07"
+  },
+  {
+    "id": "22fd2e6f-b7e3-4b41-ba89-f1d3cff9305c",
+    "relationType": "constrains",
+    "sourceId": "a46a6108-34b4-4a05-97aa-746e0380d58a",
     "targetId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07"
   },
   {
@@ -344,6 +362,12 @@
     "relationType": "satisfies",
     "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
     "targetId": "b797e4a1-a855-4264-97ca-07ae4f689580"
+  },
+  {
+    "id": "28698436-a1e1-4def-a615-102a210d29c5",
+    "relationType": "supersedes",
+    "sourceId": "a46a6108-34b4-4a05-97aa-746e0380d58a",
+    "targetId": "33f020ca-1346-4991-bc00-593ce9059fd0"
   },
   {
     "id": "28ff7f36-906e-410c-975b-8a05c57ae50a",
@@ -389,6 +413,12 @@
     "targetId": "6cfe2c7f-e6bb-4d70-8ed9-f24f3d2e31d8"
   },
   {
+    "id": "2e01d5cc-81b8-4e61-b4a1-0ee6b3da70c3",
+    "relationType": "satisfies",
+    "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
+    "targetId": "9a6e6064-2928-41f4-93b5-465434fdc756"
+  },
+  {
     "id": "2e89320b-a1af-4a8d-ad86-6af1366fe7ae",
     "relationType": "verifies",
     "sourceId": "1137f355-f4fb-431e-9765-d2916fada6d1",
@@ -411,6 +441,12 @@
     "relationType": "verifies",
     "sourceId": "50ea55ae-5c56-499e-9421-4f0eb163d77f",
     "targetId": "679307c3-ca7d-47a6-b8f5-017f2cf8f824"
+  },
+  {
+    "id": "2ff0495f-3013-45ec-95fe-246f245448cb",
+    "relationType": "satisfies",
+    "sourceId": "c3518753-6228-4154-9ab7-868c64afba35",
+    "targetId": "9ead56a0-1b42-44ef-b48c-a6d6c51cd185"
   },
   {
     "id": "300ea60d-e293-47d8-9244-508eac8b70c2",
@@ -560,6 +596,13 @@
     "targetId": "c787d467-0999-4c36-9d2f-f4ae7ad7132e"
   },
   {
+    "id": "3d5cf0f0-27fb-481d-9ad3-32b328ddb7ce",
+    "quote": "and it is to have a link to the application\nEach leads to the application.\nI want to have the choice of an animal !!!!",
+    "relationType": "derives",
+    "sourceId": "f13fbf5d-cc91-4726-9097-ddf3dea6fa13",
+    "targetId": "ecf1d5d3-db11-415d-aa93-5b830b78c2ed"
+  },
+  {
     "id": "3f2d99f8-3296-4b77-b9b3-7c1acfe74b0c",
     "relationType": "implements",
     "sourceId": "37790bfd-279b-4f9c-953f-59b0ee116206",
@@ -648,6 +691,14 @@
     "relationType": "satisfies",
     "sourceId": "e295d246-a50f-4611-8996-01296d18e8b0",
     "targetId": "b9c930b6-1a5e-4c67-9393-65626f010360"
+  },
+  {
+    "id": "47b8c229-a11a-480e-911f-a4b16e51edf8",
+    "label": "reads about the dinosaurs, their myths and the quiz on",
+    "relationType": "interacts",
+    "sourceId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051",
+    "targetId": "c3518753-6228-4154-9ab7-868c64afba35",
+    "technology": "Web browser"
   },
   {
     "id": "48537a76-67e8-41e4-9ce0-f2a49901bfea",
@@ -768,6 +819,12 @@
     "relationType": "constrains",
     "sourceId": "c6730cb4-2841-483d-bc93-41cac426a3f8",
     "targetId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07"
+  },
+  {
+    "id": "53d34a82-508e-46a6-9c1f-c59272ba6249",
+    "relationType": "verifies",
+    "sourceId": "e605d447-21cf-4879-83e2-37fbe0a81e2b",
+    "targetId": "b0a208f5-79e7-4a56-9840-d1bea2a7e93a"
   },
   {
     "id": "54903f22-7ec3-4236-b44f-ccf780838c43",
@@ -943,6 +1000,12 @@
     "targetId": "679307c3-ca7d-47a6-b8f5-017f2cf8f824"
   },
   {
+    "id": "658396bc-784a-4e51-850b-ff718f774c52",
+    "relationType": "implements",
+    "sourceId": "d369116c-a739-4527-ae40-1f4e345c4c45",
+    "targetId": "a46a6108-34b4-4a05-97aa-746e0380d58a"
+  },
+  {
     "id": "666246b1-fe21-4644-8e01-d813b0b41bf0",
     "label": "takes source models from",
     "relationType": "interacts",
@@ -1047,6 +1110,12 @@
     "targetId": "166a91ce-66cd-4b95-ae0e-28593cf2ccd1"
   },
   {
+    "id": "6dd6c8fc-94a8-4eb0-b9b5-3dc0d862c67b",
+    "relationType": "constrains",
+    "sourceId": "3bcba9e2-474b-4dc7-834f-2e1e16fe4507",
+    "targetId": "c3518753-6228-4154-9ab7-868c64afba35"
+  },
+  {
     "id": "6ea9d6e5-0a99-4e7b-a0be-9904dbabd41c",
     "relationType": "satisfies",
     "sourceId": "ed3ea52d-4243-4b00-9586-2cb4acdbd0b5",
@@ -1070,6 +1139,12 @@
     "relationType": "satisfies",
     "sourceId": "e22c645e-2133-4401-b7c7-10c11d9d6616",
     "targetId": "e5e2516c-0252-43cc-9635-59ad1017fe01"
+  },
+  {
+    "id": "7147d9ff-cd5e-46a0-9c8c-ed47099763b5",
+    "relationType": "constrains",
+    "sourceId": "2c57bc52-dca2-41b8-9b7f-ceab47ff48d6",
+    "targetId": "c3518753-6228-4154-9ab7-868c64afba35"
   },
   {
     "id": "71db4603-07bf-44d5-ac8e-1e439bb4e3d0",
@@ -1149,6 +1224,12 @@
     "targetId": "2dd8b536-553a-46ca-960c-850bb96c9283"
   },
   {
+    "id": "7b67a597-35c1-4477-81c0-ba6337fc942d",
+    "relationType": "verifies",
+    "sourceId": "73b9409e-b9d5-4e82-82a0-e5cf8be41007",
+    "targetId": "9ead56a0-1b42-44ef-b48c-a6d6c51cd185"
+  },
+  {
     "id": "7c9959db-a4f6-4bf1-bf4c-b8978af44589",
     "quote": "I want a mode for choosing the weather",
     "relationType": "derives",
@@ -1184,6 +1265,12 @@
     "relationType": "performed-by",
     "sourceId": "a9adcfe8-d8f1-4ac7-9162-28f85b46a46b",
     "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
+  },
+  {
+    "id": "808bdc73-c174-4d57-8732-5648840c332c",
+    "relationType": "verifies",
+    "sourceId": "d0224aad-1de3-416f-95f9-e98cf052b020",
+    "targetId": "f13fbf5d-cc91-4726-9097-ddf3dea6fa13"
   },
   {
     "id": "8195bb4e-3f92-4636-9710-0f13838d053b",
@@ -1331,6 +1418,12 @@
     "targetId": "4e218fbe-d743-409a-a2be-acf5f1c5857a"
   },
   {
+    "id": "8846772e-c109-4534-a1c9-30e418c4e383",
+    "relationType": "verifies",
+    "sourceId": "23ac4a57-98d4-430c-a0f9-4f6503e1318b",
+    "targetId": "b0a208f5-79e7-4a56-9840-d1bea2a7e93a"
+  },
+  {
     "id": "8860b849-9c86-4782-8862-66c9f16ccf52",
     "label": "draws its picture with",
     "relationType": "interacts",
@@ -1370,6 +1463,12 @@
     "targetId": "887e3997-3636-4ce1-a78c-9dfdb6706a52"
   },
   {
+    "id": "8e6cfb73-0059-4c8c-a1d2-402b90928419",
+    "relationType": "implements",
+    "sourceId": "76e3da2b-797f-41bb-9215-be44130fc62c",
+    "targetId": "353de0ed-79ef-45f2-bd2b-cac4140f724f"
+  },
+  {
     "id": "8eb122f4-164c-4f42-9fa2-8656192aed7e",
     "quote": "in a menu that drops down from the top\nin the menu you choose the epoch, Hell Creek or the Jurassic Morrison Formation\nadd the menu with the choice of time to the menu shown after a click on the logo",
     "relationType": "derives",
@@ -1387,6 +1486,12 @@
     "relationType": "performed-by",
     "sourceId": "64c96dff-a1b7-4cfe-8014-faf6d9e6aae4",
     "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
+  },
+  {
+    "id": "8fe1e5fd-d861-4fde-95bf-1073955f8a6f",
+    "relationType": "verifies",
+    "sourceId": "9083ca61-a421-4532-9d94-10e46cc0d6d5",
+    "targetId": "9ead56a0-1b42-44ef-b48c-a6d6c51cd185"
   },
   {
     "id": "9063f048-7cdf-4c0f-b651-d4fea50620d4",
@@ -1548,6 +1653,12 @@
     "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
   },
   {
+    "id": "a05b4ae2-0270-4762-88c8-13342c7614ae",
+    "relationType": "verifies",
+    "sourceId": "0539adf6-9d34-4fe4-8924-5f1fa383e8b4",
+    "targetId": "b0a208f5-79e7-4a56-9840-d1bea2a7e93a"
+  },
+  {
     "id": "a0a1935e-bfc8-42de-9761-82433d355250",
     "relationType": "satisfies",
     "sourceId": "bc868ad9-746f-4fe3-9278-606eefa39382",
@@ -1558,6 +1669,12 @@
     "relationType": "performed-by",
     "sourceId": "75b54ca1-8eb4-49fb-8eb3-9cf1f30ce042",
     "targetId": "6ea28652-73f2-4db6-b7c3-ffada4bc4c29"
+  },
+  {
+    "id": "a0acea5d-34c6-4ba8-a23b-d3fb04f04296",
+    "relationType": "verifies",
+    "sourceId": "f4e41ef0-f9a4-46cf-9344-a8b86cafa442",
+    "targetId": "b0a208f5-79e7-4a56-9840-d1bea2a7e93a"
   },
   {
     "id": "a27455bf-6721-4437-acf4-7ea73fe22d01",
@@ -1691,6 +1808,12 @@
     "targetId": "b797e4a1-a855-4264-97ca-07ae4f689580"
   },
   {
+    "id": "adef7941-37db-4dcd-a0ab-22b753844163",
+    "relationType": "satisfies",
+    "sourceId": "c3518753-6228-4154-9ab7-868c64afba35",
+    "targetId": "89abb372-3f09-4067-a449-c8fc2c86b656"
+  },
+  {
     "id": "ae1677b0-112b-4704-a4c5-4d885e397747",
     "relationType": "verifies",
     "sourceId": "409d0207-c21f-4197-b396-0906ed9c1022",
@@ -1762,6 +1885,12 @@
     "relationType": "satisfies",
     "sourceId": "8a029ad9-2c21-4558-89c8-cfbaba376dbd",
     "targetId": "ad1c15af-e245-4787-8306-a0aa7bd2eb99"
+  },
+  {
+    "id": "b500e184-d61e-4e10-b650-540813414a66",
+    "relationType": "verifies",
+    "sourceId": "851ac9fe-3d01-4952-a29f-c8d26b0888a8",
+    "targetId": "89abb372-3f09-4067-a449-c8fc2c86b656"
   },
   {
     "id": "b540da30-bb0e-4dfb-ac25-3ff21efcb525",
@@ -1995,6 +2124,13 @@
     "targetId": "9155cc06-f221-41b0-a177-5594d6942122"
   },
   {
+    "id": "cc7b4d7f-2513-4259-a34c-44614fa056f6",
+    "quote": "I want 3 language versions",
+    "relationType": "derives",
+    "sourceId": "9ead56a0-1b42-44ef-b48c-a6d6c51cd185",
+    "targetId": "ecf1d5d3-db11-415d-aa93-5b830b78c2ed"
+  },
+  {
     "id": "ccfb4cca-f2d4-4910-9d3b-ee891434583a",
     "label": "asks for a way and whether a step fits",
     "relationType": "interacts",
@@ -2099,6 +2235,20 @@
     "relationType": "interacts",
     "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
     "targetId": "2ec7b8db-38c0-4521-a703-d35f5628663b"
+  },
+  {
+    "id": "d73d94c9-db0f-41f0-8b4d-20032857a25b",
+    "quote": "at the moment the application does not let one choose an animal in the url, only the world ... remember that!!!\nI want to have the choice of an animal !!!!",
+    "relationType": "derives",
+    "sourceId": "9a6e6064-2928-41f4-93b5-465434fdc756",
+    "targetId": "ecf1d5d3-db11-415d-aa93-5b830b78c2ed"
+  },
+  {
+    "id": "d79307cb-bd46-45f1-9261-80d15b3d2d5b",
+    "quote": "it is to be an educational site about dinosaurs\nA as the front page, B as the subpage \"Animals\", C as the subpage \"Myths and quiz\", all in the look of A.",
+    "relationType": "derives",
+    "sourceId": "b0a208f5-79e7-4a56-9840-d1bea2a7e93a",
+    "targetId": "ecf1d5d3-db11-415d-aa93-5b830b78c2ed"
   },
   {
     "id": "d9adc192-8acf-4f75-91ac-f6aa304d354f",
@@ -2279,6 +2429,13 @@
     "targetId": "0a99da5e-192c-400c-8799-db0c6554d90f"
   },
   {
+    "id": "e8033a6f-beff-4311-aa1f-3377c5eb0d8a",
+    "quote": "when switching between the pages the logo and the words worlds ago jump ... something with the scaling ... I thought it would be a spa?",
+    "relationType": "derives",
+    "sourceId": "89abb372-3f09-4067-a449-c8fc2c86b656",
+    "targetId": "ecf1d5d3-db11-415d-aa93-5b830b78c2ed"
+  },
+  {
     "id": "e9974c54-e08e-4293-aaea-a045f780a34d",
     "relationType": "verifies",
     "sourceId": "88cbcd43-b486-4cd9-87b5-342e6d20d033",
@@ -2369,6 +2526,12 @@
     "relationType": "satisfies",
     "sourceId": "26cef1b0-4d73-43fd-8f8a-3fed200d01a7",
     "targetId": "f1587b16-41fe-4810-9e65-f7aef8225271"
+  },
+  {
+    "id": "ef598e57-61a2-4a26-ac87-71c0978a6580",
+    "relationType": "constrains",
+    "sourceId": "353de0ed-79ef-45f2-bd2b-cac4140f724f",
+    "targetId": "c3518753-6228-4154-9ab7-868c64afba35"
   },
   {
     "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
@@ -2462,6 +2625,12 @@
     "targetId": "af13060e-c5b4-4f28-964a-b739bd402827"
   },
   {
+    "id": "f7a0a835-d27c-4c6a-aafe-4d26f1eff2f9",
+    "relationType": "satisfies",
+    "sourceId": "c3518753-6228-4154-9ab7-868c64afba35",
+    "targetId": "b0a208f5-79e7-4a56-9840-d1bea2a7e93a"
+  },
+  {
     "id": "f7ce7a37-a620-4ff6-ba4c-06f6052a0942",
     "quote": "as for detail and performance, add to the menu ..... an adaptive mode and choosing by hand",
     "relationType": "derives",
@@ -2521,6 +2690,14 @@
     "relationType": "transition",
     "sourceId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
     "targetId": "2c3477bb-4412-4792-af12-9975dbac165e"
+  },
+  {
+    "id": "fd4619c2-1d43-427b-a31e-1d6c19d95380",
+    "label": "opens on a world or an animal, and is built with the facts of",
+    "relationType": "interacts",
+    "sourceId": "c3518753-6228-4154-9ab7-868c64afba35",
+    "targetId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+    "technology": "Link with the time, the language and the animal"
   },
   {
     "id": "fddfa870-41cf-4d7f-81dd-a093115823fa",

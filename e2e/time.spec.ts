@@ -74,6 +74,48 @@ test('Only who lived then', async ({ page }) => {
   await expect(told(page)).toContainText(names(152).join(', ').toLowerCase());
 });
 
+test('Animal named in the address', async ({ page }) => {
+  test.setTimeout(120_000);
+  const chosen = page.locator('.tag.chosen');
+  /** How far the point the camera looks at is from the nearest animal of a species, in metres. */
+  const away = (species: string) =>
+    page.evaluate((species) => {
+      const { dinos, controls } = window.__dbg!;
+      const { x, z } = controls.target;
+      const of = dinos.filter(({ key }) => key === species);
+      return Math.min(
+        ...of.map(({ root }) => Math.hypot(root.position.x - x, root.position.z - z)),
+      );
+    }, species);
+
+  // The scene opens with the camera on it, and nothing over the picture.
+  await page.goto('/#152,es,stego');
+  await expect(chosen).toContainText('Estegosaurio', { timeout: 30_000 });
+  await expect.poll(() => away('stego'), { timeout: 20_000 }).toBeLessThan(3);
+  await expect(page.locator('#panel')).not.toBeInViewport();
+
+  // Another animal of this time: the camera goes to it, and the scene is not loaded again.
+  await page.evaluate(() => ((window as { first?: unknown }).first = window.__dbg!.renderer));
+  await page.evaluate(() => (location.hash = '152,es,allo'));
+  await expect(chosen).toContainText('Alosaurio');
+  await expect.poll(() => away('allo'), { timeout: 20_000 }).toBeLessThan(3);
+  expect(
+    await page.evaluate(() => (window as { first?: unknown }).first === window.__dbg!.renderer),
+  ).toBe(true);
+
+  // Without a language too.
+  await openAt(page, 66);
+  await page.evaluate(() => (location.hash = '66,trike'));
+  await expect(chosen).toContainText('Triceratops');
+
+  // One that did not live then is nobody: the scene opens as it does without it.
+  await page.goto('about:blank');
+  await page.goto('/#66,pl,stego');
+  await arrived(page, 66);
+  await expect(page.locator('.tag', { hasText: 'Tyranozaur' }).first()).toBeAttached();
+  await expect(chosen).toHaveCount(0);
+});
+
 test('Nothing 100 million years ago', async ({ page }) => {
   await openAt(page, 66);
   await openMenu(page);
