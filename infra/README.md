@@ -30,7 +30,7 @@ One certificate (ACM, us-east-1) covers `<domain>` and `*.<domain>`. A CloudFron
    If the domain is registered in another account (or at another registrar), set `create_hosted_zone = true`: apply the zone first (`terraform apply -target=aws_route53_zone.this`), set the domain's name servers to `terraform output name_servers`, then apply the rest.
 5. **GitHub**, once the repository is there. In `terraform.tfvars` set `github_repository = "<owner>/<name>"` and `github_repository_ids` (`gh api repos/<owner>/<name> --jq '.owner.id, .id'`: GitHub names the repository in the OIDC subject with its ids), and `create_github_oidc_provider = false` if the account already has GitHub's OIDC provider (IsoStride's account does). `terraform apply`, then in the repository → Settings → Secrets and variables → Actions → Variables add the values of `terraform output`: `AWS_DEPLOY_ROLE_ARN`, `APP_BUCKET`, `APP_DISTRIBUTION_ID`, `SITE_BUCKET`, `SITE_DISTRIBUTION_ID` (and `AWS_REGION` if not `eu-central-1`).
 
-From then on every push and pull request runs the whole check (`npm run check`) on GitHub, and a push to `master` that passes it deploys the build it checked to `app.<domain>`. The site's deploy step is added to the workflow with the site.
+From then on every push and pull request runs the whole check (`npm run check`) on GitHub, and a push to `master` that passes it deploys the build it checked to `app.<domain>`. A tree is checked once: a check that passes leaves a mark (an artifact `checked-<tree>`, kept 3 days), and a push to `master` whose tree has one, as a merge of an up-to-date pull request leaves it, runs no test again: it builds and deploys. The site's deploy step is added to the workflow with the site.
 
 ## Differences from IsoStride
 

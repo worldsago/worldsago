@@ -1,11 +1,16 @@
-# CI/CD, as IsoStride's: on each push and pull request the whole check (npm run check: the build, the
-# end-to-end tests against the static export, radical check against the model); on master, once it
-# passes, the very build the tests ran against goes to app.<domain>. AWS is reached with OIDC
+# CI/CD, as IsoStride's: on each push and pull request the whole check (what npm run check does: the
+# build, the end-to-end tests against the static export, radical check against the model), its tests
+# on runners side by side: the tests of the page in three parts, the cost of a picture on its own,
+# and a verdict over the reports of them all. On master, once it passes, the very build the tests ran
+# against goes to the domain. AWS is reached with OIDC
 # (infra/github.tf): no keys in GitHub. Variables of the repository (infra/README.md):
 # AWS_DEPLOY_ROLE_ARN, APP_BUCKET, APP_DISTRIBUTION_ID (and AWS_REGION if not eu-central-1).
 #
-# The site of <domain> is not in the repository yet: its bucket and distribution are there
-# (SITE_BUCKET, SITE_DISTRIBUTION_ID), its deploy step comes with it.
+# A tree is checked once: a check that passes leaves a mark named after the tree's hash (an artifact
+# checked-<tree>, gone after 3 days). The commit a merge leaves on master holds the very tree the pull
+# request's check ran on when its branch was up to date; a push to master whose tree has a mark runs
+# no test again: the app is built with master's commit and deployed. A tree without a mark (a push
+# straight to master, a branch that was behind, a mark gone) is checked whole.
 name: CI/CD
 
 on:
@@ -22,22 +27,147 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check:
-    name: check
+  # Whether this tree passed the check before: asked on master and on a run started by hand, never on a
+  # pull request, whose check is the one that counts.
+  known:
+    name: tree checked before
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      tree: ${{ steps.tree.outputs.tree }}
+      checked: ${{ steps.tree.outputs.checked }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      # Only a mark left by a run of this repository counts, not one of a fork's pull request.
+      - name: The tree and its mark
+        id: tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY_ID: ${{ github.repository_id }}
+        run: |
+          tree=$(git rev-parse 'HEAD^{tree}')
+          echo "tree=$tree" >> "$GITHUB_OUTPUT"
+          checked=false
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            marks=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=checked-$tree" --jq "[.artifacts[] | select(.expired == false and .workflow_run.head_repository_id == $REPOSITORY_ID)] | length")
+            if [ "$marks" -gt 0 ]; then checked=true; fi
+          fi
+          echo "checked=$checked" >> "$GITHUB_OUTPUT"
+          echo "tree $tree, checked before: $checked"
+
+  # The app built once, with this commit: the tests run against it, and it is the one deployed.
+  build:
+    name: build
+    needs: known
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - name: Build the app
+        run: |
+          npm run -s build
+          tar -czf build.tgz out
+      - name: Keep the build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          node-version-file: .node-version
-          cache: npm
-      - run: npm ci
-      # The tests open the page in Chrome (playwright.config.ts, channel chrome).
-      - name: Chrome for the end-to-end tests
-        run: npx playwright install --with-deps chrome
-      - name: Check
-        run: npm run check
+          name: build
+          path: build.tgz
+          retention-days: 1
+          if-no-files-found: error
+
+  # The tests of the page, a third of them on each of three runners, side by side.
+  e2e:
+    name: end-to-end tests ${{ matrix.shard }}/3
+    needs: [known, build]
+    if: needs.known.outputs.checked != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          chrome: 'true'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: build
+      - run: tar -xzf build.tgz
+      - name: End-to-end tests
+        run: npx playwright test --project=page --shard=${{ matrix.shard }}/3 --reporter=list,blob
+      - name: Report for the verdict
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-e2e-${{ matrix.shard }}
+          path: blob-report
+          retention-days: 1
+          if-no-files-found: error
+
+  # What a picture costs, measured alone on a runner of its own.
+  performance:
+    name: cost of a picture
+    needs: [known, build]
+    if: needs.known.outputs.checked != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          chrome: 'true'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: build
+      - run: tar -xzf build.tgz
+      - name: Cost of a picture
+        env:
+          RADICAL_METRICS_DIR: test-results/metrics
+        run: npx playwright test --project=performance --no-deps --reporter=list,blob
+      - name: Report for the verdict
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-performance
+          path: |
+            blob-report
+            test-results/metrics
+          retention-days: 1
+          if-no-files-found: error
+
+  # The verdict, under the name a protection of master would require: every report of the run judged
+  # against the model (radical check); it runs when a job before it failed too, so its report is whole.
+  check:
+    name: check
+    needs: [known, build, e2e, performance]
+    # Left out only for a tree checked before; should the job that asks fail, it runs and fails with the
+    # reports missing, so a pull request never passes on a check that did not run.
+    if: ${{ !cancelled() && needs.known.outputs.checked != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - name: The run's reports
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: report-*
+          path: reports
+      - name: One report of all the tests
+        run: |
+          mkdir -p blobs test-results/metrics
+          # Each job's blob under its job's name: two shards may name theirs alike.
+          for f in reports/*/*.zip reports/*/blob-report/*.zip; do [ -f "$f" ] && cp "$f" "blobs/$(echo "$f" | cut -d/ -f2)-$(basename "$f")"; done
+          cp -R reports/report-performance/test-results/metrics/. test-results/metrics/ 2>/dev/null || true
+          PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/report.json npx playwright merge-reports --config playwright.merge.config.ts --reporter=json blobs
+      - name: Verdict
+        run: sh radical.sh check --report test-results/report.json --metrics test-results/metrics
       - name: Keep the test reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -48,22 +178,25 @@ jobs:
             test-results/metrics/
           retention-days: 30
           if-no-files-found: warn
-      # The build the tests ran against: the one deployed.
-      - name: Pack the build
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
-        run: tar -czf build.tgz out
-      - name: Keep the build for the deploy
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+      # The tree passed: its mark, so a push to master of the same tree runs no test again. Only when
+      # every job before the verdict passed too.
+      - name: Write the mark of the tree
+        if: ${{ success() && needs.build.result == 'success' && needs.e2e.result == 'success' && needs.performance.result == 'success' }}
+        run: echo "${{ github.run_id }}-${{ github.run_attempt }} ${{ github.sha }}" > checked.txt
+      - name: Mark the tree as checked
+        if: ${{ success() && needs.build.result == 'success' && needs.e2e.result == 'success' && needs.performance.result == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: build
-          path: build.tgz
-          retention-days: 1
+          name: checked-${{ needs.known.outputs.tree }}
+          path: checked.txt
+          retention-days: 3
+          overwrite: true
           if-no-files-found: error
 
+  # After the whole check of this run, or after the build of a tree whose check passed before.
   deploy:
-    needs: check
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: [known, build, e2e, performance, check]
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && needs.build.result == 'success' && (needs.known.outputs.checked == 'true' || (needs.e2e.result == 'success' && needs.performance.result == 'success' && needs.check.result == 'success')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
