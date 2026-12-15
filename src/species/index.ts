@@ -7,9 +7,7 @@ import bronto from './brontosaurus';
 import camara from './camarasaurus';
 import campto from './camptosaurus';
 import cerato from './ceratosaurus';
-import draptor from './dakotaraptor';
 import diplo from './diplodocus';
-import ornitho from './ornithomimus';
 import pachy from './pachycephalosaurus';
 import quetz from './quetzalcoatlus';
 import stego from './stegosaurus';
@@ -21,7 +19,7 @@ import trex from './tyrannosaurus';
  * beside this file and enter it here; the README says how.
  */
 const LIST = {
-  ...{ trex, draptor, trike, ankylo, pachy, ornitho, quetz },
+  ...{ trex, trike, ankylo, pachy, quetz },
   ...{ allo, cerato, bronto, diplo, camara, brachio, stego, campto },
 } satisfies Record<string, Species>;
 

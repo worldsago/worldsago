@@ -208,7 +208,7 @@ const CONFIDENCE_CODES = ['ok', 'mid', 'hyp'];
 const NOT_WORDS = ['lat', 'found', 'eats', 'size'] as const;
 
 /** Words that English or Spanish write as Polish does: names, units and words they share. */
-const SAME_AS_POLISH = new Set(['Quiz', 'Masa', 'Dieta', 'Dakotaraptor', 'Triceratops']);
+const SAME_AS_POLISH = new Set(['Quiz', 'Masa', 'Dieta', 'Triceratops']);
 
 /** Where Polish counts in thousands ("35–57 tys.") what the others write out. */
 const OTHER_DIGITS = ['trex.parts.head.2.1'];

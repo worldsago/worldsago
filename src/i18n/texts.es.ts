@@ -2,7 +2,7 @@ import type { Texts } from './texts.pl';
 
 /** Every text of the interface in Spanish. */
 export const texts = {
-  title: 'Worlds Ago: simulador de dinosaurios',
+  title: 'Worlds Ago: un viaje en el tiempo',
   description: (scenes) =>
     `Un simulador educativo en 3D en el navegador. Eliges una época y observas los dinosaurios que vivían entonces: ${scenes}.`,
   ago: (time) => `hace ${time} millones de años`,
@@ -327,7 +327,7 @@ export const texts = {
   },
   guide: {
     howTitle: 'Cómo se usa',
-    how: 'Haz clic en un dinosaurio de la escena. A su alrededor aparecerán botones. «Detalles» despliega desde la derecha un panel con su modelo y su descripción, y tras «Observar» la cámara lo seguirá. Los botones verdes son acciones: elige qué debe hacer. En el panel, haz clic en las partes del cuerpo: la cabeza, las patas, la cola. Cada dato indica su nivel de certeza. El logotipo de arriba a la izquierda abre el menú. Allí eliges una especie, la hora del día y el tiempo, o viajas a otra época, con los animales que vivían entonces. Si el movimiento va a saltos, elige allí una calidad de imagen más baja.',
+    how: 'Haz clic en un dinosaurio de la escena. A su alrededor aparecerán botones. «Detalles» despliega desde la derecha un panel con su modelo y su descripción, y tras «Observar» la cámara lo seguirá. Los botones verdes son acciones: elige qué debe hacer. En el panel, haz clic en las partes del cuerpo: la cabeza, las patas, la cola. Cada dato indica su nivel de certeza. El logotipo de arriba a la izquierda abre el menú: allí viajas a otra época, con los animales que vivían entonces, y abres la guía o el cuestionario. La pestaña del borde izquierdo muestra los animales de la escena, la de arriba la hora del día y el tiempo, y la de abajo los ajustes: las etiquetas, una persona a escala, el idioma y la calidad de imagen. Si el movimiento va a saltos, elige una calidad de imagen más baja.',
     where: 'Dónde estamos',
     artistic: 'Añadido artístico:',
     inhabitants: 'Habitantes de la escena',

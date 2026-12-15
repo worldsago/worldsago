@@ -16,9 +16,9 @@ test('Set the scene', async ({ page }) => {
   await openSky(page);
   await page.getByRole('slider', { name: 'Pora dnia 9:00', exact: true }).fill('22');
   await expect(page.getByText('22:00').first()).toBeVisible();
-  await showAnimal(page, 'Ornitomim 4,5 m · ok. 150–300 kg', true);
+  await showAnimal(page, 'Pachycefalozaur 4,5 m · ok. 370–450 kg', true);
   await expect(
     page.getByRole('heading', { name: 'Hell Creek', exact: true }).first(),
   ).toBeVisible();
-  await expect(page.getByText('Ornithomimus sp. / Struthiomimus sedens').first()).toBeVisible();
+  await expect(page.getByText('Pachycephalosaurus wyomingensis').first()).toBeVisible();
 });

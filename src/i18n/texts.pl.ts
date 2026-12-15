@@ -215,7 +215,7 @@ const why: Partial<Record<Behaviour, Fact[]>> = {
  * its own way.
  */
 export const texts = {
-  title: 'Worlds Ago: symulator dinozaurów',
+  title: 'Worlds Ago: podróż w czasie',
   /** `scenes` lists them with their times. */
   description: (scenes: string) =>
     `Edukacyjny symulator 3D w przeglądarce. Wybierasz czas i oglądasz dinozaury, które wtedy żyły: ${scenes}.`,
@@ -386,7 +386,7 @@ export const texts = {
   },
   guide: {
     howTitle: 'Jak korzystać',
-    how: 'Kliknij dinozaura w scenie. Wokół niego pojawią się przyciski. „Szczegóły” wysuną z prawej panel z jego modelem i opisem, a po „Obserwuj” kamera pójdzie za nim. Zielone przyciski to akcje: wybierz, co ma zrobić. W panelu klikaj części ciała: głowę, nogi, ogon. Każdy fakt ma oznaczony poziom pewności. Logo u góry po lewej otwiera menu. Wybierzesz w nim gatunek, porę dnia i pogodę albo przeniesiesz się w inny czas, do zwierząt, które wtedy żyły. Gdy ruch jest nierówny, wybierz tam niższą jakość obrazu.',
+    how: 'Kliknij dinozaura w scenie. Wokół niego pojawią się przyciski. „Szczegóły” wysuną z prawej panel z jego modelem i opisem, a po „Obserwuj” kamera pójdzie za nim. Zielone przyciski to akcje: wybierz, co ma zrobić. W panelu klikaj części ciała: głowę, nogi, ogon. Każdy fakt ma oznaczony poziom pewności. Logo u góry po lewej otwiera menu: przeniesiesz się w nim w inny czas, do zwierząt, które wtedy żyły, i otworzysz przewodnik albo quiz. Zakładka przy lewej krawędzi pokazuje zwierzęta sceny, ta u góry porę dnia i pogodę, a ta na dole ustawienia: etykiety, człowieka dla skali, język i jakość obrazu. Gdy ruch jest nierówny, wybierz niższą jakość obrazu.',
     where: 'Gdzie jesteśmy',
     artistic: 'Dodatek artystyczny:',
     inhabitants: 'Mieszkańcy sceny',

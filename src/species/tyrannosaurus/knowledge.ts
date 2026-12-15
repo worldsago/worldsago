@@ -45,7 +45,7 @@ export const knowledge: Knowledge = {
       'Wargi',
       [
         'mid',
-        'Rekonstrukcja z wargami zakrywającymi zęby opiera się na porównaniu ze zużyciem szkliwa i proporcjach zębów do czaszki (Cullen i in., Science 2023). U krokodyli zęby są odsłonięte, u jaszczurek warany zakryte.',
+        'Rekonstrukcja z wargami zakrywającymi zęby opiera się na porównaniu ze zużyciem szkliwa i proporcjach zębów do czaszki (Cullen i in., Science 2023). U krokodyli zęby są odsłonięte, u jaszczurek takich jak warany są zakryte.',
       ],
     ],
     neck: [

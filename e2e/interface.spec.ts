@@ -72,7 +72,7 @@ for (const [device, use] of Object.entries({ phone: PHONE, computer: COMPUTER })
       expect(await violations(page)).toEqual([]);
       await openSky(page);
       expect(await violations(page)).toEqual([]);
-      for (const name of [/^Tyranozaur/, /^Ornitomim/, 'Przewodnik']) {
+      for (const name of [/^Tyranozaur/, /^Pachycefalozaur/, 'Przewodnik']) {
         if (name === 'Przewodnik') {
           await openMenu(page);
           await page.getByRole('button', { name }).click();
@@ -243,7 +243,7 @@ for (const [device, use] of Object.entries({ phone: PHONE, computer: COMPUTER })
           fits: chip.scrollWidth <= chip.clientWidth,
         })),
       );
-      expect(chips).toHaveLength(7);
+      expect(chips).toHaveLength(5);
       for (const chip of chips) expect(chip).toEqual({ ...chip, picture: true, fits: true });
       await page.keyboard.press('Escape');
       await expect(page.locator('#animals-body')).toBeHidden();
@@ -415,9 +415,9 @@ for (const [device, use] of Object.entries({ phone: PHONE, computer: COMPUTER })
       await open(page);
       // The camera goes to it, so that it is in sight on a phone too.
       await openAnimals(page);
-      await page.getByRole('button', { name: /^Ornitomim/ }).click();
+      await page.getByRole('button', { name: /^Pachycefalozaur/ }).click();
       await page.waitForTimeout(3000);
-      await clickAnimal(page, 'ornitho');
+      await clickAnimal(page, 'pachy');
       const ring = actions(page);
       await expect(page.locator('#panel')).not.toBeInViewport();
       const named = (await ring.getByRole('button').allInnerTexts()).map((name) => name.trim());
@@ -444,7 +444,7 @@ for (const [device, use] of Object.entries({ phone: PHONE, computer: COMPUTER })
         return r + g + b;
       };
       await told.getByRole('button', { name: 'Stój' }).click();
-      await clickAnimal(page, 'ornitho');
+      await clickAnimal(page, 'pachy');
       await expect(told.locator('[aria-current=true]')).toHaveText('Stój');
       await page.mouse.move(2, page.viewportSize()!.height - 2);
       await page.waitForTimeout(400);
@@ -455,7 +455,7 @@ for (const [device, use] of Object.entries({ phone: PHONE, computer: COMPUTER })
       const stand = () =>
         page.evaluate(() => {
           const { dinos, camera } = window.__dbg!;
-          const { root, sp } = dinos.find(({ key }) => key === 'ornitho')!;
+          const { root, sp } = dinos.find(({ key }) => key === 'pachy')!;
           const p = root.position.clone();
           p.y += sp.hip * 0.8;
           p.project(camera);
@@ -498,7 +498,7 @@ for (const [device, use] of Object.entries({ phone: PHONE, computer: COMPUTER })
 
       await page.keyboard.press('Escape');
       await expect(ring).toHaveCount(0);
-      await clickAnimal(page, 'ornitho');
+      await clickAnimal(page, 'pachy');
       await expect(ring.getByRole('button', { name: 'Pij' })).toBeVisible();
       // Beside it: at the sky, between the title and the edge of the window.
       const { width, height } = page.viewportSize()!;

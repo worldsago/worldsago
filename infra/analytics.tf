@@ -1,4 +1,4 @@
-# Analytics of the site, as IsoStride's: no script, cookie or third party on the site, only CloudFront's
+# Analytics of the site: no script, cookie or third party on the site, only CloudFront's
 # access logs of its distribution (standard logging v2), without the visitor's IP address, in a private
 # bucket. `node infra/analytics.mjs` sums them up.
 #

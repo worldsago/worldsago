@@ -1,7 +1,7 @@
-# Mail at the domain: the records of its mailbox (as Zoho Mail's for IsoStride), their values in mail.json:
-#   { "mx": ["10 mx.zoho.eu", …], "txt": ["zoho-verification=…", "v=spf1 include:zohomail.eu ~all"],
+# Mail at the domain: the records its mail provider asks for, their values in mail.json:
+#   { "mx": ["10 mx.<provider>", …], "txt": ["<the provider's proof of the domain>", "v=spf1 include:<provider> ~all"],
 #     "dmarc": "v=DMARC1; p=none; rua=mailto:contact@<domain>",
-#     "dkim": { "selector": "zmail", "value": "v=DKIM1; k=rsa; p=…" } }     (dkim null until the provider shows its key)
+#     "dkim": { "selector": "<selector>", "value": "v=DKIM1; k=rsa; p=…" } }     (dkim null until the provider shows its key)
 # Without the file no mail record is made.
 
 locals {

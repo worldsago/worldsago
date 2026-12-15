@@ -1,4 +1,4 @@
-# CI/CD, as IsoStride's: on each push and pull request the app is built and the rules of its code are
+# CI/CD: on each push and pull request the app is built and the rules of its code are
 # checked (the tests that open no page: the boundaries of the modules, the species and their texts in
 # every language, the models and their licences, formatting and types, dependencies). On master, once
 # they pass, the very build goes to the domain. The tests of the 3D scene, what a picture costs and
@@ -6,8 +6,9 @@
 # and not here: the owner's decision, as GitHub's Linux runners have no graphics processor (the scene
 # takes half a minute to appear there, and the tests run out of their time) and its macOS runners
 # were not to be had or drew the picture differently. AWS is reached with OIDC (infra/github.tf): no
-# keys in GitHub. Variables of the repository (infra/README.md): AWS_DEPLOY_ROLE_ARN, APP_BUCKET,
-# APP_DISTRIBUTION_ID (and AWS_REGION if not eu-central-1).
+# keys in GitHub. Secrets of the repository (infra/README.md): AWS_DEPLOY_ROLE_ARN and APP_BUCKET, which
+# hold the number of the AWS account and so stay out of the logs, open to all in a public repository;
+# its variables: APP_DISTRIBUTION_ID (and AWS_REGION if not eu-central-1).
 #
 # A tree is checked once: a check that passes leaves a mark named after the tree's hash (an artifact
 # checked-<tree>, gone after 3 days). The commit a merge leaves on master holds the very tree the pull
@@ -156,13 +157,17 @@ jobs:
         if: env.DEPLOY == 'true'
         uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          mask-aws-account-id: true
           aws-region: ${{ vars.AWS_REGION || 'eu-central-1' }}
       # The hashed files kept a year (a new build has new names), the rest checked on every visit;
       # old hashed files stay, so a page open during a deploy still finds its scripts.
       - name: Deploy the app
         if: env.DEPLOY == 'true'
+        env:
+          APP_BUCKET: ${{ secrets.APP_BUCKET }}
+          APP_DISTRIBUTION_ID: ${{ vars.APP_DISTRIBUTION_ID }}
         run: |
-          aws s3 sync out/_next/static "s3://${{ vars.APP_BUCKET }}/_next/static" --cache-control "public,max-age=31536000,immutable"
-          aws s3 sync out "s3://${{ vars.APP_BUCKET }}" --delete --exclude "_next/static/*" --cache-control "no-cache"
-          aws cloudfront create-invalidation --distribution-id "${{ vars.APP_DISTRIBUTION_ID }}" --paths "/*"
+          aws s3 sync out/_next/static "s3://$APP_BUCKET/_next/static" --cache-control "public,max-age=31536000,immutable"
+          aws s3 sync out "s3://$APP_BUCKET" --delete --exclude "_next/static/*" --cache-control "no-cache"
+          aws cloudfront create-invalidation --distribution-id "$APP_DISTRIBUTION_ID" --paths "/*" --query Invalidation.Id --output text

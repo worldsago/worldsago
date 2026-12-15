@@ -5,4 +5,4 @@ label: "Sketchfab"
 external: true
 ---
 
-Source of the models of Triceratops, T. rex and Brontosaurus, published there under CC BY 4.0, and of the author pages the credits link to. The description of the Brontosaurus says that it comes from the game Prehistoric Kingdom, so its licence is doubtful: for local use only until that is cleared.
+Source of the animal models and of the human for scale, published there under CC BY 4.0, and of the author pages the credits link to. The licence is taken as its author labels it there.

@@ -39,7 +39,7 @@ variable "github_branch" {
 }
 
 variable "create_github_oidc_provider" {
-  description = "false when the account already has GitHub's OIDC provider (token.actions.githubusercontent.com), as the account of IsoStride does"
+  description = "false when the account already has GitHub's OIDC provider (token.actions.githubusercontent.com)"
   type        = bool
   default     = true
 }
