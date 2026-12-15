@@ -80,7 +80,7 @@ test('Header still while the pages change', async ({ page }) => {
       kept.moves = 0;
       new ResizeObserver(() => kept.moves++).observe(document.querySelector('.brand')!);
     });
-    for (const kind of ['animals', 'myths', 'home'] as const) {
+    for (const kind of ['animals', 'myths', 'guide', 'home'] as const) {
       await page
         .getByRole('navigation')
         .getByRole('link', { name: SITE_TEXTS.pl.nav[kind] })
@@ -196,6 +196,36 @@ test('Quiz of the site explains its answers', async ({ page }) => {
   }
 });
 
+test('Manual of the application', async ({ page }) => {
+  for (const lang of LANGS) {
+    const app = SCENE_TEXTS[lang];
+    const { camera, steps } = SITE_TEXTS[lang].guide;
+    await page.goto(pageAt(lang, 'guide'));
+    const main = page.locator('main');
+    await expect(main.locator('h2')).toHaveText([
+      camera.title,
+      ...steps(app).map(({ title }) => title),
+    ]);
+    // Every way to move the camera, and the buttons as the application calls them.
+    await expect(main.locator('tbody tr')).toHaveCount(camera.moves.length);
+    for (const name of [
+      ...[app.ring.details, app.ring.observe, app.animals.title, app.time.go],
+      ...[app.learn.guide, app.learn.quiz, app.sky.flows, app.settings.human, app.settings.labels],
+    ])
+      await expect(main).toContainText(name);
+    // Its pictures show the application in the same language.
+    const pictures = main.locator('img');
+    await expect(pictures).toHaveCount(5);
+    for (const picture of await pictures.all()) {
+      await picture.scrollIntoViewIfNeeded();
+      await expect(picture).toHaveAttribute('src', new RegExp(`-${lang}\\.jpg$`));
+      await expect
+        .poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBe(800);
+    }
+  }
+});
+
 test('Site credits the models', async ({ page }) => {
   for (const kind of KINDS) {
     await page.goto(pageAt('en', kind));
@@ -216,7 +246,7 @@ test('Site credits the models', async ({ page }) => {
 test('Site readable by everyone', async ({ page }) => {
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ['/pl', '/es/animals', '/en/myths', '/404']) {
+    for (const path of ['/pl', '/es/animals', '/en/myths', '/pl/guide', '/404']) {
       await page.goto(path);
       const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

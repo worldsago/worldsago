@@ -22,4 +22,6 @@ when switching between the pages the logo and the words worlds ago jump ... some
 
 work on the texts too ... they look a bit artificial ... (no requirement: the texts were written anew in the three languages)
 
+add also a manual of how to use the application
+
 (Asked by the owner how it is built, with Next.js and a static export, the answer was yes, the same way as the application.)

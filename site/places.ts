@@ -6,7 +6,7 @@ export const SITE_URL = 'https://worlds-ago.com';
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://app.worlds-ago.com';
 
 /** The pages of the site, by their address after that of the language. */
-export const PAGES = { home: '', animals: '/animals', myths: '/myths' } as const;
+export const PAGES = { home: '', animals: '/animals', myths: '/myths', guide: '/guide' } as const;
 export type PageKey = keyof typeof PAGES;
 
 export const pageAt = (lang: Lang, page: PageKey) => `/${lang}${PAGES[page]}`;

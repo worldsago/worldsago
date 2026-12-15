@@ -349,6 +349,9 @@
     ] },
     { "element": "76e3da2b-797f-41bb-9215-be44130fc62c", "name": "Site tells what the application knows", "tests": [
       "e2e/structure.spec.ts › Site tells what the application knows"
+    ] },
+    { "element": "67491be0-dd47-4721-ae14-a960c1361ead", "name": "Manual of the application", "tests": [
+      "e2e/site.spec.ts › Manual of the application"
     ] }
   ]
 }

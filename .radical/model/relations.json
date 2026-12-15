@@ -77,6 +77,12 @@
     "targetId": "58fe1d81-c1b1-4dec-8304-8d62b45c3606"
   },
   {
+    "id": "070890bb-743e-4050-ba4f-813a9604b544",
+    "relationType": "verifies",
+    "sourceId": "67491be0-dd47-4721-ae14-a960c1361ead",
+    "targetId": "9de39ddc-0761-4b8f-9d34-b5ad9b918910"
+  },
+  {
     "id": "072e1ab1-15fa-49d1-a4a1-d70126bab827",
     "relationType": "illustrates",
     "sourceId": "ff7da8e4-f476-421d-8ead-88d552ddb238",
@@ -585,6 +591,12 @@
     "relationType": "satisfies",
     "sourceId": "ed3ea52d-4243-4b00-9586-2cb4acdbd0b5",
     "targetId": "7882ec4c-c2cd-43b0-8fde-9db0d8751847"
+  },
+  {
+    "id": "3b8ec3be-182f-41a7-9d1e-710690c3bdc6",
+    "relationType": "satisfies",
+    "sourceId": "c3518753-6228-4154-9ab7-868c64afba35",
+    "targetId": "9de39ddc-0761-4b8f-9d34-b5ad9b918910"
   },
   {
     "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
@@ -1386,6 +1398,13 @@
     "relationType": "interacts",
     "sourceId": "8a029ad9-2c21-4558-89c8-cfbaba376dbd",
     "targetId": "e22c645e-2133-4401-b7c7-10c11d9d6616"
+  },
+  {
+    "id": "86c1e86e-0252-4e5a-824f-60ef2ee8708b",
+    "quote": "add also a manual of how to use the application",
+    "relationType": "derives",
+    "sourceId": "9de39ddc-0761-4b8f-9d34-b5ad9b918910",
+    "targetId": "ecf1d5d3-db11-415d-aa93-5b830b78c2ed"
   },
   {
     "id": "86c4c792-21fb-4905-8403-565655522eec",

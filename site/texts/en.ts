@@ -4,7 +4,13 @@ export const texts: SiteTexts = {
   title: 'Worlds Ago: a journey through time',
   description:
     'When the dinosaurs lived, how big they were and which stories about them are myths. See them in 3D in the app.',
-  nav: { label: 'Main', home: 'Journey through time', animals: 'Animals', myths: 'Myths and quiz' },
+  nav: {
+    label: 'Main',
+    home: 'Journey through time',
+    animals: 'Animals',
+    myths: 'Myths and quiz',
+    guide: 'How to use',
+  },
   open: 'Open the app',
   language: 'Language',
   skip: 'Skip to the content',
@@ -73,6 +79,78 @@ export const texts: SiteTexts = {
     wrong: 'Not quite.',
     nextQuestion: 'Next question',
     closing: 'Now see them move. In the app you can tell them what to do.',
+  },
+  guide: {
+    title: 'How to use the app',
+    heading: 'How to use the app',
+    lead: 'The app runs in your browser, on a computer or a phone. There’s nothing to install and no account to create. The first load may take a moment, because the browser downloads the models of the animals.',
+    camera: {
+      title: 'Look around',
+      text: 'You can turn, zoom and move the view.',
+      does: 'What you want to do',
+      mouse: 'Mouse',
+      touch: 'Fingers',
+      keys: 'Keyboard',
+      moves: [
+        ['Turn the view', 'drag with the left button', 'drag with one finger', 'arrow keys'],
+        ['Zoom in or out', 'turn the wheel', 'spread or pinch two fingers', 'plus and minus'],
+        ['Move the view', 'drag with the right button', 'drag with two fingers', '–'],
+      ],
+    },
+    steps: (app) => [
+      {
+        title: 'Choose an animal',
+        text: [
+          `Click an animal and buttons appear around it. With “${app.ring.observe}” the camera follows it. The green buttons tell it what to do, for example “${app.behaviour.command.drink}” or “${app.behaviour.command.rest}”.`,
+          `Can’t see the animal you’re looking for? Open the “${app.animals.title}” tab at the left edge and choose it from the list. The camera will find it for you.`,
+        ],
+        picture: 'animal',
+        alt: 'Triceratops with the action buttons around it',
+      },
+      {
+        title: 'Find out more about it',
+        text: [
+          `The “${app.ring.details}” button opens a panel with a close-up of the animal. You can turn it and click the parts of its body: the head, the legs, the tail. Below are its size, mass and diet, and a myth with what science says about it.`,
+          `The facts are marked with how certain they are: “${app.confidence.ok.short}”, “${app.confidence.mid.short}” or “${app.confidence.hyp.short}”.`,
+        ],
+        picture: 'panel',
+        alt: 'The panel with the model of Triceratops and the list of its body parts',
+      },
+      {
+        title: 'Travel to another time',
+        text: [
+          `Click the logo in the top left corner. Choose a place, or set the time on the axis, and press “${app.time.go}”. Under the date you can see which animals lived then.`,
+          `The same menu has the “${app.learn.guide}”, which tells you about the place you’re in, and the “${app.learn.quiz}”.`,
+        ],
+        picture: 'menu',
+        alt: 'The menu under the logo: the time axis, the guide and the quiz',
+      },
+      {
+        title: 'Change the time of day and the weather',
+        text: [
+          `Click the clock in the top right corner. You can make it night, or bring on a storm or fog. Turn on “${app.sky.flows}” and the hours go by on their own.`,
+        ],
+        picture: 'sky',
+        alt: 'The slider for the time of day and the weather buttons',
+      },
+      {
+        title: 'Adjust the settings',
+        text: [
+          `The settings are in the bottom left corner. “${app.settings.human}” puts a person next to the chosen animal, so you can see how big it was. “${app.settings.labels}” shows or hides the names above the animals. You can change the language here too.`,
+          `Your browser remembers the language, the picture quality and the labels for next time.`,
+        ],
+        picture: 'settings',
+        alt: 'The settings: view, picture quality and language',
+      },
+      {
+        title: 'If something doesn’t work',
+        text: [
+          `Is the picture jerky? Choose a lower picture quality in the settings: “${app.quality.medium}” or “${app.quality.low}”.`,
+          `Does the scene fail to load? Check your internet connection and update your browser. It has to support WebGL, which draws 3D graphics.`,
+        ],
+      },
+    ],
+    closing: 'That’s all you need. You’ll discover the rest by clicking around.',
   },
   missing: { heading: 'There’s no such page', back: 'Go back to the front page' },
   credits: {

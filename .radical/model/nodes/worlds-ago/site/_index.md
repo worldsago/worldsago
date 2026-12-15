@@ -5,4 +5,4 @@ label: "Site"
 technology: "Next.js 16 static export, React 19, TypeScript"
 ---
 
-The educational site about the dinosaurs at worlds-ago.com, exported as static files: the journey through time, the animals to one scale, the myths and the quiz, each in three languages at an address of its own. It draws no 3D scene. What it tells of the animals it takes from the code of the Simulator when it is built, and its links open the Simulator on a world or an animal. The chosen language is kept in the browser.
+The educational site about the dinosaurs at worlds-ago.com, exported as static files: the journey through time, the animals to one scale, the myths and the quiz, and the manual of the application, each in three languages at an address of its own. It draws no 3D scene. What it tells of the animals it takes from the code of the Simulator when it is built, and its links open the Simulator on a world or an animal. The chosen language is kept in the browser.
