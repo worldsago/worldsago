@@ -96,6 +96,13 @@
     "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
   },
   {
+    "id": "07d7e11a-80dc-41ef-a8a7-82c4e0e594f2",
+    "quote": "the sound does not change with the position of the camera and the distance from the source of the sound",
+    "relationType": "derives",
+    "sourceId": "7cac1aae-d7a9-4f5a-98c1-7b9892fff71a",
+    "targetId": "73e4149d-15fd-43b8-8107-90a5789e2227"
+  },
+  {
     "id": "07e1e48b-c058-45f9-9cc1-f71c42074f78",
     "relationType": "verifies",
     "sourceId": "c76a76f8-b671-4f50-9929-adfba33e6b8b",
@@ -266,6 +273,12 @@
     "relationType": "satisfies",
     "sourceId": "e295d246-a50f-4611-8996-01296d18e8b0",
     "targetId": "b3eef90d-6394-4e49-9b8a-ce3f6df0515e"
+  },
+  {
+    "id": "1a300f25-9712-4a0d-a094-4bfeeabb5153",
+    "relationType": "verifies",
+    "sourceId": "988787bd-4c11-4041-8ff3-a5b1afd82c04",
+    "targetId": "7cac1aae-d7a9-4f5a-98c1-7b9892fff71a"
   },
   {
     "id": "1a56f184-26bd-4fee-8cd4-db66d0893807",
@@ -859,6 +872,13 @@
     "relationType": "verifies",
     "sourceId": "9ba957e9-9810-46ea-a248-2eedfe663f9c",
     "targetId": "bd124749-43ba-4749-a48c-f28e0350a4b8"
+  },
+  {
+    "id": "4b16546c-902a-4c12-9e2d-0604ba1072a3",
+    "quote": "the steps sound awful",
+    "relationType": "derives",
+    "sourceId": "c5967792-b94d-4d6f-be44-806564a853f5",
+    "targetId": "73e4149d-15fd-43b8-8107-90a5789e2227"
   },
   {
     "id": "4bf15c03-67f9-4335-b88d-c6868261430c",
@@ -2090,6 +2110,12 @@
     "relationType": "verifies",
     "sourceId": "8420e4bf-bbcb-41c6-af65-4f58623c7bc7",
     "targetId": "75dbf32a-d8db-48f0-8fdf-8bc37fa6f7d9"
+  },
+  {
+    "id": "af9a8c97-2a23-4233-b0c8-92be31ec712f",
+    "relationType": "satisfies",
+    "sourceId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c",
+    "targetId": "7cac1aae-d7a9-4f5a-98c1-7b9892fff71a"
   },
   {
     "event": "e11ba851-f049-484b-9157-9e497a4e3156",

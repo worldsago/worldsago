@@ -31,6 +31,7 @@ import { createRandom } from './random';
 import { Showcase } from './showcase';
 import { createSky } from './sky';
 import { openOutput, setVolume, whenAllowed } from './sound/output';
+import type { Ear } from './sound/place';
 import type { Soundscape } from './sound/Soundscape';
 import { addTerrain } from './terrain';
 import { createTextures } from './textures';
@@ -860,8 +861,8 @@ function activityOf({ creature }: AnimalHandle): Activity {
 }
 
 /** The learner listens from where the camera is. */
-function earOf({ position: { x, y, z }, matrixWorld: { elements } }: THREE.Camera) {
-  return { x, y, z, right: { x: elements[0], z: elements[2] } };
+function earOf({ position: { x, y, z }, matrixWorld: { elements: e } }: THREE.Camera): Ear {
+  return { x, y, z, right: [e[0], e[1], e[2]], up: [e[4], e[5], e[6]], back: [e[8], e[9], e[10]] };
 }
 
 function disposeObject(object: THREE.Object3D) {

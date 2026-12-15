@@ -401,6 +401,9 @@
     ] },
     { "element": "ad8ec80f-5e90-4ce9-bf15-941375ab41f8", "name": "Sounds told of in the guide", "tests": [
       "e2e/sound.spec.ts › Sounds told of in the guide"
+    ] },
+    { "element": "988787bd-4c11-4041-8ff3-a5b1afd82c04", "name": "Steps fade with the distance", "tests": [
+      "e2e/sound.spec.ts › Steps fade with the distance"
     ] }
   ]
 }
