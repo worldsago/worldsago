@@ -19,6 +19,8 @@ export class Mixer {
   private readonly noises: Partial<Record<Colour, AudioBuffer>> = {};
   /** How loud each loop was last told to be, by its name: for the tests. */
   readonly levels: Record<string, number> = {};
+  /** How often each sound that ends by itself was played. */
+  readonly played: Record<string, number> = {};
 
   constructor(output: Output) {
     this.context = output.context;
@@ -65,6 +67,27 @@ export class Mixer {
         this.glide(level.gain, value);
       },
     };
+  }
+
+  /** Plays a part of a buffer, from any place in it, through some nodes that shape it. */
+  once(
+    name: string,
+    buffer: AudioBuffer,
+    { at, lasts }: { at: number; lasts: number },
+    ...through: AudioNode[]
+  ) {
+    const source = new AudioBufferSourceNode(this.context, { buffer, loop: true });
+    let last: AudioNode = source;
+    for (const node of through) last = last.connect(node);
+    source.start(at, Math.random() * buffer.duration);
+    source.stop(at + lasts);
+    this.let(name, last);
+  }
+
+  /** Lets a node be heard in the scene, which ends by itself. */
+  let(name: string, node: AudioNode) {
+    node.connect(this.bus);
+    this.played[name] = (this.played[name] ?? 0) + 1;
   }
 
   /** Fades all of it out, and then lets it go. */

@@ -38,6 +38,8 @@ export class SkyWeather {
   readonly now: Look = { ...LOOK.fair };
   /** Counts the strokes of lightning. */
   strokes = 0;
+  /** Counts the claps of thunder: one for each stroke, also for those who see none. */
+  claps = 0;
   private pause = 3;
   private since = Infinity;
 
@@ -64,11 +66,14 @@ export class SkyWeather {
   /** How bright the lightning is: each stroke flashes twice, and no more than that in a second. */
   private lightning(dt: number) {
     this.since += dt;
-    if (!this.calm && this.now.thunder > 0.6) this.pause -= dt;
+    if (this.now.thunder > 0.6) this.pause -= dt;
     if (this.pause < 0) {
       this.pause = PAUSE[0] + PAUSE[1] * Math.random();
-      this.since = 0;
-      this.strokes++;
+      this.claps++;
+      if (!this.calm) {
+        this.since = 0;
+        this.strokes++;
+      }
     }
     const { since } = this;
     if (since > STROKE) return 0;

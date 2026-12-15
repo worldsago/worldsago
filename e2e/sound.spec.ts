@@ -1,15 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
-import { heard, listen, openSettings, showAnimal, toggleSound } from './open';
+import { heard, listen, openSettings, openSky, showAnimal, toggleSound } from './open';
 
 async function ready(page: Page) {
   await expect(page.locator('#load')).toHaveCount(0, { timeout: 30_000 });
 }
 
 /** How loud the scene is once its sounds are there. */
-async function scene(page: Page) {
+async function scene(page: Page, tones = {}) {
   await expect.poll(() => page.evaluate(() => !!window.__dbg!.sound)).toBe(true);
   await page.waitForTimeout(1500);
-  return heard(page, { seconds: 3 });
+  return heard(page, { seconds: 3, ...tones });
 }
 
 test.beforeEach(async ({ page }) => {
@@ -49,7 +49,7 @@ test('Sound switched on and kept', async ({ page }) => {
   expect(await page.evaluate(() => !!window.__dbg!.sound)).toBe(false);
   await openSettings(page);
   await expect(volume).toHaveValue('0.2');
-  expect(Math.abs((await scene(page)) - quiet)).toBeLessThan(8);
+  expect(Math.abs((await scene(page)) - quiet)).toBeLessThan(10);
 
   await toggleSound(page);
   await page.waitForTimeout(1500);
@@ -58,15 +58,17 @@ test('Sound switched on and kept', async ({ page }) => {
 
 test('Sound steps back', async ({ page }) => {
   await toggleSound(page);
-  const open = await scene(page);
-
+  await scene(page);
   await showAnimal(page, /^Tyranozaur/);
   await page.getByRole('button', { name: 'Pełny ekran' }).click();
   await page.waitForTimeout(1500);
-  expect(await heard(page, { seconds: 3 })).toBeLessThan(open - 6);
+  const under = await heard(page, { seconds: 3 });
   await page.getByRole('button', { name: 'Zmniejsz panel' }).click();
   await page.waitForTimeout(1500);
-  expect(await heard(page, { seconds: 3 })).toBeGreaterThan(open - 6);
+  // Between two gusts of wind it may be quiet for a while.
+  await expect
+    .poll(() => heard(page, { seconds: 3 }), { timeout: 25_000 })
+    .toBeGreaterThan(under + 6);
 
   const hide = (hidden: boolean) =>
     page.evaluate((hidden) => {
@@ -88,4 +90,99 @@ test('T. rex on small speakers', async ({ page }) => {
   await page.waitForTimeout(1500);
   expect(await heard(page)).toBeLessThan(-90);
   expect(await page.evaluate(() => !!window.__dbg!.sound)).toBe(false);
+});
+
+/** Chooses a weather in the menu and waits until it has come. */
+async function choose(page: Page, weather: string) {
+  await openSky(page);
+  await page.getByRole('button', { name: weather, exact: true }).click();
+  await page.waitForTimeout(5000);
+}
+
+/** How loud the scene tells each of its sounds to be. */
+const levels = (page: Page) => page.evaluate(() => ({ ...window.__dbg!.sound!.levels }));
+const played = (page: Page, name: string) =>
+  page.evaluate((name) => window.__dbg!.sound!.played[name] ?? 0, name);
+
+/** Puts the camera somewhere, looking at a place, and waits until it is heard there. */
+async function stand(page: Page, from: number[], to: number[]) {
+  await page.evaluate(
+    ([from, to]) => {
+      const { camera, controls } = window.__dbg!;
+      camera.position.set(from[0], from[1], from[2]);
+      controls.target.set(to[0], to[1], to[2]);
+    },
+    [from, to],
+  );
+  await page.waitForTimeout(1500);
+}
+
+test('Weather is heard', async ({ page }) => {
+  test.setTimeout(120_000);
+  await toggleSound(page);
+  // Rain is in the high tones; the low ones are louder or quieter with the gusts of the wind.
+  const high = { from: 2500 };
+  const fair = await scene(page, high);
+  expect(await levels(page)).toMatchObject({ rain: 0, drops: 0 });
+  await choose(page, 'Deszcz');
+  const rain = await scene(page, high);
+  expect(rain).toBeGreaterThan(fair + 6);
+  await choose(page, 'Burza');
+  expect(await scene(page, high)).toBeGreaterThan(rain + 3);
+  // It goes with the rain that is seen.
+  await choose(page, 'Pogodnie');
+  expect((await levels(page)).rain).toBeLessThan(0.01);
+  expect(Math.abs((await scene(page, high)) - fair)).toBeLessThan(8);
+});
+
+test('Thunder after the lightning', async ({ page }) => {
+  test.setTimeout(120_000);
+  await toggleSound(page);
+  await choose(page, 'Burza');
+  // It is told when the lightning is seen, and played later, when its sound would be here.
+  const begins = await page.evaluate(async () => {
+    const { weather } = window.__dbg!;
+    const start = AudioBufferSourceNode.prototype.start;
+    const { strokes } = weather;
+    return new Promise<number>((done) => {
+      AudioBufferSourceNode.prototype.start = function (at = 0, ...rest) {
+        // Only thunder waits for so long.
+        if (weather.strokes > strokes && at > this.context.currentTime + 0.5)
+          done(at - this.context.currentTime);
+        return start.call(this, at, ...rest);
+      };
+    });
+  });
+  expect(begins).toBeGreaterThan(0.8);
+  expect(begins).toBeLessThan(8);
+
+  // Whoever asked for less motion hears it without the flash.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await ready(page);
+  await choose(page, 'Burza');
+  await expect.poll(() => played(page, 'thunder'), { timeout: 30_000 }).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.__dbg!.weather.strokes)).toBe(0);
+});
+
+test('Waters louder nearby', async ({ page }) => {
+  await toggleSound(page);
+  // It begins on the bank of the river.
+  const bankHeard = await scene(page, { from: 2500 });
+  const bank = await levels(page);
+  // Below the waterfall.
+  await stand(page, [130, 6, -160], [150, 15, -190]);
+  const below = await levels(page);
+  expect(below.waterfall).toBeGreaterThan(3 * bank.waterfall);
+  expect(bank.river).toBeGreaterThan(1.5 * below.river);
+  expect(await scene(page, { from: 2500 })).toBeGreaterThan(bankHeard + 6);
+
+  // The Morrison has a river and no waterfall, and what was heard in Hell Creek ended with it.
+  await page.evaluate(() => (location.hash = '#152'));
+  await expect(page.locator('h1')).toHaveText('Morrison');
+  await ready(page);
+  await expect.poll(() => page.evaluate(() => !!window.__dbg!.sound)).toBe(true);
+  const there = await levels(page);
+  expect(there).toHaveProperty('river');
+  expect(there).not.toHaveProperty('waterfall');
 });

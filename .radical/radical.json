@@ -380,6 +380,15 @@
     ] },
     { "element": "022e561c-92c4-4f56-834c-2ec48982b24a", "name": "Sound loaded when asked for", "tests": [
       "e2e/structure.spec.ts › Sound loaded when asked for"
+    ] },
+    { "element": "4740e29c-d995-4694-94da-5dc187643206", "name": "Weather is heard", "tests": [
+      "e2e/sound.spec.ts › Weather is heard"
+    ] },
+    { "element": "35dc9860-fe4f-4081-ac46-2f543d795bf4", "name": "Thunder comes later", "tests": [
+      "e2e/sound.spec.ts › Thunder after the lightning"
+    ] },
+    { "element": "b9cfe160-b370-4d85-89c3-455216004c0d", "name": "Waters louder nearby", "tests": [
+      "e2e/sound.spec.ts › Waters louder nearby"
     ] }
   ]
 }

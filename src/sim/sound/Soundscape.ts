@@ -1,10 +1,16 @@
+import type { Land } from '../lands/land';
 import type { SkyWeather } from '../weather';
 import { Mixer } from './Mixer';
 import type { Output } from './output';
+import type { Ear } from './place';
+import { createRainfall } from './rainfall';
+import { createThunder } from './thunder';
+import { createWaters } from './waters';
 import { createWind } from './wind';
 
 /** What there is to hear in a frame. */
 export interface Heard {
+  ear: Ear;
   weather: SkyWeather;
   /** The panel lies over the whole scene. */
   covered: boolean;
@@ -27,14 +33,24 @@ export class Soundscape {
   private readonly layers: Layer[];
   private since = PACE;
 
-  constructor(output: Output) {
+  constructor(output: Output, land: Land) {
     this.mixer = new Mixer(output);
-    this.layers = [createWind(this.mixer)];
+    this.layers = [
+      createWind(this.mixer),
+      createRainfall(this.mixer),
+      createThunder(this.mixer),
+      createWaters(this.mixer, land),
+    ];
   }
 
   /** How loud each sound is told to be. */
   get levels() {
     return this.mixer.levels;
+  }
+
+  /** How often each sound that ends by itself was played. */
+  get played() {
+    return this.mixer.played;
   }
 
   update(dt: number, heard: Heard) {
