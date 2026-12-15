@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { heard, listen, openSettings, openSky, showAnimal, toggleSound } from './open';
+import { heard, listen, openMenu, openSettings, openSky, showAnimal, toggleSound } from './open';
 
 async function ready(page: Page) {
   await expect(page.locator('#load')).toHaveCount(0, { timeout: 30_000 });
@@ -261,4 +261,53 @@ test('Splashes in the river', async ({ page }) => {
   await scene(page);
   const { splash } = await steps(page, 'trex', { depth: 0.4 });
   expect(splash).toBeGreaterThan(0);
+});
+
+test('Small animals by day and night', async ({ page }) => {
+  test.setTimeout(150_000);
+  const at = (hour: number) =>
+    page.evaluate(async (hour) => {
+      window.__dbg!.state.hour = hour;
+      await new Promise((done) => setTimeout(done, 1000));
+      return { ...window.__dbg!.sound!.levels };
+    }, hour);
+  await toggleSound(page);
+  await scene(page);
+  // By day there are birds in Hell Creek, and neither insects nor frogs.
+  expect(await at(12)).toMatchObject({ insects: 0, frogs: 0 });
+  await expect.poll(() => played(page, 'bird'), { timeout: 60_000 }).toBeGreaterThan(0);
+  const night = await at(22);
+  expect(night.insects).toBeGreaterThan(0.02);
+  expect(night.frogs).toBeGreaterThan(0.02);
+  // In the rain the insects are silent and the frogs are not; in a storm both are.
+  await choose(page, 'Deszcz');
+  const rain = await levels(page);
+  expect(rain.insects).toBeLessThan(0.001);
+  expect(rain.frogs).toBeGreaterThan(0.02);
+  await choose(page, 'Burza');
+  expect((await levels(page)).frogs).toBeLessThan(0.02);
+
+  // The katydids of the Morrison sing in the tone of the one from the Jurassic.
+  await page.evaluate(() => (location.hash = '#152'));
+  await expect(page.locator('h1')).toHaveText('Morrison');
+  await ready(page);
+  await scene(page);
+  const tone = 6.4 * 1000;
+  const song = { from: tone - 300, to: tone + 300, seconds: 2 };
+  await at(12);
+  await page.waitForTimeout(1500);
+  const day = await heard(page, song);
+  await at(22);
+  await page.waitForTimeout(1500);
+  expect(await heard(page, song)).toBeGreaterThan(day + 8);
+  expect(await played(page, 'bird')).toBe(0);
+});
+
+test('Sounds told of in the guide', async ({ page }) => {
+  await openMenu(page);
+  await page.getByRole('button', { name: 'Przewodnik' }).click();
+  const told = page.locator('.guide .sec', { has: page.getByRole('heading', { name: 'Dźwięki' }) });
+  await expect(told).toContainText('Clarke i in. 2016');
+  await expect(told).toContainText('Hipoteza');
+  await expect(told).toContainText('Głosy małych zwierząt i głośność kroków są wymyślone.');
 });

@@ -614,6 +614,12 @@
     "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
   },
   {
+    "id": "34c12192-81db-4d77-b2f3-12119533408d",
+    "relationType": "verifies",
+    "sourceId": "db2b277e-66ab-442d-ba66-084ad6707ffc",
+    "targetId": "49d193fd-9160-4134-a6b0-5bae5faf3508"
+  },
+  {
     "id": "3557ecff-755c-4a27-859e-17a8ad1114a7",
     "quote": "I see as if the trees and leaves were changing all the time",
     "relationType": "derives",
@@ -689,6 +695,12 @@
     "relationType": "satisfies",
     "sourceId": "c3518753-6228-4154-9ab7-868c64afba35",
     "targetId": "9de39ddc-0761-4b8f-9d34-b5ad9b918910"
+  },
+  {
+    "id": "3bec0132-e39e-4c5a-9163-f6bfdef35e04",
+    "relationType": "verifies",
+    "sourceId": "ad8ec80f-5e90-4ce9-bf15-941375ab41f8",
+    "targetId": "3a656215-4520-45b4-bca6-8fbe7c3ba804"
   },
   {
     "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
@@ -1890,6 +1902,13 @@
     "targetId": "b0a208f5-79e7-4a56-9840-d1bea2a7e93a"
   },
   {
+    "id": "a1675821-e365-4f4a-b0b8-b4903f080ce9",
+    "quote": "told of in the guide as a hypothesis or an artistic addition",
+    "relationType": "derives",
+    "sourceId": "3a656215-4520-45b4-bca6-8fbe7c3ba804",
+    "targetId": "37f4697d-bd28-4a45-8d40-16e87d45919f"
+  },
+  {
     "id": "a27455bf-6721-4437-acf4-7ea73fe22d01",
     "relationType": "verifies",
     "sourceId": "9878459c-f666-4162-a462-6fa68b7498fe",
@@ -2222,6 +2241,12 @@
     "targetId": "421ba4d6-8970-4622-b8ab-e6273d146c40"
   },
   {
+    "id": "ba6763f6-9bc8-43bb-b7c7-5968aa615774",
+    "relationType": "satisfies",
+    "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
+    "targetId": "3a656215-4520-45b4-bca6-8fbe7c3ba804"
+  },
+  {
     "id": "bbdfd79c-6518-4a64-a28d-a2d0d7810ff3",
     "relationType": "satisfies",
     "sourceId": "ec5b726c-1739-48dd-9b61-f90e204513f9",
@@ -2372,6 +2397,12 @@
     "relationType": "derives",
     "sourceId": "27432c49-7ffc-4d5a-83a2-6a1a0f085cb8",
     "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
+  },
+  {
+    "id": "c6e4e700-4db3-4988-86f6-c9eb19ff4148",
+    "relationType": "satisfies",
+    "sourceId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c",
+    "targetId": "49d193fd-9160-4134-a6b0-5bae5faf3508"
   },
   {
     "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
@@ -2653,6 +2684,13 @@
     "relationType": "constrains",
     "sourceId": "d545417c-9382-423e-9397-c07c84aa978a",
     "targetId": "477384b7-9c0a-497b-932f-d225a996d5ce"
+  },
+  {
+    "id": "e1a14bad-fe85-4f39-9b3c-5292d0b2f44a",
+    "quote": "insects, and in the Cretaceous perhaps frogs and birds, by the time of day and the weather",
+    "relationType": "derives",
+    "sourceId": "49d193fd-9160-4134-a6b0-5bae5faf3508",
+    "targetId": "37f4697d-bd28-4a45-8d40-16e87d45919f"
   },
   {
     "id": "e2087bf3-d3cf-43eb-9aaa-8823538af0b2",

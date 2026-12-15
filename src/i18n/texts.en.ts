@@ -61,6 +61,17 @@ export const texts = {
           'Beside the giant sauropods lived large predatory theropods, dinosaurs with plates on their backs and smaller plant-eating ornithopods.',
         ],
       ],
+      sounds: [
+        ['ok', 'These rocks hold the bones of tiny frogs that weighed a few grams.'],
+        [
+          'mid',
+          'The katydid Archaboilus from the Jurassic of China sang in a pure tone of about 6.4 kHz, probably at night. This was worked out from the shape of its wings (Gu et al. 2012).',
+        ],
+        [
+          'hyp',
+          'Whether similar katydids sang here too, and how the frogs here called, we do not know.',
+        ],
+      ],
       artistic:
         'the course of the river, the hills and the places of the trees are invented. The plants are simplified shapes of groups known from fossils: araucarias and other conifers, ginkgoes, cycads, ferns and horsetails, not particular species.',
       quiz: [
@@ -92,6 +103,14 @@ export const texts = {
           'The Hell Creek Formation is a set of rock layers in Montana and the Dakotas from about the last 2 million years of the Cretaceous. Mostly broad-leaved trees and other flowering plants grew here, and beside them conifers, ferns and horsetails.',
         ],
         ['mid', 'There were no wide grasslands yet.'],
+      ],
+      sounds: [
+        ['ok', 'Frogs and many species of birds lived here (Longrich et al. 2011).'],
+        [
+          'mid',
+          'The voice box of Vegavis, a bird of the same time from Antarctica, suggests that it called much like the ducks and geese of today (Clarke et al. 2016).',
+        ],
+        ['hyp', 'How the birds, frogs and insects here sounded, we do not know.'],
       ],
       artistic:
         'the hill with the waterfall, and mountains this close. The real Hell Creek plain was low and wide, and the mountains rose to the west of it.',
@@ -313,9 +332,12 @@ export const texts = {
   },
   guide: {
     howTitle: 'How to use it',
-    how: 'Click a dinosaur in the scene. Buttons will appear around it. “Details” slides out a panel from the right with its model and description, and after “Observe” the camera follows it. The green buttons are actions: choose what it should do. In the panel, click the body parts: the head, the legs, the tail. Every fact is marked with how sure it is. The logo in the upper left opens the menu: there you travel to another time, to the animals that lived then, and open the guide or the quiz. The tab at the left edge shows the animals of the scene, the one at the top the time of day and the weather, and the one at the bottom the settings: labels, a human for scale, the language and the picture quality. When the motion is uneven, choose a lower picture quality.',
+    how: 'Click a dinosaur in the scene. Buttons will appear around it. “Details” slides out a panel from the right with its model and description, and after “Observe” the camera follows it. The green buttons are actions: choose what it should do. In the panel, click the body parts: the head, the legs, the tail. Every fact is marked with how sure it is. The logo in the upper left opens the menu: there you travel to another time, to the animals that lived then, and open the guide or the quiz. The tab at the left edge shows the animals of the scene, the one at the top the time of day and the weather, and the one at the bottom the settings: labels, a human for scale, the sound, the language and the picture quality. When the motion is uneven, choose a lower picture quality.',
     where: 'Where we are',
     artistic: 'Artistic addition:',
+    sounds: 'Sounds',
+    soundsInvented:
+      'all sounds are made by the computer, none is a recording. The voices of the small animals and the loudness of the steps are invented. The dinosaurs make no calls of their own, because we do not know their voices.',
     inhabitants: 'Inhabitants of the scene',
     proportions: 'The proportions of the bodies are based on skeletons.',
     colours: 'The colours of skin and feathers are unknown; in the simulation they are invented.',

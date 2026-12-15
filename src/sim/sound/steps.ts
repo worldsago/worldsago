@@ -38,10 +38,11 @@ interface Step {
  */
 export function createSteps(mixer: Mixer, land: Land, floor: LandLook['floor']): Layer {
   const { context } = mixer;
-  const litter =
+  const strew = () =>
     floor === 'leaves'
       ? grains(context, { often: 260, pitch: [1500, 6000], lasts: [0.004, 0.02] })
       : grains(context, { often: 500, pitch: [500, 2400], lasts: [0.003, 0.01] });
+  let litter: AudioBuffer | undefined;
   const raised = new WeakMap<Foot, boolean>();
   const strokes = new WeakMap<Walker, number>();
   let waiting: Step[] = [];
@@ -91,7 +92,7 @@ export function createSteps(mixer: Mixer, land: Land, floor: LandLook['floor']):
       mixer.once('mud', mixer.noise('pink'), { at, lasts: 0.24 }, mud, level, place);
     } else {
       const level = struck(context, at, (floor === 'leaves' ? 1.1 : 0.8) * loud, 0.02, 0.26);
-      mixer.once('litter', litter, { at, lasts: 0.26 }, level, place);
+      mixer.once('litter', (litter ??= strew()), { at, lasts: 0.26 }, level, place);
     }
   }
 

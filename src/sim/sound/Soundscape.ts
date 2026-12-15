@@ -1,6 +1,8 @@
+import type { SceneKey } from '@/data/scenes';
 import type { Land } from '../lands/land';
 import type { LandLook } from '../scenery';
 import type { SkyWeather } from '../weather';
+import { createChorus } from './chorus';
 import { Mixer } from './Mixer';
 import type { Output } from './output';
 import type { Ear } from './place';
@@ -15,6 +17,7 @@ export interface Heard {
   ear: Ear;
   /** The animals of the scene. */
   walkers: readonly Walker[];
+  hour: number;
   weather: SkyWeather;
   /** The panel lies over the whole scene. */
   covered: boolean;
@@ -39,7 +42,7 @@ export class Soundscape {
   private readonly layers: Layer[];
   private since = PACE;
 
-  constructor(output: Output, land: Land, floor: LandLook['floor']) {
+  constructor(output: Output, scene: SceneKey, land: Land, floor: LandLook['floor']) {
     this.mixer = new Mixer(output);
     this.layers = [
       createWind(this.mixer),
@@ -47,6 +50,7 @@ export class Soundscape {
       createThunder(this.mixer),
       createWaters(this.mixer, land),
       createSteps(this.mixer, land, floor),
+      createChorus(this.mixer, scene, land),
     ];
   }
 
@@ -65,6 +69,7 @@ export class Soundscape {
     this.since += dt;
     if (this.since < PACE) return;
     this.mixer.setAll(heard.covered ? UNDER_PANEL : 1);
+    this.mixer.busy = false;
     for (const layer of this.layers) layer.update(heard, this.since);
     this.since = 0;
   }

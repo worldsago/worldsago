@@ -285,7 +285,7 @@ export async function createSimulation(
       // Opened within the click itself, or some browsers keep it silent.
       const output = openOutput();
       const { Soundscape } = await import('./sound/Soundscape');
-      if (!signal.aborted) soundscape = new Soundscape(output, land, look.floor);
+      if (!signal.aborted) soundscape = new Soundscape(output, where, land, look.floor);
     }
     whenAllowed(() => {
       begin().catch((error) => console.error('The sound did not start', error));
@@ -745,7 +745,13 @@ export async function createSimulation(
 
     showcase!.draw(dt, view.oldPose);
     if (!covered) drawScene();
-    soundscape?.update(dt, { ear: earOf(camera), walkers: animals, weather, covered });
+    soundscape?.update(dt, {
+      ear: earOf(camera),
+      walkers: animals,
+      hour: view.hour,
+      weather,
+      covered,
+    });
     placeRing(dt);
     placeLabels();
 

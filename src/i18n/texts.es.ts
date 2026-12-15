@@ -64,6 +64,17 @@ export const texts = {
           'Junto a los grandes saurópodos vivían aquí grandes terópodos depredadores, dinosaurios con placas en el lomo y ornitópodos herbívoros más pequeños.',
         ],
       ],
+      sounds: [
+        ['ok', 'En estas rocas hay huesos de ranas diminutas, que pesaban unos pocos gramos.'],
+        [
+          'mid',
+          'El saltamontes longicornio Archaboilus, del Jurásico de China, cantaba en un tono puro de unos 6,4 kHz, probablemente de noche. Se calculó a partir de la forma de sus alas (Gu et al. 2012).',
+        ],
+        [
+          'hyp',
+          'No sabemos si aquí también cantaban insectos parecidos ni cómo croaban las ranas de este lugar.',
+        ],
+      ],
       artistic:
         'el curso del río, las colinas y los lugares de los árboles son inventados. Las plantas son formas simplificadas de grupos conocidos por los fósiles: araucarias y otras coníferas, ginkgos, cícadas, helechos y colas de caballo, y no especies concretas.',
       quiz: [
@@ -95,6 +106,14 @@ export const texts = {
           'La Formación Hell Creek es un conjunto de capas de roca en Montana y las Dakotas de aproximadamente los últimos 2 millones de años del Cretácico. Aquí crecían sobre todo árboles de hoja ancha y otras plantas con flores, y junto a ellos coníferas, helechos y colas de caballo.',
         ],
         ['mid', 'Todavía no había grandes praderas de hierba.'],
+      ],
+      sounds: [
+        ['ok', 'Aquí vivían ranas y muchas especies de aves (Longrich et al. 2011).'],
+        [
+          'mid',
+          'La siringe de Vegavis, un ave de la misma época hallada en la Antártida, indica que su voz se parecía a la de los patos y gansos de hoy (Clarke et al. 2016).',
+        ],
+        ['hyp', 'No sabemos cómo sonaban las aves, las ranas y los insectos de aquí.'],
       ],
       artistic:
         'la colina con la cascada y unas montañas tan cercanas. La verdadera llanura de Hell Creek era baja y extensa, y las montañas se alzaban al oeste de ella.',
@@ -330,9 +349,12 @@ export const texts = {
   },
   guide: {
     howTitle: 'Cómo se usa',
-    how: 'Haz clic en un dinosaurio de la escena. A su alrededor aparecerán botones. «Detalles» despliega desde la derecha un panel con su modelo y su descripción, y tras «Observar» la cámara lo seguirá. Los botones verdes son acciones: elige qué debe hacer. En el panel, haz clic en las partes del cuerpo: la cabeza, las patas, la cola. Cada dato indica su nivel de certeza. El logotipo de arriba a la izquierda abre el menú: allí viajas a otra época, con los animales que vivían entonces, y abres la guía o el cuestionario. La pestaña del borde izquierdo muestra los animales de la escena, la de arriba la hora del día y el tiempo, y la de abajo los ajustes: las etiquetas, una persona a escala, el idioma y la calidad de imagen. Si el movimiento va a saltos, elige una calidad de imagen más baja.',
+    how: 'Haz clic en un dinosaurio de la escena. A su alrededor aparecerán botones. «Detalles» despliega desde la derecha un panel con su modelo y su descripción, y tras «Observar» la cámara lo seguirá. Los botones verdes son acciones: elige qué debe hacer. En el panel, haz clic en las partes del cuerpo: la cabeza, las patas, la cola. Cada dato indica su nivel de certeza. El logotipo de arriba a la izquierda abre el menú: allí viajas a otra época, con los animales que vivían entonces, y abres la guía o el cuestionario. La pestaña del borde izquierdo muestra los animales de la escena, la de arriba la hora del día y el tiempo, y la de abajo los ajustes: las etiquetas, una persona a escala, el sonido, el idioma y la calidad de imagen. Si el movimiento va a saltos, elige una calidad de imagen más baja.',
     where: 'Dónde estamos',
     artistic: 'Añadido artístico:',
+    sounds: 'Sonidos',
+    soundsInvented:
+      'todos los sonidos los crea el ordenador, no son grabaciones. Las voces de los animales pequeños y el volumen de los pasos son inventados. Los dinosaurios no emiten sonidos por sí solos, porque no conocemos sus voces.',
     inhabitants: 'Habitantes de la escena',
     proportions: 'Las proporciones de los cuerpos se basan en esqueletos.',
     colours:

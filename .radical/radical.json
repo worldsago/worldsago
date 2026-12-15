@@ -395,6 +395,12 @@
     ] },
     { "element": "65ce9797-30ae-4aa1-9417-f96b2dfa058f", "name": "Splashes in the river", "tests": [
       "e2e/sound.spec.ts › Splashes in the river"
+    ] },
+    { "element": "db2b277e-66ab-442d-ba66-084ad6707ffc", "name": "Small animals by day and night", "tests": [
+      "e2e/sound.spec.ts › Small animals by day and night"
+    ] },
+    { "element": "ad8ec80f-5e90-4ce9-bf15-941375ab41f8", "name": "Sounds told of in the guide", "tests": [
+      "e2e/sound.spec.ts › Sounds told of in the guide"
     ] }
   ]
 }

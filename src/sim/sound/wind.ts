@@ -8,10 +8,10 @@ const HARDEST = 3;
 export function createWind(mixer: Mixer): Layer {
   const dull = mixer.filter('lowpass', 300);
   const howl = mixer.filter('bandpass', 500, 2.5);
-  const air = mixer.loop('wind', mixer.noise('pink'), mixer.filter('highpass', 60), dull);
-  const whistle = mixer.loop('howl', mixer.noise('pink'), howl);
+  const air = mixer.loop('wind', () => mixer.noise('pink'), mixer.filter('highpass', 60), dull);
+  const whistle = mixer.loop('howl', () => mixer.noise('pink'), howl);
   const leaves = mixer.loop(
-    ...(['leaves', mixer.noise('white')] as const),
+    ...(['leaves', () => mixer.noise('white')] as const),
     ...[mixer.filter('highpass', 1800), mixer.filter('lowpass', 5200)],
   );
   let time = Math.random() * 100;
