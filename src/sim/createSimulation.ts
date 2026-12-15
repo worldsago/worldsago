@@ -21,6 +21,7 @@ import { SCENERY } from './lands';
 import { WATER } from './lands/land';
 import { Life } from './life/Life';
 import { Animal } from './animals/Animal';
+import type { Foot } from './animals/Footwork';
 import { DETAIL_OF, loadBodies, type Bodies, type Detail } from './loadBodies';
 import { Nursery } from './nursery';
 import { pick } from './picking';
@@ -135,6 +136,7 @@ interface AnimalHandle {
   glb?: THREE.Object3D;
   root: THREE.Group;
   creature: Creature;
+  footwork?: { feet: Foot[] };
   tag: HTMLDivElement & { shown?: string; size?: { width: number; height: number } };
   /** `posed`: its body follows what it does in this frame too; otherwise it only goes on. */
   update(dt: number, oldPose: boolean, posed?: boolean): void;
@@ -283,7 +285,7 @@ export async function createSimulation(
       // Opened within the click itself, or some browsers keep it silent.
       const output = openOutput();
       const { Soundscape } = await import('./sound/Soundscape');
-      if (!signal.aborted) soundscape = new Soundscape(output, land);
+      if (!signal.aborted) soundscape = new Soundscape(output, land, look.floor);
     }
     whenAllowed(() => {
       begin().catch((error) => console.error('The sound did not start', error));
@@ -743,7 +745,7 @@ export async function createSimulation(
 
     showcase!.draw(dt, view.oldPose);
     if (!covered) drawScene();
-    soundscape?.update(dt, { ear: earOf(camera), weather, covered });
+    soundscape?.update(dt, { ear: earOf(camera), walkers: animals, weather, covered });
     placeRing(dt);
     placeLabels();
 

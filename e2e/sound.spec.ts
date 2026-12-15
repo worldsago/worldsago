@@ -186,3 +186,79 @@ test('Waters louder nearby', async ({ page }) => {
   expect(there).toHaveProperty('river');
   expect(there).not.toHaveProperty('waterfall');
 });
+
+/** Hears one animal walk for a while, all others far away: the tones and the sides of its steps. */
+const steps = (page: Page, species: string, { away = 12, depth = 0 } = {}) =>
+  page.evaluate(
+    async ({ species, away, depth }) => {
+      const { dinos, life, camera, controls, state, sound } = window.__dbg!;
+      const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+      state.free = true;
+      const one = dinos.find(({ key }) => key === species)!;
+      // Where each was at first: an animal that was sent away comes back there.
+      const homes = ((window as unknown as { __homes?: number[] }).__homes ??= dinos.map(
+        ({ creature }) => creature.x,
+      ));
+      dinos.forEach(({ creature }, i) => (creature.x = creature === one.creature ? homes[i] : 330));
+      const { land } = life.ground;
+      if (depth) {
+        // In the river, as deep as asked.
+        let z = land.riverZ(one.creature.x);
+        while (land.ground(one.creature.x, z) < -1.25 - depth) z -= 0.2;
+        one.creature.z = z;
+      }
+      const tones: number[] = [];
+      const sides: number[] = [];
+      const { OscillatorNode: Tone, StereoPannerNode: Side } = window;
+      window.OscillatorNode = class extends Tone {
+        constructor(context: BaseAudioContext, options?: OscillatorOptions) {
+          super(context, options);
+          tones.push(options?.frequency ?? 0);
+        }
+      };
+      window.StereoPannerNode = class extends Side {
+        constructor(context: BaseAudioContext, options?: StereoPannerOptions) {
+          super(context, options);
+          sides.push(options?.pan ?? 0);
+        }
+      };
+      one.creature.obey('walk', life);
+      const before = { ...sound!.played };
+      for (let i = 0; i < 100; i++) {
+        // It is always on the right of the learner.
+        const { x, y, z } = one.root.position;
+        camera.position.set(x - away * 0.7, y + 3, z + away * 0.7);
+        controls.target.set(x - away * 0.7, y + 3, z - away);
+        await wait(80);
+      }
+      Object.assign(window, { OscillatorNode: Tone, StereoPannerNode: Side });
+      const count = (name: string) => (sound!.played[name] ?? 0) - (before[name] ?? 0);
+      return { tones, sides, step: count('step'), splash: count('splash') };
+    },
+    { species, away, depth },
+  );
+
+test('Steps of the animals nearby', async ({ page }) => {
+  test.setTimeout(120_000);
+  await toggleSound(page);
+  await scene(page);
+  const heavy = await steps(page, 'trex');
+  expect(heavy.step).toBeGreaterThan(3);
+  expect(heavy.splash).toBe(0);
+  // It walks on the right.
+  expect(heavy.sides.filter((side) => side > 0.2).length).toBeGreaterThan(0.8 * heavy.sides.length);
+  // From far away none is heard.
+  expect((await steps(page, 'trex', { away: 200 })).step).toBe(0);
+  // A small animal steps more lightly: higher.
+  const light = await steps(page, 'pachy', { away: 4 });
+  expect(light.step).toBeGreaterThan(3);
+  const middle = (all: number[]) => all.sort((a, b) => a - b)[all.length >> 1];
+  expect(middle(light.tones)).toBeGreaterThan(1.2 * middle(heavy.tones));
+});
+
+test('Splashes in the river', async ({ page }) => {
+  await toggleSound(page);
+  await scene(page);
+  const { splash } = await steps(page, 'trex', { depth: 0.4 });
+  expect(splash).toBeGreaterThan(0);
+});

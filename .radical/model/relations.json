@@ -707,6 +707,13 @@
     "targetId": "ecf1d5d3-db11-415d-aa93-5b830b78c2ed"
   },
   {
+    "id": "3eb5f90f-669e-4728-a2f0-d3af5ee99f5b",
+    "quote": "steps as a foot comes down, by the mass and the ground, and splashes, of the few nearest animals, with their direction",
+    "relationType": "derives",
+    "sourceId": "c5967792-b94d-4d6f-be44-806564a853f5",
+    "targetId": "37f4697d-bd28-4a45-8d40-16e87d45919f"
+  },
+  {
     "id": "3f2d99f8-3296-4b77-b9b3-7c1acfe74b0c",
     "relationType": "implements",
     "sourceId": "37790bfd-279b-4f9c-953f-59b0ee116206",
@@ -1393,6 +1400,12 @@
     "relationType": "satisfies",
     "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
     "targetId": "b7dd8d09-8461-459d-8425-ffe89daea167"
+  },
+  {
+    "id": "7dfe0bef-dd3e-4b7a-8faa-0b48fcb5f025",
+    "relationType": "verifies",
+    "sourceId": "32b1327f-526f-4037-9a66-6afa6e42d67b",
+    "targetId": "c5967792-b94d-4d6f-be44-806564a853f5"
   },
   {
     "id": "7e733134-6b6b-47d9-b3e6-32046bb46f42",
@@ -2112,6 +2125,12 @@
     "targetId": "ad1c15af-e245-4787-8306-a0aa7bd2eb99"
   },
   {
+    "id": "b4d411d8-8a15-4923-abf4-f419da0c0f3a",
+    "relationType": "satisfies",
+    "sourceId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c",
+    "targetId": "c5967792-b94d-4d6f-be44-806564a853f5"
+  },
+  {
     "id": "b500e184-d61e-4e10-b650-540813414a66",
     "relationType": "verifies",
     "sourceId": "851ac9fe-3d01-4952-a29f-c8d26b0888a8",
@@ -2209,6 +2228,12 @@
     "targetId": "e44d62e6-0e7a-4628-a28c-d34edaa40d60"
   },
   {
+    "id": "bd6b6845-bea6-47dd-b16f-79f0844804b7",
+    "relationType": "verifies",
+    "sourceId": "65ce9797-30ae-4aa1-9417-f96b2dfa058f",
+    "targetId": "c5967792-b94d-4d6f-be44-806564a853f5"
+  },
+  {
     "id": "bd72373a-1e86-4e62-bead-8115f004ceed",
     "quote": "it is worth defining the various actions an animal can do",
     "relationType": "derives",
@@ -2298,6 +2323,13 @@
     "relationType": "derives",
     "sourceId": "18a90daa-96b0-4f2f-9d1b-506010327f12",
     "targetId": "0a99da5e-192c-400c-8799-db0c6554d90f"
+  },
+  {
+    "id": "c45188c6-fad4-4576-8678-8e52bc123676",
+    "label": "hears when a foot comes down from",
+    "relationType": "interacts",
+    "sourceId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c",
+    "targetId": "e295d246-a50f-4611-8996-01296d18e8b0"
   },
   {
     "id": "c54be3af-9e06-4a80-9175-9eb48a746087",
