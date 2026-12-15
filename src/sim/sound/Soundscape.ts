@@ -1,9 +1,11 @@
 import type { Land } from '../lands/land';
+import type { LandLook } from '../scenery';
 import type { SkyWeather } from '../weather';
 import { Mixer } from './Mixer';
 import type { Output } from './output';
 import type { Ear } from './place';
 import { createRainfall } from './rainfall';
+import { createSteps, type Walker } from './steps';
 import { createThunder } from './thunder';
 import { createWaters } from './waters';
 import { createWind } from './wind';
@@ -11,6 +13,8 @@ import { createWind } from './wind';
 /** What there is to hear in a frame. */
 export interface Heard {
   ear: Ear;
+  /** The animals of the scene. */
+  walkers: readonly Walker[];
   weather: SkyWeather;
   /** The panel lies over the whole scene. */
   covered: boolean;
@@ -20,6 +24,8 @@ export interface Heard {
 export interface Layer {
   /** `dt`: the seconds since the last time. */
   update(heard: Heard, dt: number): void;
+  /** The same in every frame, for what must not be missed. */
+  frame?(heard: Heard, dt: number): void;
 }
 
 /** Seconds between two changes of what goes on and on. */
@@ -33,13 +39,14 @@ export class Soundscape {
   private readonly layers: Layer[];
   private since = PACE;
 
-  constructor(output: Output, land: Land) {
+  constructor(output: Output, land: Land, floor: LandLook['floor']) {
     this.mixer = new Mixer(output);
     this.layers = [
       createWind(this.mixer),
       createRainfall(this.mixer),
       createThunder(this.mixer),
       createWaters(this.mixer, land),
+      createSteps(this.mixer, land, floor),
     ];
   }
 
@@ -54,6 +61,7 @@ export class Soundscape {
   }
 
   update(dt: number, heard: Heard) {
+    for (const layer of this.layers) layer.frame?.(heard, dt);
     this.since += dt;
     if (this.since < PACE) return;
     this.mixer.setAll(heard.covered ? UNDER_PANEL : 1);

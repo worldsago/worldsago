@@ -389,6 +389,12 @@
     ] },
     { "element": "b9cfe160-b370-4d85-89c3-455216004c0d", "name": "Waters louder nearby", "tests": [
       "e2e/sound.spec.ts › Waters louder nearby"
+    ] },
+    { "element": "32b1327f-526f-4037-9a66-6afa6e42d67b", "name": "Steps of the animals nearby", "tests": [
+      "e2e/sound.spec.ts › Steps of the animals nearby"
+    ] },
+    { "element": "65ce9797-30ae-4aa1-9417-f96b2dfa058f", "name": "Splashes in the river", "tests": [
+      "e2e/sound.spec.ts › Splashes in the river"
     ] }
   ]
 }
