@@ -1975,7 +1975,7 @@
   },
   {
     "id": "aed49aee-1cf4-422a-8cc0-e1401790d6ec",
-    "quote": "ok start with 1, 2, 3, 4\na switch and a slider in the settings\nwith the sound off at first",
+    "quote": "a switch and a slider in the settings\nwith the sound off at first",
     "relationType": "derives",
     "sourceId": "cc36f959-00ca-49b4-b799-f8467cd92745",
     "targetId": "37f4697d-bd28-4a45-8d40-16e87d45919f"
