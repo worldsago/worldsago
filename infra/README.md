@@ -2,10 +2,10 @@
 
 Terraform for the two static sites and their pipeline, each site served from a private S3 bucket through CloudFront over HTTPS:
 
-| Name                                    | What                    | From                                              |
-| --------------------------------------- | ----------------------- | ------------------------------------------------- |
-| `app.<domain>`                          | the app (the simulator) | `npm run build`, `out/`                           |
-| `<domain>`, `www.<domain>` → `<domain>` | the site                | not in the repository yet: its bucket stays empty |
+| Name                                    | What                    | From                              |
+| --------------------------------------- | ----------------------- | --------------------------------- |
+| `app.<domain>`                          | the app (the simulator) | `npm run build`, `out/`           |
+| `<domain>`, `www.<domain>` → `<domain>` | the site                | `npm run build:site`, `site/out/` |
 
 One certificate (ACM, us-east-1) covers `<domain>` and `*.<domain>`. A CloudFront Function reads `/` as `index.html` (and, on the site, sends `www` to the bare domain). Every answer carries the security headers and the content policy of `csp.json`. The deploy workflow (`.github/workflows/deploy.yml`) signs in with GitHub OIDC: no AWS keys are kept in GitHub.
 
@@ -30,18 +30,18 @@ One certificate (ACM, us-east-1) covers `<domain>` and `*.<domain>`. A CloudFron
    If the domain is registered in another account (or at another registrar), set `create_hosted_zone = true`: apply the zone first (`terraform apply -target=aws_route53_zone.this`), set the domain's name servers to `terraform output name_servers`, then apply the rest.
 5. **GitHub**, once the repository is there. In `terraform.tfvars` set `github_repository = "<owner>/<name>"` and `github_repository_ids` (`gh api repos/<owner>/<name> --jq '.owner.id, .id'`: GitHub names the repository in the OIDC subject with its ids), and `create_github_oidc_provider = false` if the account already has GitHub's OIDC provider. `terraform apply`, then in the repository → Settings → Secrets and variables → Actions add the values of `terraform output`. As secrets, those that hold the number of the AWS account, which the logs of a public repository would otherwise show to all: `AWS_DEPLOY_ROLE_ARN`, `APP_BUCKET`, `SITE_BUCKET`. As variables: `APP_DISTRIBUTION_ID`, `SITE_DISTRIBUTION_ID` (and `AWS_REGION` if not `eu-central-1`).
 
-From then on every push and pull request builds the app on GitHub and checks the rules of its code (the tests that open no page), and a push to `master` that passes deploys that build to `app.<domain>`. The tests of the 3D scene, the cost of a picture and `radical check` are run on the maker's computer (`npm run check`), not on GitHub, whose runners have no graphics processor to draw the scene with. `master` takes changes only through pull requests whose branch is up to date and whose check is green (the repository's rule "master: through pull requests with a green check"). A tree is checked once: a check that passes leaves a mark (an artifact `checked-<tree>`, kept 3 days), and a push to `master` whose tree has one, as a merge of an up-to-date pull request leaves it, runs no test again: it builds and deploys. The site's deploy step is added to the workflow with the site.
+From then on every push and pull request builds the app and the site on GitHub, checks the rules of the code (the tests that open no page) and opens the pages of the site, and a push to `master` that passes deploys both builds, to `app.<domain>` and `<domain>`. The tests of the 3D scene, the cost of a picture and `radical check` are run on the maker's computer (`npm run check`), not on GitHub, whose runners have no graphics processor to draw the scene with. `master` takes changes only through pull requests whose branch is up to date and whose check is green (the repository's rule "master: through pull requests with a green check"). A tree is checked once: a check that passes leaves a mark (an artifact `checked-<tree>`, kept 3 days), and a push to `master` whose tree has one, as a merge of an up-to-date pull request leaves it, runs no test again: it builds and deploys.
 
 ## To know
 
-- The app is the root of the repository, and the site is not there yet.
+- The app is the root of the repository, and the site is in `site/`.
 - No test-data bucket and no CI role: the tests need no private files, so the check reaches AWS only to deploy.
 - The deploy role is made only when `github_repository` is set: the rest can be applied before the repository is on GitHub.
 - Mail records are made only when `mail.json` exists (its shape is described in `mail.tf`).
 
 ## Analytics
 
-The site has no analytics script and sets no cookie, so it needs no consent screen; the app keeps only the learner's own settings (language, picture quality) in the browser's local storage. CloudFront writes the access logs of both distributions (`analytics.tf`) into the private bucket `worldsago-logs-<account>` in us-east-1, without the visitor's IP address, cookies or query strings; they are deleted after 400 days. To read them:
+The site has no analytics script and sets no cookie, so it needs no consent screen; it keeps only the chosen language in the browser's local storage, and the app only the learner's own settings (language, picture quality) in the browser's local storage. CloudFront writes the access logs of both distributions (`analytics.tf`) into the private bucket `worldsago-logs-<account>` in us-east-1, without the visitor's IP address, cookies or query strings; they are deleted after 400 days. To read them:
 
 ```sh
 node infra/analytics.mjs                 # the last 30 days

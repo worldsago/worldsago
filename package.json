@@ -6,11 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "preview": "serve out -l tcp://127.0.0.1:8137 --no-clipboard",
-    "typecheck": "tsc --noEmit",
-    "format": "prettier --write src e2e",
+    "dev:site": "NEXT_PUBLIC_APP_URL=http://127.0.0.1:3000 next dev site -H 127.0.0.1 -p 3001",
+    "build:site": "next build site",
+    "preview:site": "serve site/out -l tcp://127.0.0.1:8138 --no-clipboard",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p site",
+    "format": "prettier --write src site e2e",
     "test:e2e": "playwright test",
     "measure": "playwright test --project=performance --no-deps",
-    "check": "next build && PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/report.json RADICAL_METRICS_DIR=test-results/metrics playwright test --reporter=list,json && sh radical.sh check --report test-results/report.json --metrics test-results/metrics"
+    "check": "next build && next build site && PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/report.json RADICAL_METRICS_DIR=test-results/metrics playwright test --reporter=list,json && sh radical.sh check --report test-results/report.json --metrics test-results/metrics"
   },
   "dependencies": {
     "next": "16.5.1",
