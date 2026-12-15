@@ -195,7 +195,7 @@ test('Land of the Morrison', async ({ page }) => {
   await page.getByRole('button', { name: 'Przewodnik' }).click();
   const panel = page.locator('#panel');
   await expect(panel.getByText('rozległa, płaska równina')).toBeVisible();
-  await expect(panel.locator('.artistic')).toContainText(
+  await expect(panel.locator('.artistic').first()).toContainText(
     'bieg rzeki, pagórki i miejsca drzew są wymyślone',
   );
   await expect(panel.locator('.inhabitant')).toHaveText(

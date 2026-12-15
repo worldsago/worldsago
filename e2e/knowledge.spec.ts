@@ -146,7 +146,7 @@ test('Young Triceratops selected', async ({ page }) => {
 test('Waterfall marked as artistic', async ({ page }) => {
   await openMenu(page);
   await page.getByRole('button', { name: 'Przewodnik' }).click();
-  await expect(page.locator('#panel .artistic')).toContainText(
+  await expect(page.locator('#panel .artistic').first()).toContainText(
     'Dodatek artystyczny: wzgórze z wodospadem',
   );
   // Looking at the waterfall, the learner sees it in the scene too.

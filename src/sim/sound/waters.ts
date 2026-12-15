@@ -13,12 +13,13 @@ export function createWaters(mixer: Mixer, land: Land): Layer {
   const { context } = mixer;
   const riverSide = new StereoPannerNode(context);
   const flow = mixer.loop(
-    ...(['river', mixer.noise('pink')] as const),
+    ...(['river', () => mixer.noise('pink')] as const),
     ...[mixer.filter('highpass', 220), mixer.filter('lowpass', 1100), riverSide],
   );
-  const bubbles = grains(context, {
-    ...{ often: 38, pitch: [320, 1300], lasts: [0.04, 0.16], rises: 0.35 },
-  });
+  const bubbles = () =>
+    grains(context, {
+      ...{ often: 38, pitch: [320, 1300], lasts: [0.04, 0.16], rises: 0.35 },
+    });
   const gurgle = mixer.loop('gurgle', bubbles, riverSide);
 
   const { churn } = land;
@@ -27,7 +28,7 @@ export function createWaters(mixer: Mixer, land: Land): Layer {
   const fall =
     churn &&
     mixer.loop(
-      ...(['waterfall', mixer.noise('pink')] as const),
+      ...(['waterfall', () => mixer.noise('pink')] as const),
       ...[mixer.filter('highpass', 70), dulled, fallSide],
     );
 
@@ -50,7 +51,7 @@ export function createWaters(mixer: Mixer, land: Land): Layer {
 }
 
 /** The place of the river nearest to the ear: it bends, so not always straight across. */
-function nearest(land: Land, ear: Ear) {
+export function nearest(land: Land, ear: Ear) {
   let best = from(ear, ear.x, WATER, land.riverZ(ear.x));
   for (let aside = -60; aside <= 60; aside += 10) {
     const x = ear.x + aside;

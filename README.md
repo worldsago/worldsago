@@ -111,7 +111,8 @@ name it (`found`) and lived at the chosen time (`lived`).
 
 Each scene has its own land, river and plants in `src/sim/lands/`. Hell Creek is a forest by a
 river, with a waterfall and mountains added; Morrison is a flat, dry plain with trees mostly by
-the water. A new scene needs an entry in all these places.
+the water. The small animals heard in it are in `src/sim/sound/chorus.ts`, and what is known of them
+in `sounds` of every dictionary. A new scene needs an entry in all these places.
 
 ## The site
 

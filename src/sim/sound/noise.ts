@@ -5,7 +5,7 @@ export type Colour = 'white' | 'pink' | 'brown';
 const LOUDNESS = 0.2;
 
 /** A sound in two ears that can go on without end: its end runs over into its beginning. */
-export function noise(context: BaseAudioContext, colour: Colour, seconds = 6) {
+export function noise(context: BaseAudioContext, colour: Colour, seconds = 5) {
   const length = Math.round(seconds * context.sampleRate);
   const over = Math.round(0.25 * context.sampleRate);
   const buffer = context.createBuffer(2, length, context.sampleRate);
@@ -42,7 +42,8 @@ function coloured(colour: Colour, length: number) {
 /** Brings a buffer to the loudness that all have. */
 export function evened(buffer: AudioBuffer) {
   const ears = Array.from({ length: buffer.numberOfChannels }, (_, i) => buffer.getChannelData(i));
-  const power = ears.reduce((sum, data) => sum + data.reduce((s, v) => s + v * v, 0), 0);
+  let power = 0;
+  for (const data of ears) for (let i = 0; i < data.length; i++) power += data[i] ** 2;
   const scale = LOUDNESS / (Math.sqrt(power / ears.length / buffer.length) || 1);
   for (const data of ears) for (let i = 0; i < data.length; i++) data[i] *= scale;
   return buffer;

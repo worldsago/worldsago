@@ -10,6 +10,8 @@ export interface SceneTexts {
   where: string;
   /** What is told of the land and its plants. */
   about: Fact[];
+  /** What is known of the voices of its small animals. */
+  sounds: Fact[];
   /** What in it is not as science has it. */
   artistic: string;
   /** The label of that in the scene, where it has a place there. */
@@ -50,6 +52,17 @@ const scenes: Record<SceneKey, SceneTexts> = {
         'Obok wielkich zauropodów żyły tu duże drapieżne teropody, dinozaury z płytami na grzbiecie i mniejsze roślinożerne ornitopody.',
       ],
     ],
+    sounds: [
+      ['ok', 'W tych skałach są kości maleńkich żab, które ważyły kilka gramów.'],
+      [
+        'mid',
+        'Pasikonik Archaboilus z jury Chin grał czystym tonem ok. 6,4 kHz, pewnie nocą. Wyliczono to z kształtu jego skrzydeł (Gu i in. 2012).',
+      ],
+      [
+        'hyp',
+        'Czy podobne pasikoniki grały także tutaj i jak odzywały się tutejsze żaby, nie wiemy.',
+      ],
+    ],
     artistic:
       'bieg rzeki, pagórki i miejsca drzew są wymyślone. Rośliny to uproszczone kształty grup znanych ze skamieniałości: araukarii i innych iglastych, miłorzębów, sagowców, paproci i skrzypów, a nie konkretne gatunki.',
     quiz: [
@@ -78,6 +91,14 @@ const scenes: Record<SceneKey, SceneTexts> = {
         'Formacja Hell Creek to warstwy skał w Montanie i Dakotach z ostatnich ok. 2 mln lat kredy. Rosły tu głównie drzewa liściaste i inne rośliny kwiatowe, a obok nich iglaste, paprocie i skrzypy.',
       ],
       ['mid', 'Rozległych łąk trawiastych jeszcze nie było.'],
+    ],
+    sounds: [
+      ['ok', 'Żyły tu żaby i wiele gatunków ptaków (Longrich i in. 2011).'],
+      [
+        'mid',
+        'Krtań wegawisa, ptaka z tego samego czasu z Antarktydy, wskazuje, że odzywał się podobnie do dzisiejszych kaczek i gęsi (Clarke i in. 2016).',
+      ],
+      ['hyp', 'Jak brzmiały tutejsze ptaki, żaby i owady, nie wiemy.'],
     ],
     artistic:
       'wzgórze z wodospadem i góry tak blisko. Prawdziwa równina Hell Creek była niska i rozległa, a góry wznosiły się na zachód od niej.',
@@ -389,9 +410,12 @@ export const texts = {
   },
   guide: {
     howTitle: 'Jak korzystać',
-    how: 'Kliknij dinozaura w scenie. Wokół niego pojawią się przyciski. „Szczegóły” wysuną z prawej panel z jego modelem i opisem, a po „Obserwuj” kamera pójdzie za nim. Zielone przyciski to akcje: wybierz, co ma zrobić. W panelu klikaj części ciała: głowę, nogi, ogon. Każdy fakt ma oznaczony poziom pewności. Logo u góry po lewej otwiera menu: przeniesiesz się w nim w inny czas, do zwierząt, które wtedy żyły, i otworzysz przewodnik albo quiz. Zakładka przy lewej krawędzi pokazuje zwierzęta sceny, ta u góry porę dnia i pogodę, a ta na dole ustawienia: etykiety, człowieka dla skali, język i jakość obrazu. Gdy ruch jest nierówny, wybierz niższą jakość obrazu.',
+    how: 'Kliknij dinozaura w scenie. Wokół niego pojawią się przyciski. „Szczegóły” wysuną z prawej panel z jego modelem i opisem, a po „Obserwuj” kamera pójdzie za nim. Zielone przyciski to akcje: wybierz, co ma zrobić. W panelu klikaj części ciała: głowę, nogi, ogon. Każdy fakt ma oznaczony poziom pewności. Logo u góry po lewej otwiera menu: przeniesiesz się w nim w inny czas, do zwierząt, które wtedy żyły, i otworzysz przewodnik albo quiz. Zakładka przy lewej krawędzi pokazuje zwierzęta sceny, ta u góry porę dnia i pogodę, a ta na dole ustawienia: etykiety, człowieka dla skali, dźwięk, język i jakość obrazu. Gdy ruch jest nierówny, wybierz niższą jakość obrazu.',
     where: 'Gdzie jesteśmy',
     artistic: 'Dodatek artystyczny:',
+    sounds: 'Dźwięki',
+    soundsInvented:
+      'wszystkie dźwięki tworzy komputer, nie są to nagrania. Głosy małych zwierząt i głośność kroków są wymyślone. Dinozaury same się nie odzywają, bo ich głosów nie znamy.',
     inhabitants: 'Mieszkańcy sceny',
     proportions: 'Proporcje ciał opierają się na szkieletach.',
     colours: 'Kolory skóry i piór są nieznane, w symulacji wymyślone.',

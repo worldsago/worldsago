@@ -8,7 +8,7 @@ import { ModelCredit } from './ModelCredit';
 /** How to use the simulator, what the scene shows, and whose the models are. */
 export function GuidePanel({ time }: { time: number }) {
   const { guide: t, scenes } = useTexts();
-  const { about, artistic } = scenes[sceneAt(time)!];
+  const { about, artistic, sounds } = scenes[sceneAt(time)!];
   const known = useSpecies();
   const species = speciesAt(time);
   return (
@@ -27,6 +27,15 @@ export function GuidePanel({ time }: { time: number }) {
         ))}
         <p className="artistic">
           <b>{t.artistic}</b> {artistic}
+        </p>
+      </div>
+      <div className="sec">
+        <h3>{t.sounds}</h3>
+        {sounds.map((fact) => (
+          <FactText key={fact[1]} fact={fact} />
+        ))}
+        <p className="artistic">
+          <b>{t.artistic}</b> {t.soundsInvented}
         </p>
       </div>
       <div className="sec">

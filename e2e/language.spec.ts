@@ -132,7 +132,8 @@ test('Language changed in the settings', async ({ page }) => {
     await expect(panel.locator('h2')).toHaveText(t.guide.howTitle);
     await expect(panel).toContainText(t.guide.how);
     await expect(panel).toContainText(t.scenes.hellCreek.about[0][1]);
-    await expect(panel.locator('.artistic')).toContainText(t.scenes.hellCreek.artistic);
+    const artistic = panel.locator('.artistic');
+    await expect(artistic).toContainText([t.scenes.hellCreek.artistic, t.guide.soundsInvented]);
     await expect(panel.locator('.legend')).toContainText(t.confidence.hyp.short);
     await expect(panel.locator('.inhabitant', { hasText: animal.name })).toHaveCount(1);
 

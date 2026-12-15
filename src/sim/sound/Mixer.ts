@@ -7,7 +7,6 @@ const FADE = 0.4;
 
 /** A sound that goes on and on, and how loud it is. */
 export interface Loop {
-  level: GainNode;
   set(level: number): void;
 }
 
@@ -21,6 +20,8 @@ export class Mixer {
   readonly levels: Record<string, number> = {};
   /** How often each sound that ends by itself was played. */
   readonly played: Record<string, number> = {};
+  /** A loop was made since the last update: the next has to wait. */
+  busy = false;
 
   constructor(output: Output) {
     this.context = output.context;
@@ -49,20 +50,31 @@ export class Mixer {
     return new BiquadFilterNode(this.context, { type, frequency, Q });
   }
 
-  /** Plays a buffer on and on through some nodes; silent until it is set. */
-  loop(name: string, buffer: AudioBuffer, ...through: AudioNode[]): Loop {
-    const source = new AudioBufferSourceNode(this.context, { buffer, loop: true });
+  /**
+   * Plays a buffer on and on through some nodes; silent until it is set. It is made only when it is
+   * first to be heard, and no two in one moment, or the picture would stand still meanwhile.
+   */
+  loop(name: string, make: () => AudioBuffer, ...through: AudioNode[]): Loop {
     const level = new GainNode(this.context, { gain: 0 });
-    let last: AudioNode = source;
-    for (const node of [...through, level]) last = last.connect(node);
+    let last: AudioNode | undefined;
+    for (const node of [...through, level]) last = last?.connect(node) ?? node;
     level.connect(this.bus);
-    // Two loops of one buffer are not to be heard as one.
-    source.start(0, Math.random() * buffer.duration);
-    this.sources.push(source);
     this.levels[name] = 0;
+    let playing = false;
+    const begin = () => {
+      const buffer = make();
+      const source = new AudioBufferSourceNode(this.context, { buffer, loop: true });
+      source.connect(through[0] ?? level);
+      // Two loops of one buffer are not to be heard as one.
+      source.start(0, Math.random() * buffer.duration);
+      this.sources.push(source);
+      playing = true;
+      this.busy = true;
+    };
     return {
-      level,
       set: (value) => {
+        if (!playing && value > 0.001 && !this.busy) begin();
+        if (!playing) return;
         this.levels[name] = value;
         this.glide(level.gain, value);
       },
