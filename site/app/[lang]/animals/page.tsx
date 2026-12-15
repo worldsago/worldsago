@@ -3,7 +3,6 @@ import { animalsIn } from '../../../animals';
 import { Atlas } from '../../../components/Atlas';
 import { Footer } from '../../../components/Footer';
 import { Ruler } from '../../../components/Ruler';
-import { Edge } from '../../../components/Shapes';
 import { langOf, metaOf, type InLang } from '../../../meta';
 import { SITE_TEXTS } from '../../../texts';
 
@@ -33,21 +32,17 @@ export default async function Animals({ params }: InLang) {
   ]);
   return (
     <>
-      <div className="red">
-        <div className="inner heading">
-          <h1>{heading}</h1>
-          <p>{lead}</p>
-        </div>
-        <Edge below="sand" />
+      <div className="inner heading">
+        <h1>{heading}</h1>
+        <p>{lead}</p>
       </div>
       <main id="content">
-        <div className="sand measured">
+        <div className="lichen measured">
           <div className="inner">
             <Ruler animals={measured} human={human} label={ruler(names)} />
           </div>
         </div>
-        <Edge above="sand" below="dark" />
-        <section className="dark atlas">
+        <section className="atlas">
           <div className="inner">
             <Atlas
               lang={lang}
@@ -57,7 +52,6 @@ export default async function Animals({ params }: InLang) {
             />
           </div>
         </section>
-        <Edge above="dark" below="night" />
       </main>
       <Footer lang={lang} closing={closing} />
     </>

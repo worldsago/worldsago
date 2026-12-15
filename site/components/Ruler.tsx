@@ -1,4 +1,5 @@
 import type { Animal } from '../animals';
+import { Human } from './Shapes';
 
 const GAP = 1.4;
 
@@ -39,8 +40,7 @@ export function Ruler({
         ))}
         <g className="human">
           <g transform={`translate(${x} 0)`}>
-            <circle cx=".42" cy="-1.6" r=".16" />
-            <path d="M.18 -1.38H.66L.74 -.75H.6L.58 0H.45L.42 -.68L.39 0H.26L.24 -.75H.1Z" />
+            <Human />
           </g>
           <text x={x} y={2.1}>
             {human}

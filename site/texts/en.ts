@@ -31,6 +31,8 @@ export const texts: SiteTexts = {
     },
     between:
       'Stegosaurus and T. rex never met: 86 million years lie between them. Between T. rex and us there are only 66 million.',
+    gap: (time: number) => `${time} million years`,
+    today: 'Today',
     animals: 'Compare how big they were and when they lived.',
     myths: 'Find out which popular stories aren’t true.',
     evidence: 'How do we know?',
@@ -165,7 +167,7 @@ export const texts: SiteTexts = {
   credits: {
     title: 'Authors of the 3D models',
     about:
-      'The silhouettes on this site were made from 3D models shared by their authors. We changed their scale and pose. The same models appear in the picture of the app.',
+      'The silhouettes on this site were made from 3D models shared by their authors. We changed their scale and pose. The same models appear in the pictures of the app.',
     by: 'by',
   },
 };

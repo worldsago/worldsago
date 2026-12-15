@@ -31,6 +31,8 @@ export const texts: SiteTexts = {
     },
     between:
       'El estegosaurio y el tiranosaurio nunca se encontraron: los separan 86 millones de años. Al tiranosaurio y a nosotros, solo 66 millones.',
+    gap: (time: number) => `${time} millones de años`,
+    today: 'Hoy',
     animals: 'Compara su tamaño y la época en que vivieron.',
     myths: 'Descubre qué historias populares no son ciertas.',
     evidence: '¿Cómo lo sabemos?',
@@ -167,7 +169,7 @@ export const texts: SiteTexts = {
   credits: {
     title: 'Autores de los modelos 3D',
     about:
-      'Las siluetas de este sitio se hicieron a partir de modelos 3D que sus autores compartieron. Cambiamos su escala y su postura. Los mismos modelos aparecen en la imagen de la aplicación.',
+      'Las siluetas de este sitio se hicieron a partir de modelos 3D que sus autores compartieron. Cambiamos su escala y su postura. Los mismos modelos aparecen en las imágenes de la aplicación.',
     by: 'de',
   },
 };

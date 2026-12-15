@@ -21,18 +21,12 @@ export function Silhouette({ of, scale }: { of: Drawn; scale?: number }) {
   );
 }
 
-/** The edge of a layer of rock: the colour of the one below, over the one above. */
-export function Edge({ above, below }: { above?: string; below: string }) {
+/** A human of 1.76 m, drawn in metres from the ground up. */
+export function Human() {
   return (
-    <div className={above}>
-      <svg
-        className={`edge ${below}-edge`}
-        viewBox="0 0 1280 60"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path d="M0 34Q320 2 660 26T1280 14V60H0Z" />
-      </svg>
-    </div>
+    <>
+      <circle cx=".42" cy="-1.6" r=".16" />
+      <path d="M.18 -1.38H.66L.74 -.75H.6L.58 0H.45L.42 -.68L.39 0H.26L.24 -.75H.1Z" />
+    </>
   );
 }

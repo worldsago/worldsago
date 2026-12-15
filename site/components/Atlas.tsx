@@ -46,7 +46,7 @@ export function Atlas({ lang, animals, meet, texts }: Props) {
       </div>
       <div className="cards">
         {animals.filter(FILTERS[filter]).map((animal) => (
-          <article key={animal.key} id={animal.key}>
+          <article key={animal.key} id={animal.key} className={animal.scene}>
             <div className="drawn">
               <div style={{ width: `${(animal.length / longest) * 100}%` }}>
                 <Silhouette of={animal} />

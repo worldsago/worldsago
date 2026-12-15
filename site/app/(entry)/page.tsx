@@ -22,7 +22,7 @@ export default function Entry() {
       <ul>
         {LANGS.map((lang) => (
           <li key={lang}>
-            <a className="button light" href={pageAt(lang, 'home')} lang={lang} hrefLang={lang}>
+            <a className="button" href={pageAt(lang, 'home')} lang={lang} hrefLang={lang}>
               {LANGUAGES[lang].name}
             </a>
           </li>

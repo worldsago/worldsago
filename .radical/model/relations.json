@@ -134,6 +134,12 @@
     "targetId": "9ee67f80-4753-41e7-9ab1-5a68cb4207de"
   },
   {
+    "id": "0ec14cab-356f-495d-8940-cb16be14d925",
+    "relationType": "satisfies",
+    "sourceId": "c3518753-6228-4154-9ab7-868c64afba35",
+    "targetId": "2b013fe9-7941-49c5-a5c1-76df803f242b"
+  },
+  {
     "id": "111d85ba-5a27-4b0a-a08e-54027da1f7f8",
     "relationType": "illustrates",
     "sourceId": "9347edb1-86d2-4a3c-9ea0-c8d1c07ae0ca",
@@ -803,6 +809,12 @@
     "relationType": "verifies",
     "sourceId": "3de11b81-030b-44d2-93f1-38d416d17791",
     "targetId": "27432c49-7ffc-4d5a-83a2-6a1a0f085cb8"
+  },
+  {
+    "id": "445f70ea-e18c-4c75-98d3-82b8be7d680a",
+    "relationType": "verifies",
+    "sourceId": "4992de28-2312-4f91-8dbf-33c003825d0a",
+    "targetId": "2b013fe9-7941-49c5-a5c1-76df803f242b"
   },
   {
     "id": "44b2eab7-e23f-4a4e-8810-0e83bd89c17d",
@@ -2213,6 +2225,13 @@
     "relationType": "verifies",
     "sourceId": "2037b778-60eb-422f-b8fc-7b9d88a49424",
     "targetId": "fb0ccc1b-f7e4-49cf-a86e-524bc1bd4148"
+  },
+  {
+    "id": "b6f23afe-9aea-4daf-b48f-73ad9e970c1a",
+    "quote": "improve the style, the colours",
+    "relationType": "derives",
+    "sourceId": "2b013fe9-7941-49c5-a5c1-76df803f242b",
+    "targetId": "8ec07e5f-05d0-4a5c-a306-da121ee5b49b"
   },
   {
     "id": "b7a78e00-84b6-435e-9bdb-68d3968f383d",

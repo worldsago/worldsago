@@ -22,7 +22,7 @@ export async function Footer({
         {children}
         <div className="closing">
           <p>{closing}</p>
-          <a className="button light" href={appAt(lang, 66)}>
+          <a className="button" href={appAt(lang, 66)}>
             {open}
           </a>
         </div>

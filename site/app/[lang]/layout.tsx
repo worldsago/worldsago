@@ -7,7 +7,7 @@ import { langOf, type InLang } from '../../meta';
 import { SITE_TEXTS } from '../../texts';
 import '../site.css';
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#a83722' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0b1612' };
 export const dynamicParams = false;
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
 

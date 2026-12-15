@@ -133,6 +133,41 @@ test('Site leads to the application', async ({ page }) => {
   }
 });
 
+test('Worlds shown on the front page', async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/pl');
+    // The scene opens the page, and each of the worlds.
+    const views = page.locator('.hero img, .place img');
+    await expect(views).toHaveCount(3);
+    for (const view of await views.all()) {
+      await view.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => view.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+    // Those beside one another stand on one line.
+    const lines = await page.locator('.herd').evaluateAll((herds) =>
+      herds.map((herd) => {
+        const rows = new Map<number, Set<number>>();
+        for (const li of herd.children) {
+          const row = Math.round(li.getBoundingClientRect().top);
+          const line = Math.round(li.querySelector('.stand')!.getBoundingClientRect().bottom);
+          rows.set(row, (rows.get(row) ?? new Set()).add(line));
+        }
+        return [...rows.values()].map(({ size }) => size);
+      }),
+    );
+    expect(lines.flat().every((size) => size === 1)).toBe(true);
+    // The time between the worlds, and since then, to scale.
+    const [first, second] = await page
+      .locator('.gap')
+      .evaluateAll((gaps) => gaps.map((gap) => gap.getBoundingClientRect().width));
+    const { hellCreek, morrison } = SCENES;
+    expect(first / second).toBeCloseTo((morrison.best - hellCreek.best) / hellCreek.best, 1);
+  }
+});
+
 test('Animals of the site filtered', async ({ page }) => {
   await page.goto('/pl/animals');
   const names = page.locator('article h3');

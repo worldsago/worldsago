@@ -2,7 +2,6 @@ import { animalsIn, quizIn } from '../../../animals';
 import { Footer } from '../../../components/Footer';
 import { Myths } from '../../../components/Myths';
 import { Quiz } from '../../../components/Quiz';
-import { Edge } from '../../../components/Shapes';
 import { langOf, metaOf, type InLang } from '../../../meta';
 import { SITE_TEXTS } from '../../../texts';
 
@@ -19,14 +18,11 @@ export default async function MythsPage({ params }: InLang) {
   const questions = await quizIn(lang);
   return (
     <>
-      <div className="red">
-        <div className="inner heading">
-          <h1>{t.heading}</h1>
-        </div>
-        <Edge below="sand" />
+      <div className="inner heading">
+        <h1>{t.heading}</h1>
       </div>
       <main id="content">
-        <section className="sand ask">
+        <section className="lichen ask">
           <div className="inner">
             <Myths
               lang={lang}
@@ -39,8 +35,7 @@ export default async function MythsPage({ params }: InLang) {
             />
           </div>
         </section>
-        <Edge above="sand" below="rust" />
-        <section className="rust quiz">
+        <section className="quiz">
           <div className="inner">
             <Quiz
               lang={lang}
@@ -52,7 +47,6 @@ export default async function MythsPage({ params }: InLang) {
             />
           </div>
         </section>
-        <Edge above="rust" below="night" />
       </main>
       <Footer lang={lang} closing={t.closing} />
     </>
