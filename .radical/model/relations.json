@@ -318,6 +318,12 @@
     "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
   },
   {
+    "id": "20252653-2784-4e6f-a8d1-45ba755908c2",
+    "relationType": "verifies",
+    "sourceId": "5d919646-43e8-4ed6-868c-7dc597c2208a",
+    "targetId": "d3902fb9-7743-4964-858f-fbf56ab5f65c"
+  },
+  {
     "id": "2182d330-fd8a-41fb-b419-3ce7dbf0c956",
     "quote": "improve the way the worlds are loaded ... I want to have the progress in the middle ... with the logo ... something pretty",
     "relationType": "derives",
@@ -444,6 +450,13 @@
     "relationType": "satisfies",
     "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
     "targetId": "9a6e6064-2928-41f4-93b5-465434fdc756"
+  },
+  {
+    "id": "2e23e819-884d-4f61-bf57-c4e09bf55532",
+    "quote": "Add such a note [a short note on privacy] in the footer of the site, in three languages?",
+    "relationType": "derives",
+    "sourceId": "d3902fb9-7743-4964-858f-fbf56ab5f65c",
+    "targetId": "e7ec777e-7956-4f7a-b7aa-1d81824f161c"
   },
   {
     "id": "2e89320b-a1af-4a8d-ad86-6af1366fe7ae",
@@ -1089,6 +1102,12 @@
     "relationType": "verifies",
     "sourceId": "685c3269-04c0-4102-8219-209cb337c608",
     "targetId": "3d5a55ec-3c39-41ac-8163-b772d51d5d48"
+  },
+  {
+    "id": "691fbce1-80ba-4745-9e64-ffd85869a5af",
+    "relationType": "satisfies",
+    "sourceId": "c3518753-6228-4154-9ab7-868c64afba35",
+    "targetId": "d3902fb9-7743-4964-858f-fbf56ab5f65c"
   },
   {
     "id": "69492bff-a6d2-4013-9526-fcb1cc1d570e",

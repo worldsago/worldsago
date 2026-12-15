@@ -365,6 +365,9 @@
     ] },
     { "element": "75a5a655-e147-49e4-9d09-cf55221e381f", "name": "Logs without the reader", "tests": [
       "e2e/analytics.spec.ts › Logs without the reader"
+    ] },
+    { "element": "5d919646-43e8-4ed6-868c-7dc597c2208a", "name": "Privacy note opened", "tests": [
+      "e2e/site.spec.ts › Privacy note opened"
     ] }
   ]
 }

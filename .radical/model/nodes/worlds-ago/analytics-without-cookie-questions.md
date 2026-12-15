@@ -13,3 +13,7 @@ on this site, unlike the others, I would like to have analytics .... but such th
 ok do it ... to our own server, so it will go through cloudfront?
 
 (Answered: yes, through CloudFront, with no new server and no change in AWS.)
+
+(Asked: Add such a note [a short note on privacy] in the footer of the site, in three languages?)
+
+yes

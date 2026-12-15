@@ -403,13 +403,18 @@ nav .app {
   font-size: clamp(30px, 3.6vw, 44px);
   line-height: 1.1;
 }
+.privacy,
 .credits {
   color: var(--mute);
   font-size: 15px;
 }
+.privacy summary,
 .credits summary {
   padding: 10px 0;
   cursor: pointer;
+}
+.privacy p + p {
+  margin-top: 8px;
 }
 .credits ul {
   margin-top: 12px;
