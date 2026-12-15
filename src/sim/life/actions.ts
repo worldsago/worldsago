@@ -118,7 +118,7 @@ export function mouthOverWater(self: Creature, life: Life, { x, z, heading }: Po
   const depth = (far: number) =>
     life.ground.depthAt(x + Math.sin(heading) * far, z + Math.cos(heading) * far);
   return (
-    life.ground.land.ground(x, z) < WATER + 0.1 * high &&
+    life.ground.land.ground(x, z) < WATER + 0.05 * high &&
     depth(ahead) > 0.08 * high &&
     depth(STRETCH * ahead) > 0.02 * high
   );

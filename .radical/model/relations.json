@@ -669,6 +669,12 @@
     "targetId": "4c14fa54-c190-4c40-9412-92c5367b642b"
   },
   {
+    "id": "4a47ff84-0c1a-4159-99fe-3397da519693",
+    "relationType": "implements",
+    "sourceId": "2a7ee4a5-b185-4696-9bb0-65dbaf88b167",
+    "targetId": "6b27a288-4074-44cd-9884-715fb5191b3e"
+  },
+  {
     "id": "4a6aed34-7206-463c-898c-503a8ed04185",
     "relationType": "verifies",
     "sourceId": "9ba957e9-9810-46ea-a248-2eedfe663f9c",
@@ -871,6 +877,12 @@
     "relationType": "satisfies",
     "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
     "targetId": "e4096a29-12e6-4be2-b2ad-ad5c741f2880"
+  },
+  {
+    "id": "5bd39a13-fdf3-4077-a518-162f557f9d48",
+    "relationType": "supersedes",
+    "sourceId": "6b27a288-4074-44cd-9884-715fb5191b3e",
+    "targetId": "01e2348c-3ea6-4b9d-82a8-bf10758c330e"
   },
   {
     "id": "5bf938eb-6f12-4a23-a484-daefcb93b386",
@@ -1241,6 +1253,12 @@
     "relationType": "verifies",
     "sourceId": "7eed66e3-0739-4d14-9443-db22ceb96b43",
     "targetId": "ec218b93-b33f-4563-b2b1-e7b43ef85d6b"
+  },
+  {
+    "id": "83f3635c-dc52-45da-9b17-8f5efb6a49a3",
+    "relationType": "satisfies",
+    "sourceId": "ed3ea52d-4243-4b00-9586-2cb4acdbd0b5",
+    "targetId": "84593402-ac78-4436-a8d0-46da8c2f9727"
   },
   {
     "id": "8417993c-5ac3-4ffe-aaad-ddf2cf661c1b",
@@ -1660,6 +1678,13 @@
     "targetId": "90ea1c45-6709-4c85-bae7-46837b232189"
   },
   {
+    "id": "ac43e531-8997-49cf-a163-62bd58e1d889",
+    "quote": "dakotaraptor and ornithomimus - switch them off entirely, do not show them in the application",
+    "relationType": "derives",
+    "sourceId": "84593402-ac78-4436-a8d0-46da8c2f9727",
+    "targetId": "324dea41-f699-410a-b419-10c2da84431d"
+  },
+  {
     "id": "ad48608e-7bda-49dc-9903-195ca2448db1",
     "relationType": "verifies",
     "sourceId": "14acdd56-2855-4396-93ac-847be9bb693e",
@@ -2009,6 +2034,12 @@
     "relationType": "satisfies",
     "sourceId": "e295d246-a50f-4611-8996-01296d18e8b0",
     "targetId": "19bd8a31-fb23-48a7-86af-ff1634e36a02"
+  },
+  {
+    "id": "d12c7079-89c2-4f6b-93a2-f19f2c83068b",
+    "relationType": "verifies",
+    "sourceId": "e230ef26-5472-43e8-8238-1f991e5eb878",
+    "targetId": "84593402-ac78-4436-a8d0-46da8c2f9727"
   },
   {
     "id": "d1548521-317c-4fa9-84be-33a537dcd2cf",

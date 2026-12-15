@@ -27,10 +27,15 @@ test('Note after behaviour change', async ({ page }) => {
   });
   await openSky(page);
   await page.getByRole('slider', { name: /^Pora dnia/ }).fill('22');
+  // It chooses anew now, and not once it is back from where it was going, which takes up to 40 s.
+  await page.evaluate(() => {
+    const rex = window.__dbg!.life.creatures.find(({ species }) => species === 'trex')!;
+    Object.assign(rex, { left: 0 });
+  });
   await expect(page.locator('#panel .now')).toContainText('odpoczywa', { timeout: 30_000 });
   await expect(note).toBeVisible();
 
-  await showAnimal(page, /^Ornitomim/);
+  await showAnimal(page, /^Pachycefalozaur/);
   await expect(note).toHaveCount(0);
 });
 
@@ -276,7 +281,7 @@ test('Back of the frill', async ({ page }) => {
 });
 
 test('Panel at full size', async ({ page }) => {
-  await showAnimal(page, /^Ornitomim/);
+  await showAnimal(page, /^Pachycefalozaur/);
   const panel = page.locator('#panel');
   await expect.poll(async () => (await panelEdges(page))[2]).toBe(-12);
   await panel.getByRole('button', { name: 'Pełny ekran' }).click();

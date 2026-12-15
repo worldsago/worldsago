@@ -1,4 +1,4 @@
-# Worlds Ago on AWS, as IsoStride: the app (the simulator, its static export out/) at app.<domain>, the
+# Worlds Ago on AWS: the app (the simulator, its static export out/) at app.<domain>, the
 # site at <domain> with www sent to it, one certificate for both, each served from a private S3 bucket
 # through CloudFront; deployed by the workflow of this repository (.github/workflows/deploy.yml).
 

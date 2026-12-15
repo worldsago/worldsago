@@ -41,14 +41,14 @@
     { "element": "c1927923-63e8-4edc-8895-00a7410dd9d3", "name": "Only its own actions", "tests": [
       "e2e/movement.spec.ts › An hour without overlaps"
     ] },
-    { "element": "409d0207-c21f-4197-b396-0906ed9c1022", "name": "Ornithomimus swims across", "tests": [
-      "e2e/movement.spec.ts › Ornithomimus swims across"
+    { "element": "409d0207-c21f-4197-b396-0906ed9c1022", "name": "Pachycephalosaurus swims across", "tests": [
+      "e2e/movement.spec.ts › Pachycephalosaurus swims across"
     ] },
     { "element": "af54d418-09fc-4baf-a4f6-d21528c6357f", "name": "Triceratops stops at deep water", "tests": [
       "e2e/movement.spec.ts › Triceratops stays out of deep water"
     ] },
-    { "element": "f0d3b466-a5ac-4d27-b665-9eada7a394a9", "name": "Ornithomimus flees", "tests": [
-      "e2e/movement.spec.ts › Ornithomimus flees"
+    { "element": "f0d3b466-a5ac-4d27-b665-9eada7a394a9", "name": "Pachycephalosaurus flees", "tests": [
+      "e2e/movement.spec.ts › Pachycephalosaurus flees"
     ] },
     { "element": "5abaa2cc-1285-4af8-9f08-5defc03943d1", "name": "Triceratops faces T. rex", "tests": [
       "e2e/movement.spec.ts › Triceratops faces T. rex"
@@ -236,7 +236,7 @@
     { "element": "a815861a-f4bd-4e82-8eb3-1e8c4aa83e5f", "name": "T. rex seen well in panel", "tests": [
       "e2e/panel.spec.ts › T. rex seen well in panel"
     ] },
-    { "element": "a67e8621-f3dc-431f-8689-fc3f496e85ff", "name": "Buttons around an Ornithomimus", "tests": [
+    { "element": "a67e8621-f3dc-431f-8689-fc3f496e85ff", "name": "Buttons around a Pachycephalosaurus", "tests": [
       "e2e/interface.spec.ts › On a phone › Buttons around the animal",
       "e2e/interface.spec.ts › On a computer › Buttons around the animal"
     ] },

@@ -21,20 +21,20 @@ test('Animals of the scene', async ({ page }) => {
   const count = (name: string) => animals.filter((animal) => animal === name).length;
   expect(count('trex')).toBe(1);
   expect([count('trike'), count('trike young')]).toEqual([1, 1]);
-  expect([count('draptor'), count('ankylo')]).toEqual([1, 1]);
-  expect([count('pachy'), count('ornitho'), count('quetz')]).toEqual([2, 3, 2]);
-  expect(animals).toHaveLength(12);
+  expect(count('ankylo')).toBe(1);
+  expect([count('pachy'), count('quetz')]).toEqual([2, 2]);
+  expect(animals).toHaveLength(8);
 });
 
 /** The animals added from downloaded models. */
 // prettier-ignore
 const ADDED: SpeciesKey[] = [
   'allo', 'cerato', 'diplo', 'camara', 'brachio', 'stego', 'campto',
-  'draptor', 'ankylo', 'pachy', 'ornitho', 'quetz',
+  'ankylo', 'pachy', 'quetz',
 ];
 
 test('Added animals stand on land on their own models', async ({ page }) => {
-  expect(ADDED).toHaveLength(12);
+  expect(ADDED).toHaveLength(10);
   for (const key of ADDED) {
     const { found, herds, model } = SPECIES[key];
     expect(model, key).toBeDefined();

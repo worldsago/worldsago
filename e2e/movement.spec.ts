@@ -48,14 +48,14 @@ const live = (page: Page, minutes: number) =>
   }, minutes);
 
 test('An hour without overlaps', async ({ page }) => {
-  // Two scenes of some seventeen animals each, an hour of each.
+  // Two scenes, of eight and of sixteen animals, an hour of each.
   test.setTimeout(240_000);
   const { overlap, deepest, underwater, actions } = await live(page, 60);
   expect(overlap).toBeLessThanOrEqual(0.01);
   expect(deepest.trike).toBeLessThanOrEqual(1.2);
   expect(underwater).toBe(0);
-  expect(actions.draptor).toContain('forage');
-  expect(actions.draptor).not.toContain('graze');
+  expect(actions.quetz).toContain('forage');
+  expect(actions.quetz).not.toContain('graze');
   expect(actions.trike).not.toContain('cross');
   expect(actions.trex).not.toContain('graze');
 
@@ -88,21 +88,21 @@ test('Long tails kept apart', async ({ page }) => {
   expect(tailToTail).toBe(false);
 });
 
-test('Ornithomimus swims across', async ({ page }) => {
+test('Pachycephalosaurus swims across', async ({ page }) => {
   const seen = await page.evaluate(() => {
     const { life } = window.__dbg!;
-    const ornitho = life.creatures.find((c) => c.species === 'ornitho')!;
+    const swimmer = life.creatures.find((c) => c.species === 'pachy')!;
     const trex = life.creatures.find((c) => c.species === 'trex')!;
     Object.assign(trex, { x: 100, z: -60 });
     // Into the deepest part of the river, 6 m deep.
-    Object.assign(ornitho, { x: -40, z: 31.5, heading: 0, speed: 0 });
-    ornitho.begin('cross', life);
+    Object.assign(swimmer, { x: -40, z: 31.5, heading: 0, speed: 0 });
+    swimmer.begin('cross', life);
     const seen = new Set<string>();
     let sunk = -Infinity;
-    for (let i = 0; i < 60 * 20 && !ornitho.settled; i++) {
+    for (let i = 0; i < 60 * 20 && !swimmer.settled; i++) {
       life.update(0.05);
-      seen.add(ornitho.locomotion);
-      if (ornitho.depth > 3) sunk = Math.max(sunk, -1.25 - (ornitho.y + ornitho.abilities.hip));
+      seen.add(swimmer.locomotion);
+      if (swimmer.depth > 3) sunk = Math.max(sunk, -1.25 - (swimmer.y + swimmer.abilities.hip));
     }
     return { locomotion: [...seen], sunk };
   });
@@ -159,9 +159,9 @@ const meet = (page: Page, species: string, away: number, seconds = 4) =>
     { species, away, seconds },
   );
 
-test('Ornithomimus flees', async ({ page }) => {
-  expect((await meet(page, 'ornitho', 40 + 0.5)).atOnce).not.toBe('flee');
-  const { action, before, after } = await meet(page, 'ornitho', 40 - 0.5);
+test('Pachycephalosaurus flees', async ({ page }) => {
+  expect((await meet(page, 'pachy', 26 + 0.5)).atOnce).not.toBe('flee');
+  const { action, before, after } = await meet(page, 'pachy', 26 - 0.5);
   expect(action).toBe('flee');
   expect(after).toBeGreaterThan(before + 3);
 });
@@ -183,7 +183,7 @@ test('Resting at 22:00', async ({ page }) => {
       life.creatures.find((c) => c.species === 'trex')!,
       { x: 110, z: -20 },
     );
-    const animal = life.creatures.find((c) => c.species === 'ornitho')!;
+    const animal = life.creatures.find((c) => c.species === 'pachy')!;
     let rests = 0;
     for (let i = 0; i < 1000; i++) {
       Object.assign(animal, { x: 0, z: 0, action: 'idle' });
@@ -202,10 +202,6 @@ test('Told to drink', async ({ page }) => {
     const { life } = window.__dbg!;
     const of = (species: string) => life.creatures.find((c) => c.species === species)!;
     Object.assign(of('trex'), { x: 100, z: -60 });
-    // Nor does the other hunter come near: facing it would come before drinking.
-    let far = 0;
-    for (const hunter of life.creatures.filter((c) => c.species === 'draptor'))
-      Object.assign(hunter, { x: 110 + 6 * far++, z: -80 });
     of('trike').begin('graze', life);
   });
   await clickAnimal(page, 'trike');

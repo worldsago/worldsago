@@ -2,7 +2,7 @@
 
   Blender -b --factory-startup -P blender/bones.py -- <folder with scene.gltf> <new folder> <spec.json>
 
-The specs of the models made this way are in blender/bones/. Pack the new folder with pack.py.
+Pack the new folder with pack.py.
 
 The spec, in the axes of glTF (x to the left of the animal, y up, z forward):
   bones: [[name, parent or null, [x, y, z] of its start, [x, y, z] of its end], ...]  (names ending _L are mirrored to _R)

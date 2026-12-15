@@ -1,6 +1,6 @@
 # Worlds Ago on AWS
 
-Terraform for the two static sites and their pipeline, modelled on IsoStride's, each site served from a private S3 bucket through CloudFront over HTTPS:
+Terraform for the two static sites and their pipeline, each site served from a private S3 bucket through CloudFront over HTTPS:
 
 | Name                                    | What                    | From                                              |
 | --------------------------------------- | ----------------------- | ------------------------------------------------- |
@@ -28,13 +28,13 @@ One certificate (ACM, us-east-1) covers `<domain>` and `*.<domain>`. A CloudFron
    terraform apply                                  # the certificate and CloudFront take 5–20 minutes
    ```
    If the domain is registered in another account (or at another registrar), set `create_hosted_zone = true`: apply the zone first (`terraform apply -target=aws_route53_zone.this`), set the domain's name servers to `terraform output name_servers`, then apply the rest.
-5. **GitHub**, once the repository is there. In `terraform.tfvars` set `github_repository = "<owner>/<name>"` and `github_repository_ids` (`gh api repos/<owner>/<name> --jq '.owner.id, .id'`: GitHub names the repository in the OIDC subject with its ids), and `create_github_oidc_provider = false` if the account already has GitHub's OIDC provider (IsoStride's account does). `terraform apply`, then in the repository → Settings → Secrets and variables → Actions → Variables add the values of `terraform output`: `AWS_DEPLOY_ROLE_ARN`, `APP_BUCKET`, `APP_DISTRIBUTION_ID`, `SITE_BUCKET`, `SITE_DISTRIBUTION_ID` (and `AWS_REGION` if not `eu-central-1`).
+5. **GitHub**, once the repository is there. In `terraform.tfvars` set `github_repository = "<owner>/<name>"` and `github_repository_ids` (`gh api repos/<owner>/<name> --jq '.owner.id, .id'`: GitHub names the repository in the OIDC subject with its ids), and `create_github_oidc_provider = false` if the account already has GitHub's OIDC provider. `terraform apply`, then in the repository → Settings → Secrets and variables → Actions add the values of `terraform output`. As secrets, those that hold the number of the AWS account, which the logs of a public repository would otherwise show to all: `AWS_DEPLOY_ROLE_ARN`, `APP_BUCKET`, `SITE_BUCKET`. As variables: `APP_DISTRIBUTION_ID`, `SITE_DISTRIBUTION_ID` (and `AWS_REGION` if not `eu-central-1`).
 
-From then on every push and pull request builds the app on GitHub and checks the rules of its code (the tests that open no page), and a push to `master` that passes deploys that build to `app.<domain>`. The tests of the 3D scene, the cost of a picture and `radical check` are run on the maker's computer (`npm run check`), not on GitHub, whose runners have no graphics processor to draw the scene with. `master` takes changes only through pull requests whose branch is up to date and whose check is green (the repository's rule "master: through pull requests with a green check", as IsoStride's). A tree is checked once: a check that passes leaves a mark (an artifact `checked-<tree>`, kept 3 days), and a push to `master` whose tree has one, as a merge of an up-to-date pull request leaves it, runs no test again: it builds and deploys. The site's deploy step is added to the workflow with the site.
+From then on every push and pull request builds the app on GitHub and checks the rules of its code (the tests that open no page), and a push to `master` that passes deploys that build to `app.<domain>`. The tests of the 3D scene, the cost of a picture and `radical check` are run on the maker's computer (`npm run check`), not on GitHub, whose runners have no graphics processor to draw the scene with. `master` takes changes only through pull requests whose branch is up to date and whose check is green (the repository's rule "master: through pull requests with a green check"). A tree is checked once: a check that passes leaves a mark (an artifact `checked-<tree>`, kept 3 days), and a push to `master` whose tree has one, as a merge of an up-to-date pull request leaves it, runs no test again: it builds and deploys. The site's deploy step is added to the workflow with the site.
 
-## Differences from IsoStride
+## To know
 
-- The app is the root of the repository, not a workspace of a monorepo, and the site is not there yet.
+- The app is the root of the repository, and the site is not there yet.
 - No test-data bucket and no CI role: the tests need no private files, so the check reaches AWS only to deploy.
 - The deploy role is made only when `github_repository` is set: the rest can be applied before the repository is on GitHub.
 - Mail records are made only when `mail.json` exists (its shape is described in `mail.tf`).

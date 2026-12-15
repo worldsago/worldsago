@@ -58,20 +58,20 @@ test('To the Jurassic and back', async ({ page }) => {
 });
 
 test('Only who lived then', async ({ page }) => {
-  // Dakotaraptor is known from the last million years before the impact only.
-  expect(names(66)).toContain('Dakotaraptor');
-  expect(names(68)).not.toContain('Dakotaraptor');
-  await openAt(page, 68);
+  // Camarasaurus supremus is known from the later part of the Morrison Formation only.
+  expect(names(152)).toContain('Kamarazaur');
+  expect(names(153)).not.toContain('Kamarazaur');
+  await openAt(page, 153);
   const animals = await page.evaluate(() => window.__dbg!.dinos.map(({ key }) => key));
-  expect(new Set(animals)).toEqual(new Set(speciesAt(68)));
+  expect(new Set(animals)).toEqual(new Set(speciesAt(153)));
   await openAnimals(page);
-  await expect(page.locator('#species b')).toHaveText(names(68));
+  await expect(page.locator('#species b')).toHaveText(names(153));
 
   await openMenu(page);
-  await expect(told(page)).not.toContainText('dakotaraptor');
+  await expect(told(page)).not.toContainText('kamarazaur');
   await bar(page).getByRole('button', { name: '1 mln lat później' }).click();
-  await expect(slider(page)).toHaveValue('-67');
-  await expect(told(page)).toContainText(names(67).join(', ').toLowerCase());
+  await expect(slider(page)).toHaveValue('-152');
+  await expect(told(page)).toContainText(names(152).join(', ').toLowerCase());
 });
 
 test('Nothing 100 million years ago', async ({ page }) => {

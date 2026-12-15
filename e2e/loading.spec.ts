@@ -154,16 +154,30 @@ test('Progress around the logo', async ({ page }) => {
   expect(logo.x + logo.width).toBeLessThan(ring.x + ring.width);
 
   // The progress is told in per cent, and grows.
-  const told: number[] = [];
-  while (await load.count()) {
-    const now = await emblem.getAttribute('aria-valuenow', { timeout: 1000 }).catch(() => null);
-    const said = await load
-      .locator('.said')
-      .textContent({ timeout: 1000 })
-      .catch(() => null);
-    if (now !== null && said?.includes(`${now}%`)) told.push(Number(now));
-    await page.waitForTimeout(100);
-  }
+  // Every value is noted as the page shows it: asked for from here, some would be missed.
+  const told = await page.evaluate(
+    () =>
+      new Promise<number[]>((done) => {
+        const values: number[] = [];
+        const note = () => {
+          const loading = document.querySelector('#load');
+          if (!loading) {
+            watcher.disconnect();
+            done(values);
+            return;
+          }
+          const now = loading.querySelector('[role=progressbar]')?.getAttribute('aria-valuenow');
+          const said = loading.querySelector('.said')?.textContent;
+          if (now && said?.includes(`${now}%`)) values.push(Number(now));
+        };
+        const watcher = new MutationObserver(note);
+        watcher.observe(document.body, {
+          ...{ childList: true, subtree: true, characterData: true },
+          attributes: true,
+        });
+        note();
+      }),
+  );
   expect(new Set(told).size).toBeGreaterThan(2);
   expect([...told].sort((a, b) => a - b)).toEqual(told);
   expect(Math.max(...told)).toBeLessThanOrEqual(100);

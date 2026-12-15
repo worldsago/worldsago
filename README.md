@@ -80,8 +80,7 @@ processor to draw the scene with.
 - `e2e/`: the tests in the browser
 - `blender/`: Blender scripts. `tyrannosaurus.py` gives the model of the Tyrannosaurus a skeleton,
   and `pack.py` packs into JSON a model that has one. `pose.py` puts a model into a new rest pose
-  (settings in `blender/poses/`), and `bones.py` gives a skeleton to a model without one (bone
-  lists in `blender/bones/`). `pack.py` with `thin=<triangles>` lowers the number of triangles of
+  (settings in `blender/poses/`), and `bones.py` gives a skeleton to a model without one. `pack.py` with `thin=<triangles>` lowers the number of triangles of
   the skin, so that the scene stays within the picture's budget; `unpack.py` unpacks a packed model
   for that. `picture=<pixels>` limits the width of the textures, and `moves` keeps the model's own
   animations (the human for scale is packed so and walks with its own stride; the application
@@ -176,7 +175,7 @@ An animal that flies or has no legs also needs new code for its movement in `src
 
 ## Licences of the models
 
-Most of the 3D models are under CC BY 4.0: the author's credit must be visible (it is in the panel
+The 3D models are under CC BY 4.0: the author's credit must be visible (it is in the panel
 of the application). The licence of each model is given in `model.ts` of its species and in the
 field `license` of its file in `public/models/`; older notes are in `licences/`.
 
@@ -184,16 +183,9 @@ The human for scale is "Nathan Animated 003 - Walking 3D Man" (Renderpeople, Ske
 4.0): `public/models/human.json`, described in `src/data/human.ts`, with its code in
 `src/sim/human.ts`; the author's credit shows in the settings when the human is switched on.
 
-**To know before publishing a site:**
-
-- Dakotaraptor and Ornithomimus (CGreature) are under the Sketchfab Standard licence, not CC BY:
-  they may be used in a finished work, but the model files themselves may not be handed out so
-  that they can be taken from it. A JSON file with a GLB in `public/models/` is just that.
-
 Without a model the application shows the body built in code: it is enough to remove `model` from
 the `index.ts` of the species.
 
 Models that came in another pose or without a skeleton were reworked with the Blender scripts: the
-Ceratosaurus was put back into its rest pose, the Quetzalcoatlus was brought from its flying pose
-onto four limbs with folded wings, and the Dakotaraptor and the Ornithomimus were given skeletons
-of their own.
+Ceratosaurus was put back into its rest pose and the Quetzalcoatlus was brought from its flying
+pose onto four limbs with folded wings.

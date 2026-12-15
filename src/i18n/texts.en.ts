@@ -2,7 +2,7 @@ import type { Texts } from './texts.pl';
 
 /** Every text of the interface in English. */
 export const texts = {
-  title: 'Worlds Ago: dinosaur simulator',
+  title: 'Worlds Ago: a journey through time',
   description: (scenes) =>
     `An educational 3D simulator in the browser. You choose a time and watch the dinosaurs that lived then: ${scenes}.`,
   ago: (time) => `${time} million years ago`,
@@ -310,7 +310,7 @@ export const texts = {
   },
   guide: {
     howTitle: 'How to use it',
-    how: 'Click a dinosaur in the scene. Buttons will appear around it. “Details” slides out a panel from the right with its model and description, and after “Observe” the camera follows it. The green buttons are actions: choose what it should do. In the panel, click the body parts: the head, the legs, the tail. Every fact is marked with how sure it is. The logo in the upper left opens the menu. There you choose a species, the time of day and the weather, or travel to another time, to the animals that lived then. When the motion is uneven, choose a lower picture quality there.',
+    how: 'Click a dinosaur in the scene. Buttons will appear around it. “Details” slides out a panel from the right with its model and description, and after “Observe” the camera follows it. The green buttons are actions: choose what it should do. In the panel, click the body parts: the head, the legs, the tail. Every fact is marked with how sure it is. The logo in the upper left opens the menu: there you travel to another time, to the animals that lived then, and open the guide or the quiz. The tab at the left edge shows the animals of the scene, the one at the top the time of day and the weather, and the one at the bottom the settings: labels, a human for scale, the language and the picture quality. When the motion is uneven, choose a lower picture quality.',
     where: 'Where we are',
     artistic: 'Artistic addition:',
     inhabitants: 'Inhabitants of the scene',

@@ -46,7 +46,7 @@ export const knowledge: Knowledge = {
       'Kryza',
       [
         'ok',
-        'U triceratopsa kryza była lita, bez otworów jak u innych ceratopsów. Na brzegu miała kostne wyrostki (epoksypitale), a na powierzchni rowki po naczyniach krwionośnych.',
+        'U triceratopsa kryza była lita, bez otworów jak u innych ceratopsów. Na brzegu miała kostne wyrostki (kości epokcypitalne), a na powierzchni rowki po naczyniach krwionośnych.',
       ],
       ['hyp', 'Barw kryzy nie znamy. Kolory w symulacji są wymyślone.'],
     ],
