@@ -29,6 +29,7 @@ export default async function MythsPage({ params }: InLang) {
         <section className="sand ask">
           <div className="inner">
             <Myths
+              lang={lang}
               myths={animals.map((animal, i) => ({
                 ...animal,
                 line: t.of(animal.name, i + 1, animals.length),
@@ -42,6 +43,7 @@ export default async function MythsPage({ params }: InLang) {
         <section className="rust quiz">
           <div className="inner">
             <Quiz
+              lang={lang}
               questions={questions.map((question, i) => ({
                 ...question,
                 line: t.question(i + 1, questions.length),

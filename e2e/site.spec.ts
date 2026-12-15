@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { SCENES } from '../src/data/scenes';
 import { LANGS, LANGUAGES, type Lang } from '../src/i18n/languages';
 import { texts as en } from '../src/i18n/texts.en';
@@ -194,6 +194,79 @@ test('Quiz of the site explains its answers', async ({ page }) => {
       await quiz.getByRole('button', { name: nextQuestion }).click();
     }
   }
+});
+
+/** The requests by which the site counts what is read, and every other one that leaves its server. */
+async function countedOn(page: Page, baseURL: string) {
+  const told: string[] = [];
+  const others: string[] = [];
+  page.on('request', (request) => {
+    const { origin, pathname, search } = new URL(request.url());
+    if (pathname.startsWith('/seen/')) told.push(pathname + search);
+    if (origin !== baseURL && !request.url().startsWith('data:')) others.push(request.url());
+  });
+  // The application is not opened: only that it is asked for matters here.
+  await page.route(`${APP}/**`, (route) => route.fulfill({ body: 'the application' }));
+  return { told, others };
+}
+
+/** All that is counted, done once; each with the file that stands for it. */
+async function readAll(page: Page, after: (file: string) => Promise<void>) {
+  const { nav, myths, animals } = SITE_TEXTS.en;
+  const { hellCreek, morrison } = en.scenes;
+  await page.goto('/en');
+  await page.getByRole('navigation').getByRole('link', { name: nav.myths }).click();
+  await after('page/en/myths');
+  const said = (await page.locator('.myth .said').textContent())!;
+  await page.locator('.myth').getByRole('button', { name: myths.science }).click();
+  await after(`myth/en/${SPECIES_ORDER.find((key) => myths.said(english[key].myth) === said)}`);
+  const quiz = page.locator('.quiz');
+  const questions = [...hellCreek.quiz, ...morrison.quiz];
+  for (const [i, [, answers]] of questions.entries()) {
+    if (i) await quiz.getByRole('button', { name: myths.nextQuestion }).click();
+    await quiz.getByRole('button', { name: answers[0], exact: true }).click();
+    // A second answer changes nothing.
+    await quiz.getByRole('button', { name: answers[1], exact: true }).click({ force: true });
+  }
+  await after('quiz/en/done');
+  await page.getByRole('navigation').getByRole('link', { name: nav.animals }).click();
+  await after('page/en/animals');
+  const key = SPECIES_ORDER[0];
+  await page.getByRole('link', { name: animals.meet(english[key].name), exact: true }).click();
+  await after(`animal/en/${key}`);
+}
+
+test('Reading of the site counted', async ({ page, request, baseURL }) => {
+  const { told } = await countedOn(page, baseURL!);
+  // A page that is loaded is in the logs by itself.
+  for (const kind of KINDS) await page.goto(pageAt('en', kind), { waitUntil: 'networkidle' });
+  expect(told).toEqual([]);
+  const expected: string[] = [];
+  await readAll(page, async (file) => {
+    expected.push(`/seen/${file}.txt`);
+    await expect.poll(() => told).toEqual(expected);
+  });
+  for (const file of expected) expect((await request.get(file)).status(), file).toBe(200);
+});
+
+test('Counting keeps nothing', async ({ page, baseURL }) => {
+  const { told, others } = await countedOn(page, baseURL!);
+  const cookies: (string | undefined)[] = [];
+  page.on('request', async (request) => cookies.push((await request.allHeaders()).cookie));
+  let storage: unknown;
+  await readAll(page, async (file) => {
+    await expect.poll(() => told.at(-1)).toBe(`/seen/${file}.txt`);
+    if (!file.startsWith('animal'))
+      storage = await page.evaluate(async () => [
+        ...[document.cookie, localStorage.length, sessionStorage.length],
+        (await indexedDB.databases()).length,
+      ]);
+  });
+  expect(storage).toEqual(['', 0, 0, 0]);
+  expect(await page.context().cookies()).toEqual([]);
+  expect(cookies.filter(Boolean)).toEqual([]);
+  // Only the application that the reader opened.
+  expect(others.filter((url) => !url.startsWith(`${APP}/`))).toEqual([]);
 });
 
 test('Manual of the application', async ({ page }) => {

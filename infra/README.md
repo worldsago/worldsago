@@ -44,11 +44,16 @@ From then on every push and pull request builds the app and the site on GitHub, 
 The site has no analytics script and sets no cookie, so it needs no consent screen; it keeps only the chosen language in the browser's local storage, and the app only the learner's own settings (language, picture quality) in the browser's local storage. CloudFront writes the access logs of both distributions (`analytics.tf`) into the private bucket `worldsago-logs-<account>` in us-east-1, without the visitor's IP address, cookies or query strings; they are deleted after 400 days. To read them:
 
 ```sh
-node infra/analytics.mjs                 # the last 30 days
-node infra/analytics.mjs --days 90
+npm run stats                            # the last 30 days, opened as a page with charts
+npm run stats -- --days 90
+node infra/analytics.mjs                 # the same without opening the page
 ```
 
-It syncs the bucket to `infra/.analytics/` (kept out of git) and prints the page views and entries by day, the pages, where the entries came from, the countries, the devices and the browsers; bots are left out. The app's distribution is logged the same way (into `app/` of the bucket), and the report ends with the app's openings: by day, those from the site by the site's page, and the others by where they came from.
+It syncs the bucket to `infra/.analytics/` (kept out of git) and prints the page views and entries by day, the pages, where the entries came from, the countries, the devices and the browsers; bots are left out. The app's distribution is logged the same way (into `app/` of the bucket), and the report ends with the app's openings: by day, those from the site by the site's page, and the others by where they came from. The same numbers with charts, in Polish, are in `infra/.analytics/report.html`, which `npm run stats` opens.
+
+The site changes its pages without loading them, so a page gone to from its menu would not be in the logs. For it, and for what is not a page (a myth whose answer was read, the quiz answered to its end, an animal opened in the app), the browser asks for a small file: `/seen/page/pl/animals.txt`, `/seen/myth/…`, `/seen/quiz/…`, `/seen/animal/…` (`site/seen.ts`). The request is one more line in the same logs, it carries no cookie, and nothing is kept in the browser. The logs leave out the query string, so what is counted has to be in the path.
+
+The report counts page views, not people: how many different readers there were cannot be known from these logs.
 
 ## Costs
 

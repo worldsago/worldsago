@@ -9,6 +9,7 @@
     "dev:site": "NEXT_PUBLIC_APP_URL=http://127.0.0.1:3000 next dev site -H 127.0.0.1 -p 3001",
     "build:site": "next build site",
     "preview:site": "serve site/out -l tcp://127.0.0.1:8138 --no-clipboard",
+    "stats": "node infra/analytics.mjs --open",
     "typecheck": "tsc --noEmit && tsc --noEmit -p site",
     "format": "prettier --write src site e2e",
     "test:e2e": "playwright test",

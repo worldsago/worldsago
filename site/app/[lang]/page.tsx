@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { Lang } from '@/i18n/languages';
 import { loadPack } from '@/i18n/pack';
 import { animalsIn, type Animal } from '../../animals';
+import { AnimalLink } from '../../components/AnimalLink';
 import { Footer } from '../../components/Footer';
 import { Edge, Silhouette } from '../../components/Shapes';
 import { langOf, metaOf, type InLang } from '../../meta';
@@ -115,11 +116,11 @@ function Layer({ lang, scene, animals, look, scale }: LayerProps) {
             .filter((animal) => animal.scene === scene)
             .map((animal) => (
               <li key={animal.key}>
-                <a href={animal.app}>
+                <AnimalLink lang={lang} animal={animal}>
                   <Silhouette of={animal} scale={scale} />
                   <b>{animal.name}</b>
                   <span>{`${animal.size} · ${animal.kind}`}</span>
-                </a>
+                </AnimalLink>
               </li>
             ))}
         </ul>

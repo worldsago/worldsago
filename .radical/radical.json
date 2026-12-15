@@ -352,6 +352,19 @@
     ] },
     { "element": "67491be0-dd47-4721-ae14-a960c1361ead", "name": "Manual of the application", "tests": [
       "e2e/site.spec.ts › Manual of the application"
+    ] },
+    { "element": "2037b778-60eb-422f-b8fc-7b9d88a49424", "name": "Reading of the site counted", "tests": [
+      "e2e/site.spec.ts › Reading of the site counted"
+    ] },
+    { "element": "aab67d47-d452-4af5-aed3-9fb23b084696", "name": "Counting keeps nothing", "tests": [
+      "e2e/site.spec.ts › Counting keeps nothing"
+    ] },
+    { "element": "5b30c479-f74f-4ead-bbd5-d29f1649dfde", "name": "Usage report adds up", "tests": [
+      "e2e/analytics.spec.ts › Usage report adds up",
+      "e2e/analytics.spec.ts › Axis of the report ends on a clean number"
+    ] },
+    { "element": "75a5a655-e147-49e4-9d09-cf55221e381f", "name": "Logs without the reader", "tests": [
+      "e2e/analytics.spec.ts › Logs without the reader"
     ] }
   ]
 }

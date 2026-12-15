@@ -130,6 +130,10 @@ Its links open the application on a world or on an animal, in the language of th
 (`appAt` in `site/places.ts`). `npm run dev:site` links to the application of `npm run dev` on
 port 3000; `NEXT_PUBLIC_APP_URL` sets another address.
 
+What is read is counted without cookies or another company's script, from the access logs of our own
+server (`site/seen.ts`); `npm run stats` shows the report to whoever has access to the logs, see
+"Analytics" in `infra/README.md`.
+
 ## Languages
 
 The interface is in Polish, English and Spanish. The language is changed in the settings (lower

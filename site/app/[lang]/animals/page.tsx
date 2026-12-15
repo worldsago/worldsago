@@ -50,6 +50,7 @@ export default async function Animals({ params }: InLang) {
         <section className="dark atlas">
           <div className="inner">
             <Atlas
+              lang={lang}
               animals={animals}
               meet={Object.fromEntries(animals.map(({ key, name }) => [key, meet(name)]))}
               texts={texts}
