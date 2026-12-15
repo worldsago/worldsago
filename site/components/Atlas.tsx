@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import type { Lang } from '@/i18n/languages';
 import type { Animal } from '../animals';
+import { AnimalLink } from './AnimalLink';
 import { Silhouette } from './Shapes';
 
 const FILTERS = {
@@ -14,6 +16,7 @@ const FILTERS = {
 type Filter = keyof typeof FILTERS;
 
 interface Props {
+  lang: Lang;
   animals: Animal[];
   /** What each card opens the application with, by the animal. */
   meet: Record<string, string>;
@@ -21,7 +24,7 @@ interface Props {
 }
 
 /** Every animal on a card of its own, all drawn to one scale. */
-export function Atlas({ animals, meet, texts }: Props) {
+export function Atlas({ lang, animals, meet, texts }: Props) {
   const [filter, setFilter] = useState<Filter>('all');
   const longest = Math.max(...animals.map(({ length }) => length));
   return (
@@ -64,9 +67,9 @@ export function Atlas({ animals, meet, texts }: Props) {
             <p className="fact">
               <strong className={animal.fact.sure}>{animal.fact.label}.</strong> {animal.fact.text}
             </p>
-            <a className="meet" href={animal.app}>
+            <AnimalLink className="meet" lang={lang} animal={animal}>
               {meet[animal.key]}
-            </a>
+            </AnimalLink>
           </article>
         ))}
       </div>

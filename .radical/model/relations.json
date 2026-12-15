@@ -152,10 +152,25 @@
     "targetId": "8edac1ff-979e-4830-958b-4f2b5ffc7ff6"
   },
   {
+    "id": "13addfef-9ca1-4d96-a015-de235f9a3a46",
+    "label": "sums up the openings of",
+    "relationType": "interacts",
+    "sourceId": "ba35214d-a112-41aa-84df-1cb62d94d197",
+    "targetId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+    "technology": "CloudFront access logs in S3"
+  },
+  {
     "id": "13d53e92-9fc8-4fc5-818e-9a22d73aae60",
     "relationType": "verifies",
     "sourceId": "dbd59a49-3a95-48a1-83f3-f4045e1ba755",
     "targetId": "801fa4e2-2d09-4e71-9966-294a32cbbc93"
+  },
+  {
+    "id": "1429d9c8-bdb6-457c-a5bf-e45702b20805",
+    "quote": "ok do it",
+    "relationType": "derives",
+    "sourceId": "06eac4f4-9f42-4fb4-9200-09f3205ffbf9",
+    "targetId": "e7ec777e-7956-4f7a-b7aa-1d81824f161c"
   },
   {
     "id": "1450a874-d5a2-41ff-b407-715f7201a27c",
@@ -265,6 +280,12 @@
     "relationType": "derives",
     "sourceId": "ec218b93-b33f-4563-b2b1-e7b43ef85d6b",
     "targetId": "21b05a66-daad-4b2b-bf57-7066d5f161a0"
+  },
+  {
+    "id": "1e9dc5cc-b267-4e00-9e34-04bfc7350f69",
+    "relationType": "constrains",
+    "sourceId": "3ba5eccc-065d-4e08-bf70-c4659451f8c5",
+    "targetId": "c3518753-6228-4154-9ab7-868c64afba35"
   },
   {
     "id": "1ec90c07-140d-4841-a4da-ca0f547de49f",
@@ -717,6 +738,12 @@
     "relationType": "satisfies",
     "sourceId": "452d4ab8-2106-4505-a9aa-79efdd04047d",
     "targetId": "df0dd5be-5469-4626-bab3-5b5f001c0f7e"
+  },
+  {
+    "id": "4908bf34-45bf-4f91-bfc5-0c95f6e2f097",
+    "relationType": "implements",
+    "sourceId": "75a5a655-e147-49e4-9d09-cf55221e381f",
+    "targetId": "3ba5eccc-065d-4e08-bf70-c4659451f8c5"
   },
   {
     "id": "49d042f8-7c74-4174-a530-1675bd00b386",
@@ -1249,6 +1276,12 @@
     "targetId": "aa2b0230-7f39-4079-b291-f5ec1bd8497b"
   },
   {
+    "id": "7da9ddc4-80f5-456a-b0c1-268250b09548",
+    "relationType": "satisfies",
+    "sourceId": "ba35214d-a112-41aa-84df-1cb62d94d197",
+    "targetId": "06eac4f4-9f42-4fb4-9200-09f3205ffbf9"
+  },
+  {
     "id": "7dada427-4030-4a4e-aaa3-dd88e8f03e2f",
     "relationType": "constrains",
     "sourceId": "57f1820e-3e25-4349-84ad-41915f6b66f4",
@@ -1463,6 +1496,14 @@
     "targetId": "4c14fa54-c190-4c40-9412-92c5367b642b"
   },
   {
+    "id": "8a77b64f-deaf-4658-b202-7cbba14c873f",
+    "label": "reads how the site and the application are used in",
+    "relationType": "interacts",
+    "sourceId": "6ea28652-73f2-4db6-b7c3-ffada4bc4c29",
+    "targetId": "ba35214d-a112-41aa-84df-1cb62d94d197",
+    "technology": "Command line, web browser"
+  },
+  {
     "id": "8bab8356-1ec8-448a-9645-6dc2d47148e2",
     "relationType": "satisfies",
     "sourceId": "8a029ad9-2c21-4558-89c8-cfbaba376dbd",
@@ -1672,6 +1713,13 @@
     "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
   },
   {
+    "id": "a05b037e-d315-4f39-8fd7-426be4acac96",
+    "quote": "but such that does not need a question about cookies",
+    "relationType": "derives",
+    "sourceId": "40055a1a-a41c-4c73-969d-6ecebd97ed8a",
+    "targetId": "e7ec777e-7956-4f7a-b7aa-1d81824f161c"
+  },
+  {
     "id": "a05b4ae2-0270-4762-88c8-13342c7614ae",
     "relationType": "verifies",
     "sourceId": "0539adf6-9d34-4fe4-8924-5f1fa383e8b4",
@@ -1784,6 +1832,12 @@
     "targetId": "bb221b55-4767-4833-94ef-51eb47cc421c"
   },
   {
+    "id": "aa860058-1ba6-4a2c-a45f-64a41b72bd48",
+    "relationType": "satisfies",
+    "sourceId": "c3518753-6228-4154-9ab7-868c64afba35",
+    "targetId": "fb0ccc1b-f7e4-49cf-a86e-524bc1bd4148"
+  },
+  {
     "id": "aabc89f7-009e-47f4-9390-394692431ac7",
     "relationType": "constrains",
     "sourceId": "2c57bc52-dca2-41b8-9b7f-ceab47ff48d6",
@@ -1881,6 +1935,12 @@
     "targetId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07"
   },
   {
+    "id": "b1f6b00c-d0cf-4079-a74b-124e3ee25935",
+    "relationType": "verifies",
+    "sourceId": "aab67d47-d452-4af5-aed3-9fb23b084696",
+    "targetId": "40055a1a-a41c-4c73-969d-6ecebd97ed8a"
+  },
+  {
     "id": "b273ca26-ddec-4c10-9e4e-50f2ee4b4886",
     "relationType": "verifies",
     "sourceId": "a67e8621-f3dc-431f-8689-fc3f496e85ff",
@@ -1898,6 +1958,12 @@
     "relationType": "interacts",
     "sourceId": "ec5b726c-1739-48dd-9b61-f90e204513f9",
     "targetId": "e5753c28-6109-48ce-812c-0447ff628001"
+  },
+  {
+    "id": "b403e46f-4d92-4004-b7b3-54a149f679f1",
+    "relationType": "satisfies",
+    "sourceId": "c3518753-6228-4154-9ab7-868c64afba35",
+    "targetId": "40055a1a-a41c-4c73-969d-6ecebd97ed8a"
   },
   {
     "id": "b4282358-9931-41da-9f25-70a56c4e7209",
@@ -1939,6 +2005,12 @@
     "targetId": "5ecd3aa3-324f-4c79-adf8-7d45f1b9235a"
   },
   {
+    "id": "b6c4a2a4-50c7-4b8f-9103-3181b45fe5a3",
+    "relationType": "verifies",
+    "sourceId": "2037b778-60eb-422f-b8fc-7b9d88a49424",
+    "targetId": "fb0ccc1b-f7e4-49cf-a86e-524bc1bd4148"
+  },
+  {
     "id": "b7a78e00-84b6-435e-9bdb-68d3968f383d",
     "relationType": "constrains",
     "sourceId": "b9e4c395-eb2e-45f9-be3c-315ad09cecd0",
@@ -1949,6 +2021,14 @@
     "relationType": "satisfies",
     "sourceId": "cbd6a9a1-99fe-407c-99dc-5d5c0e08e6f9",
     "targetId": "4afa605e-dcf4-4adb-9629-834f4541b571"
+  },
+  {
+    "id": "b98a23aa-fd65-4a7d-af2c-a0d8726a7722",
+    "label": "sums up the requests to",
+    "relationType": "interacts",
+    "sourceId": "ba35214d-a112-41aa-84df-1cb62d94d197",
+    "targetId": "c3518753-6228-4154-9ab7-868c64afba35",
+    "technology": "CloudFront access logs in S3"
   },
   {
     "id": "b9f6b2fc-728f-43df-9f79-21c9e91a47c9",
@@ -2403,6 +2483,12 @@
     "targetId": "0e619369-245d-4624-9b0a-af8ff4c2c15a"
   },
   {
+    "id": "e421c8af-b4c6-464d-9f44-a20d88666bb6",
+    "relationType": "constrains",
+    "sourceId": "3ba5eccc-065d-4e08-bf70-c4659451f8c5",
+    "targetId": "ba35214d-a112-41aa-84df-1cb62d94d197"
+  },
+  {
     "id": "e4814857-dda8-4e84-b34e-34c20e89a1b4",
     "relationType": "performed-by",
     "sourceId": "06171c0d-07f1-4fd6-bb13-8dd84b50fc9d",
@@ -2453,6 +2539,12 @@
     "relationType": "derives",
     "sourceId": "89abb372-3f09-4067-a449-c8fc2c86b656",
     "targetId": "ecf1d5d3-db11-415d-aa93-5b830b78c2ed"
+  },
+  {
+    "id": "e8c10f26-6b03-40f2-8a1d-7e1eb6851bf0",
+    "relationType": "verifies",
+    "sourceId": "5b30c479-f74f-4ead-bbd5-d29f1649dfde",
+    "targetId": "06eac4f4-9f42-4fb4-9200-09f3205ffbf9"
   },
   {
     "id": "e9974c54-e08e-4293-aaea-a045f780a34d",
@@ -2655,6 +2747,13 @@
     "relationType": "derives",
     "sourceId": "bb221b55-4767-4833-94ef-51eb47cc421c",
     "targetId": "0a99da5e-192c-400c-8799-db0c6554d90f"
+  },
+  {
+    "id": "f7d8d594-49e7-4d03-966d-b43f9c145fac",
+    "quote": "on this site, unlike the others, I would like to have analytics\nok do it ... to our own server, so it will go through cloudfront?",
+    "relationType": "derives",
+    "sourceId": "fb0ccc1b-f7e4-49cf-a86e-524bc1bd4148",
+    "targetId": "e7ec777e-7956-4f7a-b7aa-1d81824f161c"
   },
   {
     "id": "f7f29081-ea1e-4ba4-bc4a-36c749d954a6",

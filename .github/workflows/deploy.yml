@@ -84,7 +84,7 @@ jobs:
           npx playwright test --project=page e2e/language.spec.ts --grep "Every text in every language"
       # In the Chrome the runner comes with.
       - name: Pages of the site
-        run: npx playwright test --project=site
+        run: npx playwright test --project=site --project=report
       # The tree passed: its mark, so a push to master of the same tree runs no test again.
       - name: Write the mark of the tree
         run: echo "${{ github.run_id }}-${{ github.run_attempt }} ${{ github.sha }}" > checked.txt

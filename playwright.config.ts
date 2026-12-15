@@ -15,9 +15,14 @@ export default defineConfig({
   // The rules of the code open no page: they are what runs on GitHub too (.github/workflows).
   projects: [
     { name: 'code', testMatch: 'structure.spec.ts' },
+    // The report on how the site is read, from made-up logs.
+    { name: 'report', testMatch: 'analytics.spec.ts' },
     // The site has no 3D scene, so its pages are opened on GitHub too.
     { name: 'site', testMatch: 'site.spec.ts', use: { baseURL: site } },
-    { name: 'page', testIgnore: ['performance.spec.ts', 'structure.spec.ts', 'site.spec.ts'] },
+    {
+      name: 'page',
+      testIgnore: ['performance', 'structure', 'analytics', 'site'].map((of) => `${of}.spec.ts`),
+    },
     { name: 'performance', testMatch: 'performance.spec.ts', dependencies: ['page', 'site'] },
   ],
   webServer: [

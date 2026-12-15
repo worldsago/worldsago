@@ -1,17 +1,20 @@
 'use client';
 
 import { useState } from 'react';
+import type { Lang } from '@/i18n/languages';
 import type { Animal } from '../animals';
+import { tell } from '../seen';
 import { Silhouette } from './Shapes';
 
 interface Props {
+  lang: Lang;
   /** Each with the line that names it and its number. */
   myths: (Animal & { line: string; said: string })[];
   texts: Record<'science' | 'next', string>;
 }
 
 /** One myth at a time, and what science says of it once asked. */
-export function Myths({ myths, texts }: Props) {
+export function Myths({ lang, myths, texts }: Props) {
   const [at, setAt] = useState(0);
   const [shown, setShown] = useState(false);
   const now = myths[at];
@@ -34,7 +37,14 @@ export function Myths({ myths, texts }: Props) {
         )}
         <div className="buttons">
           {!shown && (
-            <button type="button" className="button dark" onClick={() => setShown(true)}>
+            <button
+              type="button"
+              className="button dark"
+              onClick={() => {
+                setShown(true);
+                tell(lang, 'myth', now.key);
+              }}
+            >
               {texts.science}
             </button>
           )}

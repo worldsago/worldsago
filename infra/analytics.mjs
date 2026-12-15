@@ -14,10 +14,18 @@
 //
 // A page view is an HTML answer of 200 or 304 to a GET of a person (bots told apart by their user agent); an
 // entry is a page view whose referrer is not the site itself (another site, a search engine, or none).
+//
+// The site changes its pages without loading them, and then asks for a small file of its own that stands for the page:
+// /seen/page/pl/animals.txt (site/seen.ts). So does what is not a page: a myth whose answer was read (/seen/myth/…), an
+// animal opened in the app (/seen/animal/…) and the quiz answered to its end (/seen/quiz/…). The bare address only goes
+// on to a language, so it counts as an entry and not as a page view.
+//
+// It also writes the report as a page with charts, infra/.analytics/report.html; --open opens it (npm run stats).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { reportOf } from './analytics-report.mjs';
 
 const BOT = /bot|crawl|spider|slurp|scrape|scan|preview|monitor|uptime|lighthouse|headless|phantom|curl|wget|python|go-http|java\/|okhttp|axios|node-fetch|libwww|httpclient|facebookexternalhit|embedly|whatsapp|telegram|discord|semrush|ahrefs|mj12|dotbot|petal|bytespider|gptbot|claude|perplexity|palo alto|xpanse|leakix|censys|zgrab|nmap|masscan|nuclei/i;
 /** A browser this many versions behind the newest of its kind in the logs is out of date: Chrome and Firefox ship one about every four weeks, so two years. */
@@ -67,6 +75,17 @@ export const isPageView = (r) => {
   const uri = field(r, 'cs-uri-stem');
   if (type ? !type.startsWith('text/html') : !looksLikePage(uri)) return false;
   return !isBot(field(r, 'cs(User-Agent)'));
+};
+
+/** What a request for one of the site's small files stands for, as [what, which]; null for any other request. */
+export const seenOf = (r) => {
+  if (field(r, 'cs-method') !== 'GET' || isBot(field(r, 'cs(User-Agent)'))) return null;
+  const status = Number(r['sc-status']);
+  if (status !== 200 && status !== 304) return null;
+  const m = field(r, 'cs-uri-stem').match(/^\/seen\/(page|myth|animal|quiz)\/(\w+)\/(\w+)\.txt$/);
+  if (!m) return null;
+  const [, what, lang, which] = m;
+  return [what, what === 'page' ? `/${lang}${which === 'home' ? '' : `/${which}`}` : which];
 };
 
 const majorOf = (ua, re) => { const m = ua.match(re); return m ? Number(m[1]) : null; };
@@ -127,7 +146,8 @@ const ranked = (map) => [...map].sort((a, b) => b[1] - a[1] || String(a[0]).loca
 
 /**
  * The page views of the days from..to (yyyy-mm-dd, both in) of the given log records: all of them, those of people,
- * and the people's pages, entries, countries, devices and browsers; the automata's by their browser.
+ * and the people's pages, entries, countries, devices and browsers, the myths they read, the animals they opened in
+ * the app and the quizzes they finished; the automata's by their browser.
  * @param {Record<string, unknown>[]} records
  * @param {{ from: string, to: string, siteHosts: string[] }} range
  */
@@ -137,25 +157,44 @@ export function summarize(records, { from, to, siteHosts }) {
     days.set(d.toISOString().slice(0, 10), { views: 0, people: 0, entries: 0 });
   }
   const pages = new Map(), referrers = new Map(), countries = new Map(), devices = new Map(), browsers = new Map(), automata = new Map();
+  const seen = { myth: new Map(), animal: new Map(), quiz: new Map() };
+  const newest = newestOf(records);
   const person = personOf(records, siteHosts);
   let views = 0, people = 0, entries = 0, bots = 0;
+  const viewed = (day, page, r) => {
+    people++;
+    days.get(day).people++;
+    count(pages, page);
+    count(devices, deviceOf(field(r, 'cs(User-Agent)')));
+    count(browsers, browserOf(field(r, 'cs(User-Agent)')));
+    count(countries, field(r, 'c-country') || '?');
+  };
   for (const r of records) {
     const day = dayOf(r.timestamp);
     if (!days.has(day)) continue;
+    const told = seenOf(r);
+    if (told) {
+      // Only a browser that runs the page's scripts asks for it.
+      if (isOutdated(field(r, 'cs(User-Agent)'), newest)) continue;
+      const [what, which] = told;
+      if (what !== 'page') { count(seen[what], which); continue; }
+      views++;
+      days.get(day).views++;
+      viewed(day, which, r);
+      continue;
+    }
     if (!isPageView(r)) {
       if (field(r, 'cs-method') === 'GET' && isBot(field(r, 'cs(User-Agent)'))) bots++;
       continue;
     }
-    views++;
-    days.get(day).views++;
-    const ua = field(r, 'cs(User-Agent)');
-    if (!person(r)) { count(automata, ua.slice(0, 110)); continue; }
-    people++;
-    days.get(day).people++;
-    count(pages, pageOf(field(r, 'cs-uri-stem')));
-    count(devices, deviceOf(ua));
-    count(browsers, browserOf(ua));
-    count(countries, field(r, 'c-country') || '?');
+    const page = pageOf(field(r, 'cs-uri-stem'));
+    const byPerson = person(r);
+    if (page !== '/' || !byPerson) {
+      views++;
+      days.get(day).views++;
+    }
+    if (!byPerson) { count(automata, field(r, 'cs(User-Agent)').slice(0, 110)); continue; }
+    if (page !== '/') viewed(day, page, r);
     let host = '';
     try { host = new URL(field(r, 'cs(Referer)')).hostname; } catch { /* none */ }
     if (siteHosts.includes(host)) continue;
@@ -168,6 +207,7 @@ export function summarize(records, { from, to, siteHosts }) {
     days: [...days].map(([date, d]) => ({ date, ...d })),
     pages: ranked(pages), referrers: ranked(referrers), countries: ranked(countries),
     devices: ranked(devices), browsers: ranked(browsers), automata: ranked(automata),
+    myths: ranked(seen.myth), animals: ranked(seen.animal), quizzes: seen.quiz.get('done') ?? 0,
   };
 }
 
@@ -246,6 +286,16 @@ function table(title, rows, total, limit = 15) {
   if (rows.length > limit) console.log(`  … ${rows.length - limit} more`);
 }
 
+/** The Polish names of the animals by their keys, read from the folders of the species. */
+export function namesOf(repository) {
+  const species = path.join(repository, 'src', 'species');
+  const list = fs.readFileSync(path.join(species, 'index.ts'), 'utf8');
+  return Object.fromEntries([...list.matchAll(/^import (\w+) from '\.\/(\w+)';/gm)].map(([, key, folder]) => {
+    const told = fs.readFileSync(path.join(species, folder, 'knowledge.ts'), 'utf8');
+    return [key, told.match(/^\s*name: '([^']+)'/m)?.[1] ?? key];
+  }));
+}
+
 function main() {
   const root = path.dirname(new URL(import.meta.url).pathname);
   const days = Number(arg('days') ?? 30);
@@ -281,6 +331,9 @@ function main() {
   table('Countries', s.countries, s.people);
   table('Devices', s.devices, s.people);
   table('Browsers', s.browsers, s.people);
+  table('Myths read', s.myths);
+  table('Animals opened in the app', s.animals);
+  console.log(`\nQuizzes finished: ${s.quizzes}`);
   table('Automata, by their browser', s.automata, s.views - s.people, 8);
 
   const a = summarizeApp(readLogs(cache, from, 'app'), { from, to, siteHosts, appHosts });
@@ -290,6 +343,11 @@ function main() {
   console.log('\nOf people:');
   table('From the site, by its page', a.sitePages, a.fromSite);
   table('From elsewhere', a.referrers, a.people - a.fromSite);
+
+  const report = path.join(cache, 'report.html');
+  fs.writeFileSync(report, reportOf({ domain, from, to, site: s, app: a, names: namesOf(path.join(root, '..')) }));
+  console.log(`\nWith charts: ${report}`);
+  if (process.argv.includes('--open')) execFileSync(process.platform === 'darwin' ? 'open' : 'xdg-open', [report]);
 }
 
 if (import.meta.main) main();
