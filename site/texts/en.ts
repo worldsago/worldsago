@@ -153,6 +153,14 @@ export const texts: SiteTexts = {
     closing: 'That’s all you need. You’ll discover the rest by clicking around.',
   },
   missing: { heading: 'There’s no such page', back: 'Go back to the front page' },
+  privacy: {
+    title: 'Privacy',
+    about: [
+      "We use no cookies and no one else's tracking tools. We only count how many times someone opened a page, read about a myth, finished the quiz or went to an animal in the app.",
+      'Our server notes the time, the country, the type of browser and the page someone came from. It does not note the IP address, so we do not know who visits us. We delete these records after 400 days.',
+      'The only thing kept in your browser is the language you chose.',
+    ],
+  },
   credits: {
     title: 'Authors of the 3D models',
     about:

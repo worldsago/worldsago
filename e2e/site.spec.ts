@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { SCENES } from '../src/data/scenes';
@@ -295,6 +296,23 @@ test('Manual of the application', async ({ page }) => {
       await expect
         .poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth))
         .toBe(800);
+    }
+  }
+});
+
+test('Privacy note opened', async ({ page }) => {
+  const [, days] = readFileSync('infra/analytics.tf', 'utf8').match(
+    /expiration \{ days = (\d+) \}/,
+  )!;
+  for (const lang of LANGS) {
+    const { title, about } = SITE_TEXTS[lang].privacy;
+    expect(about.join(' ')).toContain(` ${days} `);
+    for (const kind of KINDS) {
+      await page.goto(pageAt(lang, kind));
+      const note = page.locator('footer .privacy');
+      await note.getByText(title, { exact: true }).click();
+      await expect(note.locator('p')).toHaveText(about);
+      await expect(note.locator('p').last()).toBeVisible();
     }
   }
 });

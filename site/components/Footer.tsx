@@ -4,7 +4,7 @@ import { creditsIn } from '../animals';
 import { appAt } from '../places';
 import { SITE_TEXTS } from '../texts';
 
-/** The last layer: the way to the application, and whose models the silhouettes come from. */
+/** The last layer: the way to the application, what is noted of a visit, and whose models the silhouettes come from. */
 export async function Footer({
   lang,
   closing,
@@ -14,7 +14,7 @@ export async function Footer({
   closing: string;
   children?: ReactNode;
 }) {
-  const { open, credits } = SITE_TEXTS[lang];
+  const { open, privacy, credits } = SITE_TEXTS[lang];
   const models = await creditsIn(lang);
   return (
     <footer className="bottom">
@@ -26,19 +26,27 @@ export async function Footer({
             {open}
           </a>
         </div>
-        <details className="credits">
-          <summary>{credits.title}</summary>
-          <p>{credits.about}</p>
-          <ul>
-            {models.map((model) => (
-              <li key={model.url}>
-                <a href={model.url}>{model.title}</a>, {credits.by}{' '}
-                <a href={model.authorUrl}>{model.author}</a>,{' '}
-                <a href={model.licenceUrl}>{model.licence}</a>
-              </li>
+        <div>
+          <details className="privacy">
+            <summary>{privacy.title}</summary>
+            {privacy.about.map((text) => (
+              <p key={text}>{text}</p>
             ))}
-          </ul>
-        </details>
+          </details>
+          <details className="credits">
+            <summary>{credits.title}</summary>
+            <p>{credits.about}</p>
+            <ul>
+              {models.map((model) => (
+                <li key={model.url}>
+                  <a href={model.url}>{model.title}</a>, {credits.by}{' '}
+                  <a href={model.authorUrl}>{model.author}</a>,{' '}
+                  <a href={model.licenceUrl}>{model.licence}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
       </div>
     </footer>
   );

@@ -167,6 +167,14 @@ export const texts = {
     closing: 'To wszystko, czego potrzebujesz. Resztę odkryjesz, klikając.',
   },
   missing: { heading: 'Nie ma takiej strony', back: 'Wróć na stronę główną' },
+  privacy: {
+    title: 'Prywatność',
+    about: [
+      'Nie używamy ciasteczek ani cudzych narzędzi do śledzenia. Liczymy tylko, ile razy ktoś otworzył stronę, przeczytał mit, skończył quiz albo przeszedł do zwierzęcia w aplikacji.',
+      'Nasz serwer zapisuje przy tym godzinę, kraj, rodzaj przeglądarki i stronę, z której ktoś przyszedł. Adresu IP nie zapisuje, więc nie wiemy, kto nas odwiedza. Te zapisy usuwamy po 400 dniach.',
+      'W Twojej przeglądarce zostaje tylko wybrany język.',
+    ],
+  },
   credits: {
     title: 'Autorzy modeli 3D',
     about:

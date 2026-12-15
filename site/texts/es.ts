@@ -155,6 +155,14 @@ export const texts: SiteTexts = {
     closing: 'Eso es todo lo que necesitas. El resto lo descubrirás haciendo clic.',
   },
   missing: { heading: 'Esta página no existe', back: 'Vuelve a la página principal' },
+  privacy: {
+    title: 'Privacidad',
+    about: [
+      'No usamos cookies ni herramientas de seguimiento ajenas. Solo contamos cuántas veces alguien abrió una página, leyó un mito, terminó el cuestionario o pasó a un animal en la aplicación.',
+      'Nuestro servidor anota la hora, el país, el tipo de navegador y la página de la que viene cada visita. No anota la dirección IP, así que no sabemos quién nos visita. Borramos estos registros a los 400 días.',
+      'En tu navegador solo se guarda el idioma que elegiste.',
+    ],
+  },
   credits: {
     title: 'Autores de los modelos 3D',
     about:
