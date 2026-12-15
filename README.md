@@ -39,9 +39,11 @@ each scene. The limits are in `e2e/performance.spec.ts` and in the model (fitnes
 within its budget"). Run it with no other heavy program running. "Phone" here means the window and
 the settings of a phone on the same computer, not a real phone.
 
-On GitHub every push and pull request builds the site and runs the tests of the page, and a push
-to `master` that passes is deployed: see `.github/workflows/deploy.yml` and `infra/README.md`. The
-cost of a frame and radical check are run only here, with `npm run check`.
+On GitHub every push and pull request builds the site and checks the rules of its code (the tests
+that open no page), and a push to `master` that passes is deployed: see
+`.github/workflows/deploy.yml` and `infra/README.md`. The tests of the 3D scene, the cost of a
+frame and radical check are run only here, with `npm run check`: GitHub's runners have no graphics
+processor to draw the scene with.
 
 ## Structure
 

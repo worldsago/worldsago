@@ -1,10 +1,6 @@
-# What every job begins with: Node.js, the packages, and Chrome where tests open the page.
+# What every job begins with: Node.js and the packages.
 name: setup
-description: Node.js and the packages, with Chrome for the end-to-end tests when asked for
-inputs:
-  chrome:
-    description: "'true' to install Chrome (playwright.config.ts, channel chrome)"
-    default: 'false'
+description: Node.js and the packages
 runs:
   using: composite
   steps:
@@ -13,8 +9,4 @@ runs:
         node-version-file: .node-version
         cache: npm
     - run: npm ci
-      shell: sh
-    - name: Chrome for the end-to-end tests
-      if: inputs.chrome == 'true'
-      run: npx playwright install --with-deps chrome
       shell: sh
