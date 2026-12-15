@@ -43,6 +43,8 @@ export const texts = {
     },
     between:
       'Stegozaur i tyranozaur nigdy się nie spotkały: dzieli je 86 milionów lat. Nas od tyranozaura dzieli 66 milionów.',
+    gap: (time: number) => `${time} mln lat`,
+    today: 'Dziś',
     animals: 'Porównaj, jak duże były i kiedy żyły.',
     myths: 'Sprawdź, które popularne historie są nieprawdziwe.',
     evidence: 'Skąd to wiemy?',
@@ -179,7 +181,7 @@ export const texts = {
   credits: {
     title: 'Autorzy modeli 3D',
     about:
-      'Sylwetki na tej stronie powstały z modeli 3D, które udostępnili ich autorzy. Zmieniliśmy ich skalę i pozę. Te same modele widać na zdjęciu z aplikacji.',
+      'Sylwetki na tej stronie powstały z modeli 3D, które udostępnili ich autorzy. Zmieniliśmy ich skalę i pozę. Te same modele widać na zdjęciach z aplikacji.',
     by: 'autor:',
   },
 };

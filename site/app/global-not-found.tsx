@@ -24,7 +24,7 @@ export default function NotFound() {
               return (
                 <li key={lang} lang={lang}>
                   <p>{heading}</p>
-                  <a className="button light" href={pageAt(lang, 'home')}>
+                  <a className="button" href={pageAt(lang, 'home')}>
                     {back}
                   </a>
                 </li>

@@ -404,6 +404,9 @@
     ] },
     { "element": "988787bd-4c11-4041-8ff3-a5b1afd82c04", "name": "Steps fade with the distance", "tests": [
       "e2e/sound.spec.ts › Steps fade with the distance"
+    ] },
+    { "element": "4992de28-2312-4f91-8dbf-33c003825d0a", "name": "Worlds shown on the front page", "tests": [
+      "e2e/site.spec.ts › Worlds shown on the front page"
     ] }
   ]
 }

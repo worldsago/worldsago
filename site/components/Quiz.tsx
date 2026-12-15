@@ -46,7 +46,7 @@ export function Quiz({ lang, questions, texts }: Props) {
             </p>
             <button
               type="button"
-              className="button white"
+              className="button"
               onClick={() => {
                 setNumber((number + 1) % questions.length);
                 setPicked(null);

@@ -27,7 +27,7 @@ export function Header({ lang, texts: { nav, open, language } }: Props) {
     tell(lang, 'page', page);
   }, [lang, page]);
   return (
-    <header className="red">
+    <header>
       <div className="inner top">
         <Link className="brand" href={pageAt(lang, 'home')}>
           <Logo />
