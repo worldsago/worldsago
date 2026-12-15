@@ -1,12 +1,13 @@
-# CI/CD, as IsoStride's: on each push and pull request the whole check (what npm run check does: the
-# build, the end-to-end tests against the static export, radical check against the model), its tests
-# on runners side by side: the tests of the page in three parts, the cost of a picture on its own,
-# and a verdict over the reports of them all. On master, once it passes, the very build the tests ran
-# against goes to the domain. AWS is reached with OIDC
+# CI/CD, as IsoStride's: on each push and pull request the app is built and the tests of the page run
+# against that build, in three parts on runners side by side, with a verdict over them all. On master,
+# once they pass, the very build they ran against goes to the domain. What a picture costs
+# (e2e/performance.spec.ts) and radical check against the model, which needs that measurement, are
+# run on the maker's computer (npm run check) and not here: the owner's decision, as GitHub's runners
+# have no graphics processor of the kind the limits are set for. AWS is reached with OIDC
 # (infra/github.tf): no keys in GitHub. Variables of the repository (infra/README.md):
 # AWS_DEPLOY_ROLE_ARN, APP_BUCKET, APP_DISTRIBUTION_ID (and AWS_REGION if not eu-central-1).
 #
-# A tree is checked once: a check that passes leaves a mark named after the tree's hash (an artifact
+# A tree is checked once: tests that pass leave a mark named after the tree's hash (an artifact
 # checked-<tree>, gone after 3 days). The commit a merge leaves on master holds the very tree the pull
 # request's check ran on when its branch was up to date; a push to master whose tree has a mark runs
 # no test again: the app is built with master's commit and deployed. A tree without a mark (a push
@@ -112,42 +113,11 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
-  # What a picture costs, measured alone on a runner of its own.
-  performance:
-    name: cost of a picture
-    needs: [known, build]
-    if: needs.known.outputs.checked != 'true'
-    runs-on: macos-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ./.github/actions/setup
-        with:
-          chrome: 'true'
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: build
-      - run: tar -xzf build.tgz
-      - name: Cost of a picture
-        env:
-          RADICAL_METRICS_DIR: test-results/metrics
-        run: npx playwright test --project=performance --no-deps --reporter=list,blob
-      - name: Report for the verdict
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: report-performance
-          path: |
-            blob-report
-            test-results/metrics
-          retention-days: 1
-          if-no-files-found: error
-
-  # The verdict, under the name a protection of master would require: every report of the run judged
-  # against the model (radical check); it runs when a job before it failed too, so its report is whole.
+  # The verdict, under the name a protection of master would require: every part of the tests passed.
+  # It runs when a job before it failed too, so that the report it keeps is whole.
   check:
     name: check
-    needs: [known, build, e2e, performance]
+    needs: [known, build, e2e]
     # Left out only for a tree checked before; should the job that asks fail, it runs and fails with the
     # reports missing, so a pull request never passes on a check that did not run.
     if: ${{ !cancelled() && needs.known.outputs.checked != 'true' }}
@@ -163,30 +133,30 @@ jobs:
           path: reports
       - name: One report of all the tests
         run: |
-          mkdir -p blobs test-results/metrics
+          mkdir -p blobs test-results
           # Each job's blob under its job's name: two shards may name theirs alike.
-          for f in reports/*/*.zip reports/*/blob-report/*.zip; do [ -f "$f" ] && cp "$f" "blobs/$(echo "$f" | cut -d/ -f2)-$(basename "$f")"; done
-          cp -R reports/report-performance/test-results/metrics/. test-results/metrics/ 2>/dev/null || true
+          for f in reports/*/*.zip; do [ -f "$f" ] && cp "$f" "blobs/$(echo "$f" | cut -d/ -f2)-$(basename "$f")"; done
           PLAYWRIGHT_JSON_OUTPUT_NAME=test-results/report.json npx playwright merge-reports --config playwright.merge.config.ts --reporter=json blobs
       - name: Verdict
-        run: sh radical.sh check --report test-results/report.json --metrics test-results/metrics
+        if: ${{ needs.build.result != 'success' || needs.e2e.result != 'success' }}
+        run: |
+          echo "::error::build: ${{ needs.build.result }}, end-to-end tests: ${{ needs.e2e.result }}"
+          exit 1
       - name: Keep the test reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: test-reports
-          path: |
-            test-results/report.json
-            test-results/metrics/
+          path: test-results/report.json
           retention-days: 30
           if-no-files-found: warn
       # The tree passed: its mark, so a push to master of the same tree runs no test again. Only when
       # every job before the verdict passed too.
       - name: Write the mark of the tree
-        if: ${{ success() && needs.build.result == 'success' && needs.e2e.result == 'success' && needs.performance.result == 'success' }}
+        if: ${{ success() && needs.build.result == 'success' && needs.e2e.result == 'success' }}
         run: echo "${{ github.run_id }}-${{ github.run_attempt }} ${{ github.sha }}" > checked.txt
       - name: Mark the tree as checked
-        if: ${{ success() && needs.build.result == 'success' && needs.e2e.result == 'success' && needs.performance.result == 'success' }}
+        if: ${{ success() && needs.build.result == 'success' && needs.e2e.result == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: checked-${{ needs.known.outputs.tree }}
@@ -197,8 +167,8 @@ jobs:
 
   # After the whole check of this run, or after the build of a tree whose check passed before.
   deploy:
-    needs: [known, build, e2e, performance, check]
-    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && needs.build.result == 'success' && (needs.known.outputs.checked == 'true' || (needs.e2e.result == 'success' && needs.performance.result == 'success' && needs.check.result == 'success')) }}
+    needs: [known, build, e2e, check]
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && needs.build.result == 'success' && (needs.known.outputs.checked == 'true' || (needs.e2e.result == 'success' && needs.check.result == 'success')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:

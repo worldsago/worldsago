@@ -2,10 +2,10 @@
 
 Terraform for the two static sites and their pipeline, modelled on IsoStride's, each site served from a private S3 bucket through CloudFront over HTTPS:
 
-| Name | What | From |
-| --- | --- | --- |
-| `app.<domain>` | the app (the simulator) | `npm run build`, `out/` |
-| `<domain>`, `www.<domain>` → `<domain>` | the site | not in the repository yet: its bucket stays empty |
+| Name                                    | What                    | From                                              |
+| --------------------------------------- | ----------------------- | ------------------------------------------------- |
+| `app.<domain>`                          | the app (the simulator) | `npm run build`, `out/`                           |
+| `<domain>`, `www.<domain>` → `<domain>` | the site                | not in the repository yet: its bucket stays empty |
 
 One certificate (ACM, us-east-1) covers `<domain>` and `*.<domain>`. A CloudFront Function reads `/` as `index.html` (and, on the site, sends `www` to the bare domain). Every answer carries the security headers and the content policy of `csp.json`. The deploy workflow (`.github/workflows/deploy.yml`) signs in with GitHub OIDC: no AWS keys are kept in GitHub.
 
@@ -30,7 +30,7 @@ One certificate (ACM, us-east-1) covers `<domain>` and `*.<domain>`. A CloudFron
    If the domain is registered in another account (or at another registrar), set `create_hosted_zone = true`: apply the zone first (`terraform apply -target=aws_route53_zone.this`), set the domain's name servers to `terraform output name_servers`, then apply the rest.
 5. **GitHub**, once the repository is there. In `terraform.tfvars` set `github_repository = "<owner>/<name>"` and `github_repository_ids` (`gh api repos/<owner>/<name> --jq '.owner.id, .id'`: GitHub names the repository in the OIDC subject with its ids), and `create_github_oidc_provider = false` if the account already has GitHub's OIDC provider (IsoStride's account does). `terraform apply`, then in the repository → Settings → Secrets and variables → Actions → Variables add the values of `terraform output`: `AWS_DEPLOY_ROLE_ARN`, `APP_BUCKET`, `APP_DISTRIBUTION_ID`, `SITE_BUCKET`, `SITE_DISTRIBUTION_ID` (and `AWS_REGION` if not `eu-central-1`).
 
-From then on every push and pull request runs the whole check (`npm run check`) on GitHub, and a push to `master` that passes it deploys the build it checked to `app.<domain>`. A tree is checked once: a check that passes leaves a mark (an artifact `checked-<tree>`, kept 3 days), and a push to `master` whose tree has one, as a merge of an up-to-date pull request leaves it, runs no test again: it builds and deploys. The site's deploy step is added to the workflow with the site.
+From then on every push and pull request builds the app and runs the tests of the page on GitHub, in three parts side by side, and a push to `master` that passes them deploys the build they ran against to `app.<domain>`. The cost of a picture and `radical check` are run on the maker's computer (`npm run check`), not on GitHub, whose runners have no graphics processor of the kind the limits are set for. A tree is checked once: a check that passes leaves a mark (an artifact `checked-<tree>`, kept 3 days), and a push to `master` whose tree has one, as a merge of an up-to-date pull request leaves it, runs no test again: it builds and deploys. The site's deploy step is added to the workflow with the site.
 
 ## Differences from IsoStride
 
@@ -41,7 +41,7 @@ From then on every push and pull request runs the whole check (`npm run check`) 
 
 ## Analytics
 
-The site has no analytics script and sets no cookie, so it needs no consent screen. CloudFront writes the access logs of both distributions (`analytics.tf`) into the private bucket `worldsago-logs-<account>` in us-east-1, without the visitor's IP address, cookies or query strings; they are deleted after 400 days. To read them:
+The site has no analytics script and sets no cookie, so it needs no consent screen; the app keeps only the learner's own settings (language, picture quality) in the browser's local storage. CloudFront writes the access logs of both distributions (`analytics.tf`) into the private bucket `worldsago-logs-<account>` in us-east-1, without the visitor's IP address, cookies or query strings; they are deleted after 400 days. To read them:
 
 ```sh
 node infra/analytics.mjs                 # the last 30 days

@@ -45,6 +45,12 @@
     "targetId": "0e619369-245d-4624-9b0a-af8ff4c2c15a"
   },
   {
+    "id": "043d154b-6448-407b-bdbe-528204c2399d",
+    "relationType": "satisfies",
+    "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
+    "targetId": "63818aef-30b5-41ce-9c41-9a401e498f46"
+  },
+  {
     "id": "04d5a054-8f87-4120-81bd-cb67a8db742a",
     "relationType": "verifies",
     "sourceId": "d7ab9ee7-856a-4c42-8101-1358c257693c",
@@ -168,6 +174,12 @@
     "relationType": "constrains",
     "sourceId": "6c719d1d-bf16-41bc-8a6b-e1c45c15c252",
     "targetId": "96f133c9-ac86-454d-8974-0d18813a13d6"
+  },
+  {
+    "id": "16336cba-b938-459a-ba41-7b098a10135b",
+    "relationType": "verifies",
+    "sourceId": "129ed3ba-c12e-448f-a93c-6971cb57d346",
+    "targetId": "63818aef-30b5-41ce-9c41-9a401e498f46"
   },
   {
     "id": "171bc11e-7534-459b-9f01-88cbf8c2d95c",
@@ -2478,6 +2490,13 @@
     "relationType": "transition",
     "sourceId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
     "targetId": "2c3477bb-4412-4792-af12-9975dbac165e"
+  },
+  {
+    "id": "fddfa870-41cf-4d7f-81dd-a093115823fa",
+    "quote": "I want settings such as the language and the level of detail to be saved in the browser - localstorage - and not to be lost after a reload",
+    "relationType": "derives",
+    "sourceId": "63818aef-30b5-41ce-9c41-9a401e498f46",
+    "targetId": "0e619369-245d-4624-9b0a-af8ff4c2c15a"
   },
   {
     "id": "fe101d18-7511-4945-b346-b194f3ae27b0",

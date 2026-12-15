@@ -195,7 +195,7 @@ test('Models name their licence', () => {
     expect(license.startsWith(licence), `${key}: ${license}`).toBe(true);
     // What may not be handed out as a file is named where publishing is explained.
     if (licence !== 'CC BY 4.0')
-      expect(readme, key).toContain(`${author}) są na licencji ${licence}`);
+      expect(readme, key).toContain(`(${author}) are under the ${licence} licence`);
   }
 });
 

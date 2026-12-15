@@ -51,5 +51,7 @@ when an animal is chosen from the menu on the left do not show the menu with the
 
 improve the way the worlds are loaded ... I want to have the progress in the middle ... with the logo ... something pretty
 
+I want settings such as the language and the level of detail to be saved in the browser - localstorage - and not to be lost after a reload
+
 Q (asked after "propose a placement"): Proposed: the logo in the upper left corner keeps the era, the place and the animals; the time of day and the weather go to a tab in the upper right corner that shows the hour and the weather and moves aside when the panel of an animal is open; the settings are a gear button in the lower left corner that opens upwards, with picture quality and view; only one of the three is open at a time. The section Learning (guide) would stay under the logo, below the animals. Do it in this layout, with Learning under the logo?
 A: yes (no requirement)

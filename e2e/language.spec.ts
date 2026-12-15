@@ -324,3 +324,55 @@ test('Every text in every language', () => {
   }
   expect(found).toEqual([]);
 });
+
+test('Settings after a reload', async ({ page }) => {
+  test.setTimeout(120_000);
+  const models: string[] = [];
+  page.on('request', (request) => {
+    const { pathname } = new URL(request.url());
+    if (pathname.endsWith('tyrannosaurus.json')) models.push(pathname);
+  });
+  await page.goto('/');
+  await expect(page.locator('#load')).toHaveCount(0, { timeout: 30_000 });
+  const tags = page.locator('.tags .tag');
+  await expect(tags.first()).toBeVisible();
+
+  // English, the low quality and no names, chosen in the settings.
+  await page.getByRole('button', { name: /^Ustawienia/ }).click();
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  const settings = page.locator('#settings');
+  await settings.getByRole('button', { name: 'Low', exact: true }).click();
+  await settings.getByRole('button', { name: 'Labels', exact: true }).click();
+  await expect(tags.first()).toBeHidden();
+  // Only these choices lie in the browser, under one name.
+  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({
+    'worlds-ago:settings': JSON.stringify({ lang: 'en', quality: 'low', labels: false }),
+  });
+  expect(await page.context().cookies()).toEqual([]);
+
+  // Loaded again at an address that names no language: all three are as they were chosen.
+  models.length = 0;
+  await page.goto('about:blank');
+  await page.goto('/#66');
+  await expect(page.locator('#load')).toHaveCount(0, { timeout: 30_000 });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('button', { name: /^Settings/ })).toBeVisible();
+  // The scene came with the models of the chosen level, and with no other.
+  expect(models).toEqual(['/models/low/tyrannosaurus.json']);
+  await expect(tags.first()).toBeHidden();
+  await page.getByRole('button', { name: /^Settings/ }).click();
+  await expect(settings.getByRole('button', { name: 'Low', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(settings.getByRole('button', { name: 'Labels', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
+
+  // An address that names a language opens in it, as a link that was sent should.
+  await page.goto('about:blank');
+  await page.goto('/#66,es');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+});

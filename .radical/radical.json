@@ -314,6 +314,9 @@
     ] },
     { "element": "c76a76f8-b671-4f50-9929-adfba33e6b8b", "name": "Finer models at higher quality", "tests": [
       "e2e/loading.spec.ts › Finer models at higher quality"
+    ] },
+    { "element": "129ed3ba-c12e-448f-a93c-6971cb57d346", "name": "Settings after a reload", "tests": [
+      "e2e/language.spec.ts › Settings after a reload"
     ] }
   ]
 }

@@ -12,6 +12,7 @@ import { Drawer } from './Drawer';
 import { GuidePanel } from './GuidePanel';
 import { LoadingScreen, type Loading } from './LoadingScreen';
 import { Menu } from './Menu';
+import { keep, useKept } from './kept';
 import { Quiz } from './Quiz';
 import {
   ANIMALS_ICON,
@@ -85,12 +86,16 @@ export function Simulator({ time, onTime, quality, onQuality }: Props) {
   const [weather, setWeather] = useState<Weather>('fair');
   /** What the picture has now, which the simulator may have found on its own. */
   const [drawn, setDrawn] = useState<Quality>('high');
-  const [switches, setSwitches] = useState<Record<SceneSwitch, boolean>>({
-    flow: false,
-    human: false,
-    labels: true,
-    free: false,
-  });
+  const [switched, setSwitches] = useState({ flow: false, human: false, free: false });
+  // Whether the names are shown is kept in the browser with the other settings.
+  const { labels = true } = useKept();
+  const switches: Record<SceneSwitch, boolean> = { ...switched, labels };
+  /** The settings as they are when the scene is ready for them. */
+  const asked = useRef({ quality, labels });
+  useEffect(() => {
+    asked.current = { quality, labels };
+    simulation.current?.setLabels(labels);
+  }, [quality, labels]);
   const [oldPose, setOldPose] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
   const [click, setClick] = useState<{ x: number; y: number; count: number } | null>(null);
@@ -122,7 +127,7 @@ export function Simulator({ time, onTime, quality, onQuality }: Props) {
       const created = await createSimulation(
         host.current!,
         tags.current!,
-        { land: sceneAt(time)!, species: speciesAt(time), quality },
+        { land: sceneAt(time)!, species: speciesAt(time), quality: asked.current.quality },
         MODELS_URL,
         spoken.current,
         {
@@ -156,7 +161,8 @@ export function Simulator({ time, onTime, quality, onQuality }: Props) {
       simulation.current = created;
       // The language may have changed while the models were on their way.
       created?.setLanguage(spoken.current);
-      if (quality !== 'auto') created?.setQuality(quality);
+      if (asked.current.quality !== 'auto') created?.setQuality(asked.current.quality);
+      created?.setLabels(asked.current.labels);
     }
 
     start().catch((error) => {
@@ -261,7 +267,8 @@ export function Simulator({ time, onTime, quality, onQuality }: Props) {
 
   function toggle(name: SceneSwitch) {
     const on = !switches[name];
-    setSwitches({ ...switches, [name]: on });
+    if (name === 'labels') keep({ labels: on });
+    else setSwitches({ ...switched, [name]: on });
     const scene = simulation.current;
     if (name === 'flow') scene?.setFlow(on);
     if (name === 'human') scene?.setHuman(on);
@@ -315,7 +322,7 @@ export function Simulator({ time, onTime, quality, onQuality }: Props) {
             observed={!switches.free}
             onObserve={() => {
               closeChoices();
-              setSwitches({ ...switches, free: !switches.free });
+              setSwitches({ ...switched, free: !switches.free });
               if (switches.free) simulation.current?.follow();
               else simulation.current?.setFreeCamera(true);
             }}
@@ -363,7 +370,7 @@ export function Simulator({ time, onTime, quality, onQuality }: Props) {
                 aria-label={t.animals.unwatchNamed(name)}
                 title={t.animals.unwatch}
                 onClick={() => {
-                  setSwitches({ ...switches, free: true });
+                  setSwitches({ ...switched, free: true });
                   simulation.current?.setFreeCamera(true);
                   document.getElementById('animals-tab')?.focus();
                 }}

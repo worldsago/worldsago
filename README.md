@@ -1,166 +1,196 @@
-# Worlds Ago: edukacyjny symulator dinozaurów
+# Worlds Ago: an educational dinosaur simulator
 
-Przeglądarkowy symulator świata dinozaurów. Wybierasz czas, a z niego wynikają scena i zwierzęta,
-które wtedy żyły: Hell Creek sprzed 66 mln lat albo Morrison sprzed 152 mln lat. Statyczna aplikacja
-Next.js, React i Three.js.
+A simulator of the worlds of the dinosaurs that runs in the browser. You choose a time, and the
+scene and the animals that lived then follow from it: Hell Creek 66 million years ago or Morrison
+152 million years ago. It is a static Next.js, React and Three.js application.
 
-Model architektury, wymagań i decyzji: `.radical/model/`.
+The model of its architecture, requirements and decisions is in `.radical/model/`.
 
-## Uruchomienie
+## Running it
 
-Potrzebny Node.js 20.9 lub nowszy.
+It needs Node.js 20.9 or later.
 
 ```
 npm install
-npm run dev        # wersja deweloperska: http://localhost:3000
-npm run build      # gotowa strona w out/
-npm run preview    # podgląd out/: http://127.0.0.1:8137
+npm run dev        # development: http://localhost:3000
+npm run build      # the finished site in out/
+npm run preview    # serves out/: http://127.0.0.1:8137
 ```
 
-`out/` to zwykłe pliki, które można położyć na dowolnym hostingu statycznym. Jeśli strona ma
-działać w podkatalogu, zbuduj ją z jego nazwą: `NEXT_PUBLIC_BASE_PATH=/worldsago npm run build`.
+`out/` holds plain files that any static host can serve. To serve the site from a subfolder, build
+it with the folder's name: `NEXT_PUBLIC_BASE_PATH=/worldsago npm run build`.
 
-Strona nie zadziała otwarta bezpośrednio z dysku (`file://`). Niczego nie pobiera z innych serwerów.
+The site does not work when opened straight from the disk (`file://`). It fetches nothing from
+other servers.
 
-## Testy
+## Tests
 
 ```
-npm run check                              # wszystko poniżej i radical check, przed każdym commitem
-npm run build && npm run test:e2e          # same testy
-npm run build && npm run measure           # ile kosztuje klatka na komputerze i telefonie
-npm audit                                  # po zmianie zależności
+npm run check                              # everything below and radical check, before each commit
+npm run build && npm run test:e2e          # the tests alone
+npm run build && npm run measure           # what a frame costs on a computer and on a phone
+npm audit                                  # after changing dependencies
 ```
 
-Testy e2e (Playwright) sprawdzają zbudowaną stronę w zainstalowanym Google Chrome.
+The end-to-end tests (Playwright) check the built site in the installed Google Chrome.
 
-`npm run measure` mierzy w sześciu widokach każdej sceny czas, trójkąty i wywołania rysowania na klatkę. Limity są
-w `e2e/performance.spec.ts` i w modelu (fitness function „Picture within its budget”). Uruchamiaj go
-bez innych obciążających programów. „Telefon” to tu okno i ustawienia telefonu na tym samym
-komputerze, a nie prawdziwy telefon.
+`npm run measure` measures the time, the triangles and the draw calls of a frame in six views of
+each scene. The limits are in `e2e/performance.spec.ts` and in the model (fitness function "Picture
+within its budget"). Run it with no other heavy program running. "Phone" here means the window and
+the settings of a phone on the same computer, not a real phone.
 
-## Struktura
+On GitHub every push and pull request builds the site and runs the tests of the page, and a push
+to `master` that passes is deployed: see `.github/workflows/deploy.yml` and `infra/README.md`. The
+cost of a frame and radical check are run only here, with `npm run check`.
 
-- `src/app/`: strona, układ i style
-- `src/components/`: interfejs w React
-- `src/species/`: wszystko o gatunkach, jeden folder na gatunek. Lista: `index.ts`, co gatunek musi
-  mieć: `species.ts`
-- `src/data/`: to, co wspólne dla gatunków i niezależne od języka: zachowania, poziomy pewności,
-  okresy (`periods.ts`) i sceny w czasie (`scenes.ts`)
-- `src/i18n/`: języki interfejsu i wszystkie jego teksty, patrz „Języki”
-- `src/sim/`: scena Three.js, niezależna od Reacta. Wejście: `createSimulation.ts`
-  - `lands/`: ziemia każdej sceny, jeden folder na scenę: wysokość terenu i bieg rzeki (`height`),
-    rośliny (`plants.ts`), kolory i widnokrąg (`index`). Lista: `lands/index.ts`
-  - `nursery.ts`, `foliage.ts`: gatunki drzew i paproci, z których sceny wybierają swoje
-  - `cover.ts`: niskie rośliny, które pokrywają ziemię wokół kamery
-  - `life/`: zasady życia zwierząt, bez grafiki: akcje (`actions.ts`), szukanie drogi i kolizje
-  - `animals/`: budowa ciała i animacja
-  - `gfx/`: potok obrazu: światło i cienie (`sun.ts`), wspólne powietrze, niebo i chmury (`air.ts`,
-    `surface.ts`), skały (`rock.ts`), odbicie w wodzie (`mirror.ts`), składanie ostrego obrazu
-    z kilku klatek (`history.ts`) z ruchem zwierząt (`motion.ts`), wywołanie obrazu (`picture.ts`)
-    oraz poziomy szczegółów i ich dobór do urządzenia (`pace.ts`)
-- `public/models/`: modele jako JSON z GLB w base64 (`{ format, license, glb }`). Każdy poziom
-  jakości obrazu ma własne: niski z `low/`, średni z samego folderu, wysoki z `high/`, najwyższy
-  z `full/` (model, jak zrobił go autor). Gatunek bez pliku w folderze poziomu ma na nim model
-  średni. `sizes.json` wymienia pliki każdego poziomu z ich wielkością; zapisuje go
-  `node tools/sizes.js`, do uruchomienia po spakowaniu modelu. Poziom wybrany ręcznie wczytuje
-  swoje modele i buduje zwierzęta od nowa tam, gdzie stoją; w trybie automatycznym zostają modele
-  poziomu, od którego urządzenie zaczęło
-- `public/fonts.json`: kroje pisma Inter i Barlow Condensed (WOFF2 w base64, licencja SIL OFL 1.1)
-- `e2e/`: testy w przeglądarce
-- `blender/`: skrypty Blendera. `tyrannosaurus.py` dodaje szkielet
-  modelowi tyranozaura, a `pack.py` pakuje do JSON model, który ma już własny szkielet. `pose.py` ustawia
-  model w nowej pozie spoczynkowej (ustawienia w `blender/poses/`), a `bones.py` daje szkielet modelowi,
-  który go nie ma (listy kości w `blender/bones/`). `pack.py` z `thin=<trójkąty>` zmniejsza liczbę trójkątów
-  skóry, żeby scena mieściła się w budżecie obrazu; `unpack.py` rozpakowuje do tego już spakowany model.
-  `picture=<piksele>` ogranicza szerokość tekstur, a `moves` zachowuje animacje modelu (tak jest spakowany
-  człowiek dla skali, który idzie własnym krokiem; zwierzęta animuje aplikacja).
-- `tools/packglb.py`: pakowanie scene.gltf ze Sketchfab do GLB bez Blendera
-- `tools/outlines.js`: obrysy zwierząt w skali do `outlines.ts` w folderze gatunku, do uruchomienia
-  po zmianie brył
-- `tools/*.js`: zrzuty ekranu w headless Chrome, np. `node tools/shot.js URL out.png 25000`
-- `licences/`: opisy licencji pierwszych modeli
+## Structure
 
-## Czas i sceny
+- `src/app/`: the page, its layout and styles
+- `src/components/`: the interface in React
+- `src/species/`: everything about the species, one folder each. The list is `index.ts`; what a
+  species must have is in `species.ts`
+- `src/data/`: what the species share and no language changes: behaviours, confidence levels,
+  periods (`periods.ts`) and the scenes in time (`scenes.ts`)
+- `src/i18n/`: the languages of the interface and all its texts, see "Languages"
+- `src/sim/`: the Three.js scene, independent of React. It starts in `createSimulation.ts`
+  - `lands/`: the land of each scene, one folder each: the height of the ground and the course of
+    the river (`height`), the plants (`plants.ts`), the colours and the horizon (`index`). The list
+    is `lands/index.ts`
+  - `nursery.ts`, `foliage.ts`: the kinds of trees and ferns the scenes choose from
+  - `cover.ts`: the low plants that cover the ground around the camera
+  - `life/`: the rules of the animals' lives, without graphics: actions (`actions.ts`), finding a
+    way, collisions
+  - `animals/`: how a body is built and animated
+  - `gfx/`: the picture pipeline: light and shadows (`sun.ts`), the shared air, sky and clouds
+    (`air.ts`, `surface.ts`), rocks (`rock.ts`), the mirror in the water (`mirror.ts`), a sharp
+    picture gathered from several frames (`history.ts`) with the motion of the animals
+    (`motion.ts`), the developing of the picture (`picture.ts`), and the levels of detail and how
+    one is found for a device (`pace.ts`)
+- `public/models/`: the models as JSON with a GLB in base64 (`{ format, license, glb }`). Each
+  level of picture quality has its own: low from `low/`, medium from the folder itself, high from
+  `high/`, highest from `full/` (the model as its author made it). A species with no file in the
+  folder of a level has its medium model there. `sizes.json` lists the files of every level with
+  their sizes; `node tools/sizes.js` writes it, to be run after packing a model. A level chosen by
+  hand loads its models and builds the animals again where they stand; in the automatic mode the
+  models of the level the device began with stay
+- `public/fonts.json`: the typefaces Inter and Barlow Condensed (WOFF2 in base64, SIL OFL 1.1)
+- `e2e/`: the tests in the browser
+- `blender/`: Blender scripts. `tyrannosaurus.py` gives the model of the Tyrannosaurus a skeleton,
+  and `pack.py` packs into JSON a model that has one. `pose.py` puts a model into a new rest pose
+  (settings in `blender/poses/`), and `bones.py` gives a skeleton to a model without one (bone
+  lists in `blender/bones/`). `pack.py` with `thin=<triangles>` lowers the number of triangles of
+  the skin, so that the scene stays within the picture's budget; `unpack.py` unpacks a packed model
+  for that. `picture=<pixels>` limits the width of the textures, and `moves` keeps the model's own
+  animations (the human for scale is packed so and walks with its own stride; the application
+  animates the animals)
+- `tools/packglb.py`: packs a scene.gltf from Sketchfab into a GLB without Blender
+- `tools/outlines.js`: the outlines of the animals to scale, into `outlines.ts` of each species'
+  folder; run it after changing a body
+- `tools/*.js`: screenshots in headless Chrome, e.g. `node tools/shot.js URL out.png 25000`
+- `licences/`: the licence notes of the first models
+- `infra/`: the AWS infrastructure the site is served from (Terraform), see `infra/README.md`
 
-Czas jest w adresie, w milionach lat temu: `/#152`. Scena to wpis w `src/data/scenes.ts` (nazwa
-i lata, które obejmuje) oraz w `scenes` każdego słownika w `src/i18n/`: opis, uczciwa lista dodatków
-artystycznych i pytania quizu. Lata dwóch scen nie mogą się pokrywać. W scenie są gatunki, które ją wskazują (`found`) i żyły w wybranym czasie (`lived`).
+## Time and scenes
 
-Każda scena ma własny teren, rzekę i rośliny w `src/sim/lands/`. Hell Creek to las nad rzeką
-z dodanym wodospadem i górami, a Morrison to płaska, sucha równina z drzewami głównie przy wodzie.
-Nowa scena wymaga wpisu we wszystkich tych miejscach.
+The time is in the address, in millions of years ago: `/#152`. A scene is an entry in
+`src/data/scenes.ts` (its name and the years it covers) and in `scenes` of every dictionary in
+`src/i18n/`: its description, an honest list of what was added for the picture's sake, and the
+questions of the quiz. The years of two scenes must not overlap. A scene holds the species that
+name it (`found`) and lived at the chosen time (`lived`).
 
-## Języki
+Each scene has its own land, river and plants in `src/sim/lands/`. Hell Creek is a forest by a
+river, with a waterfall and mountains added; Morrison is a flat, dry plain with trees mostly by
+the water. A new scene needs an entry in all these places.
 
-Interfejs jest po polsku, angielsku i hiszpańsku. Język zmienia się w ustawieniach (lewy dolny róg),
-bez ponownego wczytywania sceny. Na początku jest to język przeglądarki, a gdy nie jest żadnym
-z tych trzech, angielski. Wybrany język trafia do adresu po czasie: `/#152,es`. Strona niczego nie
-zapisuje w przeglądarce.
+## Languages
 
-- `src/i18n/languages.ts`: lista języków, ich nazwy własne i sposób zapisu liczb
-- `src/i18n/texts.pl.ts`: słownik wszystkich tekstów interfejsu po polsku. Jego typ (`Texts`) jest
-  wzorcem dla `texts.en.ts` i `texts.es.ts`. Teksty z gramatyką są funkcjami, np. `ago(66)`, żeby
-  każdy język ustawiał słowa po swojemu
-- `src/species/<gatunek>/knowledge.ts`: wiedza o gatunku po polsku, a obok `knowledge.en.ts`
-  i `knowledge.es.ts`. Zbierają je listy `src/species/lang/en.ts` i `es.ts`
-- `src/i18n/pack.ts`: składa słownik i wiedzę o gatunkach w komplet jednego języka. Polski jest
-  w stronie od razu, pozostałe języki dociągają się dopiero po wybraniu
-- `src/i18n/Language.tsx`: komponenty biorą teksty z `useTexts()`, gatunki z `useSpecies()`, a miary
-  z `useUnits()`. Scena 3D dostaje swoje napisy przez `simulation.setLanguage()`
+The interface is in Polish, English and Spanish. The language is changed in the settings (lower
+left corner), without loading the scene again. At first it is the language of the browser, or
+English when that is none of the three. A chosen language goes into the address after the time
+(`/#152,es`), so that a link opens in it.
 
-Nowy język:
+- `src/i18n/languages.ts`: the list of the languages, their own names and how each writes numbers
+- `src/i18n/texts.pl.ts`: the dictionary of every text of the interface, in Polish. Its type
+  (`Texts`) is the pattern for `texts.en.ts` and `texts.es.ts`. Texts with grammar are functions,
+  e.g. `ago(66)`, so that each language orders its words its own way
+- `src/species/<species>/knowledge.ts`: what is known of a species, in Polish, with
+  `knowledge.en.ts` and `knowledge.es.ts` beside it. The lists `src/species/lang/en.ts` and `es.ts`
+  gather them
+- `src/i18n/pack.ts`: puts a dictionary and the knowledge of the species together into the whole
+  of one language. Polish comes with the page; the others are fetched only when chosen
+- `src/i18n/Language.tsx`: the components take their texts from `useTexts()`, the species from
+  `useSpecies()` and the measures from `useUnits()`. The 3D scene gets its words through
+  `simulation.setLanguage()`
 
-1. Dopisz go w `languages.ts` (kod, nazwa, zapis liczb).
-2. Skopiuj `texts.en.ts` do `texts.<kod>.ts` i przetłumacz. `satisfies Texts` wskaże braki.
-3. W folderze każdego gatunku dodaj `knowledge.<kod>.ts`: te same klucze, liczby i poziomy pewności
-   co w `knowledge.ts`, do tego `credit` z podpisem modelu. Zbierz je w `src/species/lang/<kod>.ts`.
-4. Dopisz język do `LOADERS` w `pack.ts`.
-5. Dopisz go w testach `e2e/language.spec.ts` (`TEXTS`, `KNOWLEDGE`) i `e2e/structure.spec.ts`
-   (`TRANSLATED`). Test „Every text in every language” porówna go z polskim.
+A new language:
 
-Testy czytają interfejs po polsku: `playwright.config.ts` ustawia przeglądarce język `pl-PL`.
+1. Add it to `languages.ts` (code, name, how it writes numbers).
+2. Copy `texts.en.ts` to `texts.<code>.ts` and translate it. `satisfies Texts` points at what is
+   missing.
+3. In the folder of every species add `knowledge.<code>.ts`: the same keys, numbers and confidence
+   levels as in `knowledge.ts`, and `credit` with the credit of the model. Gather them in
+   `src/species/lang/<code>.ts`.
+4. Add the language to `LOADERS` in `pack.ts`.
+5. Add it to the tests `e2e/language.spec.ts` (`TEXTS`, `KNOWLEDGE`) and `e2e/structure.spec.ts`
+   (`TRANSLATED`). The test "Every text in every language" compares it with the Polish.
 
-## Nowe zwierzę
+The tests read the interface in Polish: `playwright.config.ts` sets the browser's language to
+`pl-PL`.
 
-Nowy gatunek to folder w `src/species/` i wpis na liście w `src/species/index.ts`. Reszta kodu czyta
-tę listę i nie wymienia gatunków z nazwy (pilnuje tego test).
+## Settings kept in the browser
 
-1. Skopiuj folder najbardziej podobnego gatunku i dopisz go do listy (import i nazwa w `LIST`).
-2. `knowledge.ts`: scena (`found`) i lata życia (`lived`), opis, części ciała, głos, wyjaśnienia
-   zachowań, pytania quizu. Każdy fakt ma poziom pewności. To samo w pozostałych językach:
-   `knowledge.en.ts` i `knowledge.es.ts`, dopisane do list w `src/species/lang/`.
-3. `life.ts`: prędkości, pływanie, obrys z góry, repertuar zachowań, reakcja na drapieżniki i miejsca
-   w scenie. `dangerous: true` oznacza gatunek, na który inne reagują.
-4. `body.ts`: bryła budowana w kodzie (`plan`) i dodatki, np. rogi (`details`). Jest wymagana, bo
-   zastępuje model, gdy ten się nie wczyta.
-5. Jeśli jest model 3D: plik w `public/models/`, podpis autora i licencja w `model.ts`, a w `rig.ts`
-   nazwy kości. Szkielet może mieć dwie nogi (`hind`) albo cztery (`hind` i `fore`). Przykład:
-   `triceratops/`. Model ze szkieletem, pobrany ze Sketchfab jako glTF, spakuje `blender/pack.py`.
-6. Uruchom `npm run dev` i `node tools/outlines.js`, który zapisze `outlines.ts`. Przejrzyj zmiany:
-   narzędzie rysuje od nowa wszystkie gatunki.
-7. `npm run check`. Test „Animals of the scene” liczy zwierzęta Hell Creek, więc dopisz w nim nowe.
+The language, the picture quality and whether the names of the animals are shown are saved in the
+local storage of the browser (`src/components/kept.ts`, under the name `worlds-ago:settings`), so
+that they stay after a reload. A language named in the address comes first, then the saved one,
+then that of the browser. Nothing else is stored, the site sets no cookie, and nothing is sent
+anywhere.
 
-Zwierzę, które lata albo nie ma nóg, wymaga też nowego kodu ruchu w `src/sim/`.
+## A new animal
 
-## Licencje modeli
+A new species is a folder in `src/species/` and an entry in the list in `src/species/index.ts`.
+The rest of the code reads that list and names no species (a test sees to it).
 
-Większość modeli 3D jest na licencji CC BY 4.0: podpis autora musi być widoczny (jest w panelu
-aplikacji). Licencję każdego modelu podaje `model.ts` jego gatunku i pole `license` pliku w
-`public/models/`; starsze opisy są w `licences/`.
+1. Copy the folder of the most similar species and add it to the list (the import and the name in
+   `LIST`).
+2. `knowledge.ts`: its scene (`found`) and the years it lived (`lived`), its description, body
+   parts, voice, the reasons of its behaviours, quiz questions. Every fact has a confidence level.
+   The same in the other languages: `knowledge.en.ts` and `knowledge.es.ts`, added to the lists in
+   `src/species/lang/`.
+3. `life.ts`: speeds, swimming, the outline from above, the repertoire of behaviours, the reaction
+   to predators and its places in the scene. `dangerous: true` marks a species the others react to.
+4. `body.ts`: the body built in code (`plan`) and what is added to it, e.g. horns (`details`). It
+   is required: it stands in for the model when that fails to load.
+5. With a 3D model: the file in `public/models/`, the author's credit and the licence in
+   `model.ts`, and the names of the bones in `rig.ts`. A skeleton may have two legs (`hind`) or
+   four (`hind` and `fore`). An example is `triceratops/`. `blender/pack.py` packs a model with a
+   skeleton that was downloaded from Sketchfab as glTF.
+6. Run `npm run dev` and `node tools/outlines.js`, which writes `outlines.ts`. Look through the
+   changes: the tool draws every species again.
+7. `npm run check`. The test "Animals of the scene" counts the animals of Hell Creek, so add the
+   new ones to it.
 
-Człowiek dla skali to „Nathan Animated 003 - Walking 3D Man” (Renderpeople, Sketchfab, CC BY 4.0):
-`public/models/human.json`, opis w `src/data/human.ts`, kod w `src/sim/human.ts`; podpis autora
-pokazuje się w ustawieniach, gdy człowiek jest włączony.
+An animal that flies or has no legs also needs new code for its movement in `src/sim/`.
 
-**Przed publikacją strony:**
+## Licences of the models
 
-- Dakotaraptor i ornitomim (CGreature) są na licencji Sketchfab Standard, nie CC BY: wolno ich użyć
-  w gotowym dziele, ale nie wolno udostępniać samych plików modelu tak, by dało się je wydobyć.
-  Plik JSON z GLB w `public/models/` jest właśnie taki, więc te dwa modele nadają się tylko do
-  użytku lokalnego.
+Most of the 3D models are under CC BY 4.0: the author's credit must be visible (it is in the panel
+of the application). The licence of each model is given in `model.ts` of its species and in the
+field `license` of its file in `public/models/`; older notes are in `licences/`.
 
-Bez modelu aplikacja pokaże bryłę budowaną w kodzie: wystarczy usunąć `model` z `index.ts` gatunku.
+The human for scale is "Nathan Animated 003 - Walking 3D Man" (Renderpeople, Sketchfab, CC BY
+4.0): `public/models/human.json`, described in `src/data/human.ts`, with its code in
+`src/sim/human.ts`; the author's credit shows in the settings when the human is switched on.
 
-Modele, które przyszły w innej pozie albo bez szkieletu, zostały przerobione skryptami Blendera:
-ceratozaur wrócił do pozy spoczynkowej, kecalkoatl z pozy lotu stanął na czterech kończynach ze
-złożonymi skrzydłami, a dakotaraptor i ornitomim dostały własny szkielet.
+**To know before publishing a site:**
+
+- Dakotaraptor and Ornithomimus (CGreature) are under the Sketchfab Standard licence, not CC BY:
+  they may be used in a finished work, but the model files themselves may not be handed out so
+  that they can be taken from it. A JSON file with a GLB in `public/models/` is just that.
+
+Without a model the application shows the body built in code: it is enough to remove `model` from
+the `index.ts` of the species.
+
+Models that came in another pose or without a skeleton were reworked with the Blender scripts: the
+Ceratosaurus was put back into its rest pose, the Quetzalcoatlus was brought from its flying pose
+onto four limbs with folded wings, and the Dakotaraptor and the Ornithomimus were given skeletons
+of their own.
