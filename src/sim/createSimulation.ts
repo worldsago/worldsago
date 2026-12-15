@@ -29,6 +29,8 @@ import { createRain } from './rain';
 import { createRandom } from './random';
 import { Showcase } from './showcase';
 import { createSky } from './sky';
+import { openOutput, setVolume, whenAllowed } from './sound/output';
+import type { Soundscape } from './sound/Soundscape';
 import { addTerrain } from './terrain';
 import { createTextures } from './textures';
 import { createWater } from './water';
@@ -99,6 +101,8 @@ export interface Simulation {
   setFlow(on: boolean): void;
   setHuman(on: boolean): void;
   setLabels(on: boolean): void;
+  /** The sounds of the scene, and how loud every sound is, 0 to 1. */
+  setSound(on: boolean, volume: number): void;
   setFreeCamera(on: boolean): void;
   /** Brings the camera to the selected animal and keeps it on it. */
   follow(): void;
@@ -263,6 +267,28 @@ export async function createSimulation(
   }
 
   const listeners = new AbortController();
+  let soundscape: Soundscape | null = null;
+  /** Ends the sounds of the scene, also those that are still on their way. */
+  let sounding: AbortController | null = null;
+  function silence() {
+    sounding?.abort();
+    sounding = null;
+    soundscape?.dispose();
+    soundscape = null;
+  }
+  /** Plays the scene as soon as the browser lets it. */
+  function sound() {
+    const { signal } = (sounding = new AbortController());
+    async function begin() {
+      // Opened within the click itself, or some browsers keep it silent.
+      const output = openOutput();
+      const { Soundscape } = await import('./sound/Soundscape');
+      if (!signal.aborted) soundscape = new Soundscape(output);
+    }
+    whenAllowed(() => {
+      begin().catch((error) => console.error('The sound did not start', error));
+    }, signal);
+  }
   let showcase: Showcase | null = null;
   let frame = 0;
   let disposed = false;
@@ -272,6 +298,7 @@ export async function createSimulation(
     cancelAnimationFrame(frame);
     refining?.abort();
     listeners.abort();
+    silence();
     controls.dispose();
     sky.dispose();
     water.dispose();
@@ -716,6 +743,7 @@ export async function createSimulation(
 
     showcase!.draw(dt, view.oldPose);
     if (!covered) drawScene();
+    soundscape?.update(dt, { weather, covered });
     placeRing(dt);
     placeLabels();
 
@@ -744,6 +772,9 @@ export async function createSimulation(
     scene,
     pace,
     weather,
+    get sound() {
+      return soundscape;
+    },
     /** All that is drawn for one frame, with the shadows that are due. */
     draw() {
       sky.update(0, view.hour, camera, camera.position.distanceTo(controls.target));
@@ -778,6 +809,12 @@ export async function createSimulation(
       if (on) walker.ask();
     },
     setLabels: (on) => void (view.labels = on),
+    setSound(on, volume) {
+      setVolume(volume);
+      if (on === !!sounding) return;
+      if (on) sound();
+      else silence();
+    },
     setFreeCamera(on) {
       view.free = on;
       approach = null;
@@ -844,6 +881,8 @@ declare global {
       renderer: THREE.WebGLRenderer;
       scene: THREE.Scene;
       pace: Pace;
+      /** The sounds of the scene, while they are on. */
+      readonly sound: Soundscape | null;
       /** Draws one picture of the scene. */
       draw(): void;
     };

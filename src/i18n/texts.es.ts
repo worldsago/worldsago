@@ -269,6 +269,9 @@ export const texts = {
     autoNote: (drawn) =>
       `Elige sola el nivel de detalle para que el movimiento sea fluido. Ahora: ${drawn.toLowerCase()}.`,
     fixedNote: 'El detalle no cambiará, aunque el movimiento deje de ser fluido.',
+    sound: 'Sonido',
+    soundOn: 'Sonidos de la escena',
+    volume: 'Volumen',
     language: 'Idioma',
   },
   learn: {

@@ -69,6 +69,9 @@ processor to draw the scene with.
   - `life/`: the rules of the animals' lives, without graphics: actions (`actions.ts`), finding a
     way, collisions
   - `animals/`: how a body is built and animated
+  - `sound/`: the sounds of the scene, made in code with the Web Audio API, with no recordings. All go
+    through `output.ts`; `Soundscape.ts` and the rest are loaded only once the sound is switched on.
+    `vocalisation.ts` is the voice of an animal, played only when asked for
   - `gfx/`: the picture pipeline: light and shadows (`sun.ts`), the shared air, sky and clouds
     (`air.ts`, `surface.ts`), rocks (`rock.ts`), the mirror in the water (`mirror.ts`), a sharp
     picture gathered from several frames (`history.ts`) with the motion of the animals

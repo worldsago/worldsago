@@ -139,10 +139,11 @@ export const texts: SiteTexts = {
         title: 'Ajusta la aplicación',
         text: [
           `Los ajustes están en la esquina inferior izquierda. «${app.settings.human}» pone a una persona junto al animal elegido, para ver lo grande que era. «${app.settings.labels}» muestra u oculta los nombres sobre los animales. Aquí también se cambia el idioma.`,
-          `El navegador recuerda el idioma, la calidad de imagen y las etiquetas para la próxima vez.`,
+          `Al principio la escena está en silencio. Activa «${app.settings.soundOn}» y ajusta el volumen con el control deslizante.`,
+          `El navegador recuerda el idioma, la calidad de imagen, las etiquetas y el sonido para la próxima vez.`,
         ],
         picture: 'settings',
-        alt: 'Los ajustes: vista, calidad de imagen e idioma',
+        alt: 'Los ajustes: vista, sonido, calidad de imagen e idioma',
       },
       {
         title: 'Si algo no funciona',

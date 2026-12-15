@@ -187,7 +187,7 @@ for (const [device, use] of Object.entries({ phone: PHONE, computer: COMPUTER })
         {
           tab: settingsTab(page),
           body: '#settings-body',
-          holds: ['Widok', 'Jakość obrazu', 'Język'],
+          holds: ['Widok', 'Dźwięk', 'Jakość obrazu', 'Język'],
         },
         { tab: animalsTab(page), body: '#animals-body', holds: ['Zwierzęta'] },
       ];
@@ -232,6 +232,9 @@ for (const [device, use] of Object.entries({ phone: PHONE, computer: COMPUTER })
         expect(box.x + box.width).toBeLessThanOrEqual(width);
         expect(box.y).toBeGreaterThanOrEqual(0);
         expect(box.y + box.height).toBeLessThanOrEqual(height);
+        // The tab of the animals can still be clicked in its middle.
+        if (body === '#settings-body')
+          expect(box.y).toBeGreaterThan(animals.y + animals.height / 2);
         // It closed the one before.
         if (i) await expect(page.locator(menus[i - 1].body)).toBeHidden();
       }

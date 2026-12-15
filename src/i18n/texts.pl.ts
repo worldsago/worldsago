@@ -322,6 +322,9 @@ export const texts = {
     autoNote: (drawn: string) =>
       `Sama dobiera szczegóły, żeby ruch był płynny. Teraz: ${drawn.toLowerCase()}.`,
     fixedNote: 'Szczegóły się nie zmienią, nawet gdy ruch przestanie być płynny.',
+    sound: 'Dźwięk',
+    soundOn: 'Dźwięki sceny',
+    volume: 'Głośność',
     language: 'Język',
   },
   learn: {

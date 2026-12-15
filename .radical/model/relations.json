@@ -121,6 +121,12 @@
     "targetId": "3a7e9f92-1be0-41ce-b25d-5b17a2298bf8"
   },
   {
+    "id": "0c881180-5b98-4a30-8337-c4f4c7e17df0",
+    "relationType": "satisfies",
+    "sourceId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c",
+    "targetId": "9ee67f80-4753-41e7-9ab1-5a68cb4207de"
+  },
+  {
     "id": "111d85ba-5a27-4b0a-a08e-54027da1f7f8",
     "relationType": "illustrates",
     "sourceId": "9347edb1-86d2-4a3c-9ea0-c8d1c07ae0ca",
@@ -221,6 +227,12 @@
     "relationType": "verifies",
     "sourceId": "5ae1e39d-7223-4288-accc-2db35cce32cd",
     "targetId": "7db70ddf-b71f-497c-a8e4-b309eb68e802"
+  },
+  {
+    "id": "18baca6b-1bf4-4c9d-8e49-f70f38bbfb12",
+    "relationType": "implements",
+    "sourceId": "022e561c-92c4-4f56-834c-2ec48982b24a",
+    "targetId": "a40f64ac-87f7-4a35-95f6-9a8390624331"
   },
   {
     "id": "19264d20-5eda-4bd9-892b-e7ecc9bc75e0",
@@ -459,6 +471,13 @@
     "targetId": "e7ec777e-7956-4f7a-b7aa-1d81824f161c"
   },
   {
+    "id": "2e4191bd-5eb4-4ba6-a951-c90e12e849e4",
+    "quote": "no voices of dinosaurs on their own",
+    "relationType": "derives",
+    "sourceId": "7337133a-f1f5-4c69-ae3a-8d04495ca49d",
+    "targetId": "37f4697d-bd28-4a45-8d40-16e87d45919f"
+  },
+  {
     "id": "2e89320b-a1af-4a8d-ad86-6af1366fe7ae",
     "relationType": "verifies",
     "sourceId": "1137f355-f4fb-431e-9765-d2916fada6d1",
@@ -547,6 +566,12 @@
     "relationType": "verifies",
     "sourceId": "d878df98-392a-40c8-9a82-2f7f4370aa40",
     "targetId": "bf2381b9-09c7-4abd-bb46-98690d373f0d"
+  },
+  {
+    "id": "32df10b7-b9ed-4618-bd5b-3dfa0d844130",
+    "relationType": "verifies",
+    "sourceId": "4f79b835-038d-418d-9299-18c1ec0eae96",
+    "targetId": "7337133a-f1f5-4c69-ae3a-8d04495ca49d"
   },
   {
     "id": "3481c433-32dd-48e4-8269-242bfc7cdf40",
@@ -873,6 +898,12 @@
     "targetId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07"
   },
   {
+    "id": "53d11173-794a-4709-a50d-7da24d09158c",
+    "relationType": "verifies",
+    "sourceId": "4f79b835-038d-418d-9299-18c1ec0eae96",
+    "targetId": "de805c86-596a-4431-99c5-2c9f3bb4cdd0"
+  },
+  {
     "id": "53d34a82-508e-46a6-9c1f-c59272ba6249",
     "relationType": "verifies",
     "sourceId": "e605d447-21cf-4879-83e2-37fbe0a81e2b",
@@ -1011,6 +1042,12 @@
     "relationType": "satisfies",
     "sourceId": "e5753c28-6109-48ce-812c-0447ff628001",
     "targetId": "6cfe2c7f-e6bb-4d70-8ed9-f24f3d2e31d8"
+  },
+  {
+    "id": "5ccb1d14-cfae-44a8-8964-2434a4abb203",
+    "relationType": "satisfies",
+    "sourceId": "2ec7b8db-38c0-4521-a703-d35f5628663b",
+    "targetId": "de805c86-596a-4431-99c5-2c9f3bb4cdd0"
   },
   {
     "id": "5d9c4dda-a725-4488-84f7-89cf4f99e2cc",
@@ -1465,6 +1502,12 @@
     "targetId": "b7dd8d09-8461-459d-8425-ffe89daea167"
   },
   {
+    "id": "870a6361-5579-48ae-9beb-308b25891226",
+    "relationType": "verifies",
+    "sourceId": "af873702-a68a-41f3-8ffb-7a013b8fb722",
+    "targetId": "cc36f959-00ca-49b4-b799-f8467cd92745"
+  },
+  {
     "id": "8729d516-0f74-483a-823f-5f7369b39e2d",
     "relationType": "satisfies",
     "sourceId": "8a029ad9-2c21-4558-89c8-cfbaba376dbd",
@@ -1579,6 +1622,12 @@
     "targetId": "f31bb429-3ab0-4e0c-a69a-c078283834cd"
   },
   {
+    "id": "90c1a097-6468-475b-b3ce-114731af1458",
+    "relationType": "satisfies",
+    "sourceId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c",
+    "targetId": "d816ff77-258c-4993-8d4e-4c9c48fe3f12"
+  },
+  {
     "id": "9179f30a-4681-485c-ae19-80ba499f39c0",
     "relationType": "satisfies",
     "sourceId": "a3c7420d-cea0-4301-820a-7adaf04d646f",
@@ -1589,6 +1638,13 @@
     "relationType": "verifies",
     "sourceId": "45958845-cd67-494f-9cb1-59ec4a4b36e8",
     "targetId": "6d51d800-0583-4e1d-b0c6-89914b1bdbed"
+  },
+  {
+    "id": "93030206-5c9b-4627-bfab-d2405bf06597",
+    "label": "plays through the output of",
+    "relationType": "interacts",
+    "sourceId": "2ec7b8db-38c0-4521-a703-d35f5628663b",
+    "targetId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c"
   },
   {
     "id": "93216ef2-a4a9-4258-a833-78d6db991d53",
@@ -1918,6 +1974,13 @@
     "targetId": "51a39508-3916-4694-860a-4bb4cc66ed85"
   },
   {
+    "id": "aed49aee-1cf4-422a-8cc0-e1401790d6ec",
+    "quote": "a switch and a slider in the settings\nwith the sound off at first",
+    "relationType": "derives",
+    "sourceId": "cc36f959-00ca-49b4-b799-f8467cd92745",
+    "targetId": "37f4697d-bd28-4a45-8d40-16e87d45919f"
+  },
+  {
     "id": "af12d240-3dc8-4509-9d20-f42d190a5432",
     "relationType": "implements",
     "sourceId": "4cd42cb6-5743-41f2-a486-4258152858e8",
@@ -2036,6 +2099,12 @@
     "targetId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07"
   },
   {
+    "id": "b7f0c8e0-425a-4fae-87d6-366dcc662498",
+    "relationType": "verifies",
+    "sourceId": "df8783ba-2ba3-4801-ac4a-3c61d9af8178",
+    "targetId": "9ee67f80-4753-41e7-9ab1-5a68cb4207de"
+  },
+  {
     "id": "b8ce9c32-e97a-4ba3-ad9d-472dc43fb88e",
     "relationType": "satisfies",
     "sourceId": "cbd6a9a1-99fe-407c-99dc-5d5c0e08e6f9",
@@ -2107,6 +2176,12 @@
     "relationType": "verifies",
     "sourceId": "c35e39ba-3ef1-4704-9d65-6da20f0a3156",
     "targetId": "bc579571-aafa-4f17-8754-2e72efcce73f"
+  },
+  {
+    "id": "c0353e35-75ff-4454-b5a3-35d13c4d68c9",
+    "relationType": "satisfies",
+    "sourceId": "2ec7b8db-38c0-4521-a703-d35f5628663b",
+    "targetId": "7337133a-f1f5-4c69-ae3a-8d04495ca49d"
   },
   {
     "id": "c0ba04a1-aca6-414c-a615-63e4ce38f750",
@@ -2282,6 +2357,13 @@
     "relationType": "satisfies",
     "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
     "targetId": "e37108fb-2a5f-4df1-aa3c-cbdca1c7a4ed"
+  },
+  {
+    "id": "cfa38b7c-1e26-4a1d-9315-b711c19da38e",
+    "quote": "silence while the tab is in the background",
+    "relationType": "derives",
+    "sourceId": "9ee67f80-4753-41e7-9ab1-5a68cb4207de",
+    "targetId": "37f4697d-bd28-4a45-8d40-16e87d45919f"
   },
   {
     "id": "d08bd140-259b-45bd-ba22-1ad679a80a57",
@@ -2502,6 +2584,13 @@
     "targetId": "0e619369-245d-4624-9b0a-af8ff4c2c15a"
   },
   {
+    "id": "e3a77dcd-fdc2-4a04-8919-655c5c7baa8a",
+    "quote": "quieter while the panel covers the scene",
+    "relationType": "derives",
+    "sourceId": "d816ff77-258c-4993-8d4e-4c9c48fe3f12",
+    "targetId": "37f4697d-bd28-4a45-8d40-16e87d45919f"
+  },
+  {
     "id": "e421c8af-b4c6-464d-9f44-a20d88666bb6",
     "relationType": "constrains",
     "sourceId": "3ba5eccc-065d-4e08-bf70-c4659451f8c5",
@@ -2519,6 +2608,12 @@
     "relationType": "derives",
     "sourceId": "0c3c0f0d-11ee-4102-9686-3d5322246b02",
     "targetId": "eb7f15c6-394d-492a-bf4c-816fdb834c86"
+  },
+  {
+    "id": "e4cff3d0-2246-4c50-a25f-caba985e75b5",
+    "relationType": "verifies",
+    "sourceId": "df8783ba-2ba3-4801-ac4a-3c61d9af8178",
+    "targetId": "d816ff77-258c-4993-8d4e-4c9c48fe3f12"
   },
   {
     "id": "e65f3c8c-86bc-4e0d-98b0-4a3f51a1d52e",
@@ -2564,6 +2659,12 @@
     "relationType": "verifies",
     "sourceId": "5b30c479-f74f-4ead-bbd5-d29f1649dfde",
     "targetId": "06eac4f4-9f42-4fb4-9200-09f3205ffbf9"
+  },
+  {
+    "id": "e97492c9-c597-400f-902a-8757017fbcb3",
+    "relationType": "satisfies",
+    "sourceId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c",
+    "targetId": "cc36f959-00ca-49b4-b799-f8467cd92745"
   },
   {
     "id": "e9974c54-e08e-4293-aaea-a045f780a34d",
@@ -2685,6 +2786,19 @@
     "relationType": "derives",
     "sourceId": "1cc96359-14fa-4bbf-a234-dc39848f1c16",
     "targetId": "bcc48d05-d361-484e-8ab1-cfa10746a9ca"
+  },
+  {
+    "id": "f0fe83f1-254f-4daa-8d5a-e70f67f624cd",
+    "relationType": "constrains",
+    "sourceId": "a40f64ac-87f7-4a35-95f6-9a8390624331",
+    "targetId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c"
+  },
+  {
+    "id": "f258a3a7-672c-49a2-b8b2-b54fcdbbf34a",
+    "quote": "a voice of the T. rex heard without headphones",
+    "relationType": "derives",
+    "sourceId": "de805c86-596a-4431-99c5-2c9f3bb4cdd0",
+    "targetId": "37f4697d-bd28-4a45-8d40-16e87d45919f"
   },
   {
     "id": "f2d330db-78bc-4379-9bd8-2bdd521a6ea4",
@@ -2835,6 +2949,13 @@
     "sourceId": "c3518753-6228-4154-9ab7-868c64afba35",
     "targetId": "96f133c9-ac86-454d-8974-0d18813a13d6",
     "technology": "Link with the time, the language and the animal"
+  },
+  {
+    "id": "fd80ee61-a66d-4dc2-ae75-540819d659e9",
+    "label": "tells what is to be heard to",
+    "relationType": "interacts",
+    "sourceId": "8a029ad9-2c21-4558-89c8-cfbaba376dbd",
+    "targetId": "1fbee5d3-4d84-4b9b-b426-1d8133aeb40c"
   },
   {
     "id": "fddfa870-41cf-4d7f-81dd-a093115823fa",

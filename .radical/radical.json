@@ -368,6 +368,18 @@
     ] },
     { "element": "5d919646-43e8-4ed6-868c-7dc597c2208a", "name": "Privacy note opened", "tests": [
       "e2e/site.spec.ts › Privacy note opened"
+    ] },
+    { "element": "af873702-a68a-41f3-8ffb-7a013b8fb722", "name": "Sound switched on and kept", "tests": [
+      "e2e/sound.spec.ts › Sound switched on and kept"
+    ] },
+    { "element": "df8783ba-2ba3-4801-ac4a-3c61d9af8178", "name": "Sound steps back", "tests": [
+      "e2e/sound.spec.ts › Sound steps back"
+    ] },
+    { "element": "4f79b835-038d-418d-9299-18c1ec0eae96", "name": "T. rex on small speakers", "tests": [
+      "e2e/sound.spec.ts › T. rex on small speakers"
+    ] },
+    { "element": "022e561c-92c4-4f56-834c-2ec48982b24a", "name": "Sound loaded when asked for", "tests": [
+      "e2e/structure.spec.ts › Sound loaded when asked for"
     ] }
   ]
 }

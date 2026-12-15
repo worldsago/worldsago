@@ -151,10 +151,11 @@ export const texts = {
         title: 'Dopasuj ustawienia',
         text: [
           `Ustawienia są w lewym dolnym rogu. „${app.settings.human}” stawia człowieka obok wybranego zwierzęcia, więc widać, jak było duże. „${app.settings.labels}” pokazuje lub ukrywa nazwy nad zwierzętami. Tu zmienisz też język.`,
-          `Język, jakość obrazu i etykiety przeglądarka zapamięta do następnego razu.`,
+          `Scena jest na początku cicha. Włącz „${app.settings.soundOn}” i ustaw głośność suwakiem.`,
+          `Język, jakość obrazu, etykiety i dźwięk przeglądarka zapamięta do następnego razu.`,
         ],
         picture: 'settings',
-        alt: 'Ustawienia: widok, jakość obrazu i język',
+        alt: 'Ustawienia: widok, dźwięk, jakość obrazu i język',
       },
       {
         title: 'Gdy coś nie działa',

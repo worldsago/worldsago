@@ -285,6 +285,7 @@ test('Manual of the application', async ({ page }) => {
     for (const name of [
       ...[app.ring.details, app.ring.observe, app.animals.title, app.time.go],
       ...[app.learn.guide, app.learn.quiz, app.sky.flows, app.settings.human, app.settings.labels],
+      app.settings.soundOn,
     ])
       await expect(main).toContainText(name);
     // Its pictures show the application in the same language.

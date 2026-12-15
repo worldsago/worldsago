@@ -93,3 +93,58 @@ export async function openDetails(page: Page, species: string) {
 
 /** The times the simulator can be at which differ the most. */
 export const BEST_TIMES = Object.values(SCENES).map(({ best }) => best);
+
+/**
+ * Listens to what the page really plays: call it before the page is opened. `heard` then gives how
+ * loud it is in a while, in decibels, all of it or only between two tones in hertz; -Infinity while
+ * nothing plays.
+ */
+export async function listen(page: Page) {
+  await page.addInitScript(() => {
+    // What a test asks the page counts as a click for the browser: only real ones are to.
+    let hasBeenActive = false;
+    for (const type of ['pointerup', 'keydown'])
+      addEventListener(type, (e) => (hasBeenActive ||= e.isTrusted), { capture: true });
+    Object.defineProperty(navigator, 'userActivation', {
+      get: () => ({ hasBeenActive, isActive: hasBeenActive }),
+    });
+    const connect = AudioNode.prototype.connect as (...to: unknown[]) => AudioNode;
+    AudioNode.prototype.connect = function (this: AudioNode, ...to: unknown[]) {
+      if (to[0] instanceof AudioDestinationNode && this.context instanceof AudioContext) {
+        const ear = new AnalyserNode(this.context, { fftSize: 16384, smoothingTimeConstant: 0 });
+        connect.call(this, ear);
+        (window as unknown as { __ear: AnalyserNode }).__ear = ear;
+      }
+      return connect.apply(this, to);
+    } as typeof AudioNode.prototype.connect;
+  });
+}
+
+/** `seconds`: how long to listen; the loudest moment of them is given. */
+export const heard = (page: Page, { from = 20, to = 20_000, seconds = 1 } = {}) =>
+  page.evaluate(
+    async ({ from, to, seconds }) => {
+      const ear = (window as unknown as { __ear?: AnalyserNode }).__ear;
+      if (!ear || ear.context.state !== 'running') return -Infinity;
+      const bins = new Float32Array(ear.frequencyBinCount);
+      const width = ear.context.sampleRate / ear.fftSize;
+      let most = 0;
+      for (let i = 0; i < seconds * 10; i++) {
+        await new Promise((done) => setTimeout(done, 100));
+        ear.getFloatFrequencyData(bins);
+        let power = 0;
+        bins.forEach((db, bin) => {
+          if (bin * width >= from && bin * width <= to) power += 10 ** (db / 10);
+        });
+        most = Math.max(most, power);
+      }
+      return 10 * Math.log10(most);
+    },
+    { from, to, seconds },
+  );
+
+/** Switches the sounds of the scene on, or off, in the settings. */
+export async function toggleSound(page: Page) {
+  await openSettings(page);
+  await page.getByRole('button', { name: 'Dźwięki sceny' }).click();
+}
