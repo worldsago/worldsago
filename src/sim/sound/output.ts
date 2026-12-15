@@ -10,6 +10,9 @@ export interface Output {
 /** The ear hears ten times the power as twice as loud: this makes the steps of a slider even. */
 const gainOf = (volume: number) => volume ** 2;
 
+/** Brings the sounds up to where the limiter begins. */
+const LOUDER = 1.5;
+
 let output: Output | undefined;
 let master: GainNode | undefined;
 let volume = VOLUME;
@@ -24,13 +27,14 @@ export function openOutput(): Output {
     return output;
   }
   const context = new AudioContext();
-  // Thunder over a storm, and many sounds at once, must not hurt the ears.
+  // Thunder over a storm, and many sounds at once, must not hurt the ears. It leaves all others as
+  // they are: what is near would else be no louder than what is farther away.
   const limiter = new DynamicsCompressorNode(context, {
-    ...{ threshold: -14, knee: 12, ratio: 10, attack: 0.004, release: 0.3 },
+    ...{ threshold: -6, knee: 6, ratio: 12, attack: 0.003, release: 0.2 },
   });
   master = new GainNode(context, { gain: gainOf(volume) });
   limiter.connect(master).connect(context.destination);
-  const [scene, voice] = [new GainNode(context), new GainNode(context)];
+  const [scene, voice] = [0, 1].map(() => new GainNode(context, { gain: LOUDER }));
   scene.connect(limiter);
   voice.connect(limiter);
   output = { context, scene, voice };

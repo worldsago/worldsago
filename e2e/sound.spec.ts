@@ -187,10 +187,15 @@ test('Waters louder nearby', async ({ page }) => {
   expect(there).not.toHaveProperty('waterfall');
 });
 
-/** Hears one animal walk for a while, all others far away: the tones and the sides of its steps. */
-const steps = (page: Page, species: string, { away = 12, depth = 0 } = {}) =>
+/**
+ * Hears one animal walk for a while, all others far away: how often it steps, how high its steps
+ * are, in hertz, where they come from, and how loud the middle tones get, which every speaker
+ * carries, in decibels. `turn`: where the animal is for the learner, from straight ahead to the
+ * right, in quarters of a circle.
+ */
+const steps = (page: Page, species: string, { away = 12, depth = 0, turn = 1 } = {}) =>
   page.evaluate(
-    async ({ species, away, depth }) => {
+    async ({ species, away, depth, turn }) => {
       const { dinos, life, camera, controls, state, sound } = window.__dbg!;
       const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
       state.free = true;
@@ -207,35 +212,69 @@ const steps = (page: Page, species: string, { away = 12, depth = 0 } = {}) =>
         while (land.ground(one.creature.x, z) < -1.25 - depth) z -= 0.2;
         one.creature.z = z;
       }
-      const tones: number[] = [];
-      const sides: number[] = [];
-      const { OscillatorNode: Tone, StereoPannerNode: Side } = window;
-      window.OscillatorNode = class extends Tone {
-        constructor(context: BaseAudioContext, options?: OscillatorOptions) {
-          super(context, options);
-          tones.push(options?.frequency ?? 0);
-        }
+      const { ear, places } = window as unknown as {
+        ear: AnalyserNode;
+        places: { right: number; back: number }[];
       };
-      window.StereoPannerNode = class extends Side {
-        constructor(context: BaseAudioContext, options?: StereoPannerOptions) {
+      const pitches: number[] = [];
+      const { AudioBufferSourceNode: Source } = window;
+      window.AudioBufferSourceNode = class extends Source {
+        constructor(context: BaseAudioContext, options?: AudioBufferSourceOptions) {
           super(context, options);
-          sides.push(options?.pan ?? 0);
+          const data = options?.buffer?.getChannelData(0);
+          if (!data || options!.loop) return;
+          // The middle of its low tones: those of the ground under the weight.
+          let [sum, all] = [0, 0];
+          for (let tone = 30; tone < 400; tone += 10) {
+            let [a, b] = [0, 0];
+            const turn = (2 * Math.PI * tone) / options!.buffer!.sampleRate;
+            for (let i = 0; i < data.length; i += 8) {
+              a += data[i] * Math.cos(turn * i);
+              b += data[i] * Math.sin(turn * i);
+            }
+            sum += tone * (a * a + b * b);
+            all += a * a + b * b;
+          }
+          pitches.push(sum / all);
         }
       };
       one.creature.obey('walk', life);
-      const before = { ...sound!.played };
-      for (let i = 0; i < 100; i++) {
-        // It is always on the right of the learner.
+      const bins = new Float32Array(ear.frequencyBinCount);
+      const width = ear.context.sampleRate / ear.fftSize;
+      const loud: number[] = [];
+      let before: Record<string, number> = {};
+      const angle = (turn * Math.PI) / 2;
+      for (let i = 0; i < 130; i++) {
         const { x, y, z } = one.root.position;
-        camera.position.set(x - away * 0.7, y + 3, z + away * 0.7);
-        controls.target.set(x - away * 0.7, y + 3, z - away);
+        camera.position.set(x - away * Math.sin(angle), y + 1, z + away * Math.cos(angle));
+        const { x: cx, y: cy, z: cz } = camera.position;
+        controls.target.set(cx, cy, cz - 5);
         await wait(80);
+        if (i < 30) {
+          before = { ...sound!.played };
+          places.length = 0;
+          continue;
+        }
+        ear.getFloatFrequencyData(bins);
+        let power = 0;
+        bins.forEach((db, bin) => {
+          if (bin * width >= 150 && bin * width <= 600) power += 10 ** (db / 10);
+        });
+        loud.push(10 * Math.log10(power));
       }
-      Object.assign(window, { OscillatorNode: Tone, StereoPannerNode: Side });
+      window.AudioBufferSourceNode = Source;
       const count = (name: string) => (sound!.played[name] ?? 0) - (before[name] ?? 0);
-      return { tones, sides, step: count('step'), splash: count('splash') };
+      const middle = (all: number[]) => [...all].sort((a, b) => a - b)[all.length >> 1];
+      return {
+        pitch: middle(pitches),
+        right: middle(places.map(({ right }) => right)),
+        back: middle(places.map(({ back }) => back)),
+        loud: loud.sort((a, b) => b - a)[5],
+        step: count('step'),
+        splash: count('splash'),
+      };
     },
-    { species, away, depth },
+    { species, away, depth, turn },
   );
 
 test('Steps of the animals nearby', async ({ page }) => {
@@ -245,15 +284,29 @@ test('Steps of the animals nearby', async ({ page }) => {
   const heavy = await steps(page, 'trex');
   expect(heavy.step).toBeGreaterThan(3);
   expect(heavy.splash).toBe(0);
-  // It walks on the right.
-  expect(heavy.sides.filter((side) => side > 0.2).length).toBeGreaterThan(0.8 * heavy.sides.length);
   // From far away none is heard.
   expect((await steps(page, 'trex', { away: 200 })).step).toBe(0);
   // A small animal steps more lightly: higher.
   const light = await steps(page, 'pachy', { away: 4 });
   expect(light.step).toBeGreaterThan(3);
-  const middle = (all: number[]) => all.sort((a, b) => a - b)[all.length >> 1];
-  expect(middle(light.tones)).toBeGreaterThan(1.2 * middle(heavy.tones));
+  expect(light.pitch).toBeGreaterThan(1.2 * heavy.pitch);
+});
+
+test('Steps fade with the distance', async ({ page }) => {
+  test.setTimeout(150_000);
+  await toggleSound(page);
+  await scene(page);
+  // On the right, and softer with each step back.
+  const near = await steps(page, 'trex', { away: 3 });
+  const farther = await steps(page, 'trex', { away: 9 });
+  const far = await steps(page, 'trex', { away: 30 });
+  expect(near.loud).toBeGreaterThan(farther.loud + 4);
+  expect(farther.loud).toBeGreaterThan(far.loud + 3);
+  expect(farther.right).toBeGreaterThan(0.8);
+  expect((await steps(page, 'trex', { away: 9, turn: -1 })).right).toBeLessThan(-0.8);
+  // In front, and behind.
+  expect((await steps(page, 'trex', { away: 9, turn: 0 })).back).toBeLessThan(-0.8);
+  expect((await steps(page, 'trex', { away: 9, turn: 2 })).back).toBeGreaterThan(0.8);
 });
 
 test('Splashes in the river', async ({ page }) => {

@@ -98,7 +98,16 @@ export class Mixer {
 
   /** Lets a node be heard in the scene, which ends by itself. */
   let(name: string, node: AudioNode) {
+    this.join(node);
+    this.count(name);
+  }
+
+  /** Lets what comes through a node be heard in the scene. */
+  join(node: AudioNode) {
     node.connect(this.bus);
+  }
+
+  count(name: string) {
     this.played[name] = (this.played[name] ?? 0) + 1;
   }
 

@@ -113,10 +113,27 @@ export async function listen(page: Page) {
       if (to[0] instanceof AudioDestinationNode && this.context instanceof AudioContext) {
         const ear = new AnalyserNode(this.context, { fftSize: 16384, smoothingTimeConstant: 0 });
         connect.call(this, ear);
-        (window as unknown as { __ear: AnalyserNode }).__ear = ear;
+        (window as unknown as { ear: AnalyserNode }).ear = ear;
       }
       return connect.apply(this, to);
     } as typeof AudioNode.prototype.connect;
+    // Where each short sound is put, by the share of it to the right and to the back.
+    const places: { right: number; back: number }[] = [];
+    Object.assign(window, { places });
+    const Panner = window.PannerNode;
+    window.PannerNode = class extends Panner {
+      constructor(context: BaseAudioContext, options?: PannerOptions) {
+        super(context, options);
+        const set = this.positionZ.setValueAtTime.bind(this.positionZ);
+        let right = 0;
+        const aside = this.positionX.setValueAtTime.bind(this.positionX);
+        this.positionX.setValueAtTime = (value, at) => aside((right = value), at);
+        this.positionZ.setValueAtTime = (back, at) => {
+          places.push({ right, back });
+          return set(back, at);
+        };
+      }
+    };
   });
 }
 
@@ -124,7 +141,7 @@ export async function listen(page: Page) {
 export const heard = (page: Page, { from = 20, to = 20_000, seconds = 1 } = {}) =>
   page.evaluate(
     async ({ from, to, seconds }) => {
-      const ear = (window as unknown as { __ear?: AnalyserNode }).__ear;
+      const ear = (window as unknown as { ear?: AnalyserNode }).ear;
       if (!ear || ear.context.state !== 'running') return -Infinity;
       const bins = new Float32Array(ear.frequencyBinCount);
       const width = ear.context.sampleRate / ear.fftSize;

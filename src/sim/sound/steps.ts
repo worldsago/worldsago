@@ -2,9 +2,9 @@ import type { Species } from '@/species/species';
 import type { Foot } from '../animals/Footwork';
 import { WATER, type Land } from '../lands/land';
 import type { LandLook } from '../scenery';
-import { grains } from './grains';
+import { footfall, type Ground } from './footfall';
 import type { Mixer } from './Mixer';
-import { from, left } from './place';
+import { from, left, Spots, type Place } from './place';
 import type { Heard, Layer } from './Soundscape';
 
 /** An animal, as far as its steps are heard. */
@@ -18,18 +18,23 @@ export interface Walker {
 
 /** The heaviest animals, in kilograms: their steps are the loudest. */
 const HEAVIEST = 40_000;
+const LOUDEST = 1.5;
 /** What is quieter than this is left out. */
-const AUDIBLE = 0.04;
-/** No more of them begin within a tenth of a second, the nearest animals' first. */
+const AUDIBLE = 0.02;
+/** No more of them begin within a tenth of a second, the loudest first. */
 const AT_ONCE = 4;
 /** Seconds between two strokes of an animal that swims. */
 const STROKE = 1.5;
+/** How many different sounds one kind of step has: the same again and again is no animal. */
+const KINDS = 5;
 
 interface Step {
+  /** Where it is heard. */
+  heard: number;
   loud: number;
-  side: number;
+  place: Place;
   kilos: number;
-  ground: 'dry' | 'wet' | 'water';
+  ground: Ground;
 }
 
 /**
@@ -38,62 +43,52 @@ interface Step {
  */
 export function createSteps(mixer: Mixer, land: Land, floor: LandLook['floor']): Layer {
   const { context } = mixer;
-  const strew = () =>
-    floor === 'leaves'
-      ? grains(context, { often: 260, pitch: [1500, 6000], lasts: [0.004, 0.02] })
-      : grains(context, { often: 500, pitch: [500, 2400], lasts: [0.003, 0.01] });
-  let litter: AudioBuffer | undefined;
+  const strewn: Ground = floor === 'leaves' ? 'leaves' : 'soil';
+  const made = new Map<string, AudioBuffer[]>();
   const raised = new WeakMap<Foot, boolean>();
   const strokes = new WeakMap<Walker, number>();
+  let spots: Spots | undefined;
   let waiting: Step[] = [];
 
-  function tell(heard: Heard, walker: Walker, x: number, z: number, softer = 1) {
+  function tell({ ear, weather }: Heard, walker: Walker, x: number, z: number, softer = 1) {
     const height = land.ground(x, z);
-    const { distance, side } = from(heard.ear, x, Math.max(height, WATER), z);
+    const place = from(ear, x, Math.max(height, WATER), z);
     const kilos = weightOf(walker);
-    const strength = (kilos / HEAVIEST) ** 0.4 * (walker.creature.locomotion === 'run' ? 1.5 : 1);
-    const loud = softer * strength * left(distance, 5 + 9 * strength) ** 1.3;
-    if (loud < AUDIBLE) return;
-    const muddy = height < WATER + 0.35 || heard.weather.now.wet > 0.5;
-    const ground = height < WATER - 0.05 ? 'water' : muddy ? 'wet' : 'dry';
-    waiting.push({ loud, side, kilos, ground });
+    const runs = walker.creature.locomotion === 'run' ? 1.5 : 1;
+    const loud = softer * runs * (kilos / HEAVIEST) ** 0.3;
+    const heard = loud * left(place.distance);
+    if (heard < AUDIBLE) return;
+    const muddy = height < WATER + 0.35 || weather.now.wet > 0.5;
+    const ground = height < WATER - 0.05 ? 'water' : muddy ? 'mud' : strewn;
+    waiting.push({ heard, loud, place, kilos, ground });
   }
 
-  function thud({ loud, side, kilos, ground }: Step) {
-    const at = mixer.now + Math.random() * 0.02;
-    const place = new StereoPannerNode(context, { pan: side });
-    if (ground === 'water') {
-      const lasts = 0.4 + 0.3 * Math.min(1, kilos / 10_000);
-      const spray = mixer.filter('bandpass', 2400, 0.6);
-      spray.frequency.setValueAtTime(2400, at);
-      spray.frequency.exponentialRampToValueAtTime(600, at + lasts);
-      const level = struck(context, at, 0.9 * loud, 0.03, lasts);
-      mixer.once('splash', mixer.noise('white'), { at, lasts }, spray, level, place);
-      return;
+  /** One of the sounds of such a step; a new one now and then, until there are enough. */
+  function soundOf(kilos: number, ground: Ground) {
+    const weight = 2 ** Math.round(Math.log2(kilos));
+    const key = `${ground} ${weight}`;
+    const all = made.get(key) ?? [];
+    made.set(key, all);
+    if (!all.length || (all.length < KINDS && !mixer.busy)) {
+      const data = footfall(context.sampleRate, weight, ground);
+      const buffer = context.createBuffer(1, data.length, context.sampleRate);
+      buffer.copyToChannel(data, 0);
+      mixer.busy = true;
+      all.push(buffer);
+      return buffer;
     }
-    // The weight on the ground: a low tone that falls, and the dull noise small speakers carry.
-    const lasts = 0.12 + 0.05 * Math.log10(Math.max(10, kilos));
-    const pitch = 95 * (kilos / 1000) ** -0.15;
-    const tone = new OscillatorNode(context, { frequency: pitch });
-    tone.frequency.setValueAtTime(pitch, at);
-    tone.frequency.exponentialRampToValueAtTime(pitch * 0.55, at + lasts);
-    tone.connect(struck(context, at, 0.45 * loud, 0.012, lasts)).connect(place);
-    tone.start(at);
-    tone.stop(at + lasts);
-    const body = struck(context, at, 1.6 * loud, 0.01, lasts);
-    const dull = mixer.filter('lowpass', 4.5 * pitch + 150);
-    mixer.once('step', mixer.noise('brown'), { at, lasts }, dull, body, place);
+    // Never the one that was just heard.
+    const [next] = all.splice(Math.floor(Math.random() * Math.max(1, all.length - 1)), 1);
+    all.push(next);
+    return next;
+  }
 
-    if (ground === 'wet') {
-      const mud = mixer.filter('bandpass', 1100, 2);
-      mud.frequency.setValueAtTime(1100, at);
-      mud.frequency.exponentialRampToValueAtTime(380, at + 0.22);
-      const level = struck(context, at, 0.5 * loud, 0.04, 0.24);
-      mixer.once('mud', mixer.noise('pink'), { at, lasts: 0.24 }, mud, level, place);
-    } else {
-      const level = struck(context, at, (floor === 'leaves' ? 1.1 : 0.8) * loud, 0.02, 0.26);
-      mixer.once('litter', (litter ??= strew()), { at, lasts: 0.26 }, level, place);
-    }
+  function play({ loud, place, kilos, ground }: Step) {
+    spots ??= new Spots(mixer);
+    const name = ground === 'water' ? 'splash' : 'step';
+    const uneven = 0.75 + 0.5 * Math.random();
+    const sound = soundOf(kilos, ground);
+    spots.play(name, sound, place, LOUDEST * loud * uneven, 0.94 + 0.12 * Math.random());
   }
 
   return {
@@ -115,8 +110,8 @@ export function createSteps(mixer: Mixer, land: Land, floor: LandLook['floor']):
       }
     },
     update() {
-      waiting.sort((a, b) => b.loud - a.loud);
-      waiting.slice(0, AT_ONCE).forEach(thud);
+      waiting.sort((a, b) => b.heard - a.heard);
+      waiting.slice(0, AT_ONCE).forEach(play);
       waiting = [];
     },
   };
@@ -126,13 +121,4 @@ export function createSteps(mixer: Mixer, land: Land, floor: LandLook['floor']):
 function weightOf({ sp, juvenile }: Walker) {
   const [least, most] = (juvenile && sp.young?.kilos) || sp.kilos;
   return (least + most) / 2;
-}
-
-/** The loudness of something struck: up at once, and then fading. */
-function struck(context: AudioContext, at: number, loud: number, rises: number, lasts: number) {
-  const level = new GainNode(context, { gain: 0 });
-  level.gain.setValueAtTime(0, at);
-  level.gain.linearRampToValueAtTime(loud, at + rises);
-  level.gain.exponentialRampToValueAtTime(0.0005, at + lasts);
-  return level;
 }

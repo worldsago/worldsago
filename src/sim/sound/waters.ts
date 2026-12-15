@@ -1,20 +1,21 @@
 import { WATER, type Land } from '../lands/land';
 import { grains } from './grains';
 import type { Mixer } from './Mixer';
-import { from, left, type Ear } from './place';
+import { clear, from, left, type Ear } from './place';
 import type { Layer } from './Soundscape';
 
 /** Up to this distance the river and the waterfall are at their loudest, in metres. */
-const RIVER_NEAR = 7;
-const FALL_NEAR = 22;
+const RIVER_NEAR = 3;
+const FALL_NEAR = 14;
 
 /** The river, heard from its nearest place, and the water that falls into it where there is some. */
 export function createWaters(mixer: Mixer, land: Land): Layer {
   const { context } = mixer;
   const riverSide = new StereoPannerNode(context);
+  const muffled = mixer.filter('lowpass', 3000);
   const flow = mixer.loop(
     ...(['river', () => mixer.noise('pink')] as const),
-    ...[mixer.filter('highpass', 220), mixer.filter('lowpass', 1100), riverSide],
+    ...[mixer.filter('highpass', 220), muffled, riverSide],
   );
   const bubbles = () =>
     grains(context, {
@@ -37,13 +38,14 @@ export function createWaters(mixer: Mixer, land: Land): Layer {
       const bank = nearest(land, ear);
       const near = left(bank.distance, RIVER_NEAR);
       mixer.glide(riverSide.pan, bank.side);
-      flow.set(0.16 * near);
+      flow.set(0.34 * near ** 0.9);
+      mixer.glide(muffled.frequency, 0.2 * clear(bank.distance));
       // The small sounds do not carry.
-      gurgle.set(0.06 * near ** 1.7);
+      gurgle.set(0.16 * near ** 1.5);
       if (!fall) return;
       const { distance, side } = from(ear, churn.x, WATER, churn.z);
       mixer.glide(fallSide.pan, side);
-      fall.set(1 * left(distance, FALL_NEAR) ** 1.2);
+      fall.set(1.4 * left(distance, FALL_NEAR) ** 1.2);
       // The air takes the high tones first.
       mixer.glide(dulled.frequency, 500 + 5500 * left(distance, 40));
     },
