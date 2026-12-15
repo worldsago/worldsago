@@ -1,0 +1,62 @@
+{
+ "": {
+  "allosaurus.json": 765017,
+  "ankylosaurus.json": 935973,
+  "brachiosaurus.json": 815485,
+  "brontosaurus.json": 2301737,
+  "camarasaurus.json": 949870,
+  "camptosaurus.json": 1088676,
+  "ceratosaurus.json": 659927,
+  "dakotaraptor.json": 2819284,
+  "diplodocus.json": 1950508,
+  "human.json": 875637,
+  "ornithomimus.json": 2709002,
+  "pachycephalosaurus.json": 736616,
+  "quetzalcoatlus.json": 965316,
+  "stegosaurus.json": 1644736,
+  "triceratops.json": 5315561,
+  "tyrannosaurus.json": 3525013
+ },
+ "low": {
+  "allosaurus.json": 546785,
+  "ankylosaurus.json": 714453,
+  "brachiosaurus.json": 614469,
+  "brontosaurus.json": 863561,
+  "camarasaurus.json": 749982,
+  "camptosaurus.json": 417456,
+  "ceratosaurus.json": 471287,
+  "diplodocus.json": 739792,
+  "pachycephalosaurus.json": 554120,
+  "quetzalcoatlus.json": 418496,
+  "stegosaurus.json": 617264,
+  "tyrannosaurus.json": 1467181
+ },
+ "high": {
+  "allosaurus.json": 1024137,
+  "ankylosaurus.json": 1195637,
+  "brachiosaurus.json": 1058833,
+  "brontosaurus.json": 2701697,
+  "camarasaurus.json": 1187534,
+  "camptosaurus.json": 1292464,
+  "ceratosaurus.json": 879055,
+  "diplodocus.json": 2262656,
+  "pachycephalosaurus.json": 944648,
+  "quetzalcoatlus.json": 1207248,
+  "stegosaurus.json": 1915984,
+  "tyrannosaurus.json": 3930981
+ },
+ "full": {
+  "allosaurus.json": 1641081,
+  "ankylosaurus.json": 2298145,
+  "brachiosaurus.json": 1526421,
+  "brontosaurus.json": 4324037,
+  "camarasaurus.json": 1824414,
+  "camptosaurus.json": 2362976,
+  "ceratosaurus.json": 1834199,
+  "diplodocus.json": 7968620,
+  "pachycephalosaurus.json": 1843080,
+  "quetzalcoatlus.json": 2152740,
+  "stegosaurus.json": 2253992,
+  "tyrannosaurus.json": 5338381
+ }
+}

@@ -1,0 +1,5 @@
+"Tyrant King - Tyrannosaurus" by Marcel Schanz (https://sketchfab.com/mschanz)
+Source: https://sketchfab.com/3d-models/tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449
+License: CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)
+Changes: scaled to 12 m, armature and skin weights added, mouth closed and teeth put behind the lips,
+textures reduced. Made by blender/tyrannosaurus.py; the result is public/models/tyrannosaurus.json.

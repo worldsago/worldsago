@@ -1,0 +1,3 @@
+"Triceratops dinosaur" by wojciechmiedziocha (Sketchfab, id 87527079bad44917ab1b98a456b46c7e)
+License: CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)
+Changes: scaled to 8 m, custom armature and skin weights, textures reduced to 2048 px.

@@ -1,0 +1,1546 @@
+:root {
+  color-scheme: dark;
+  --panel: rgba(12, 24, 20, 0.88);
+  --ink: #f1eee4;
+  --mute: #b9c2b4;
+  --acc: #ffb59a;
+  --line: rgba(255, 255, 255, 0.12);
+  --menu: #12241e;
+  --key: rgba(255, 255, 255, 0.07);
+  --key-lit: rgba(255, 255, 255, 0.15);
+  --ok: #7fd3a0;
+  --mid: #f2c94c;
+  --hyp: #c9a0ff;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0c1814;
+  color: var(--ink);
+  font:
+    15px/1.5 Inter,
+    system-ui,
+    sans-serif;
+}
+canvas {
+  display: block;
+  touch-action: none;
+}
+h1,
+h2,
+h3 {
+  font-family: 'Barlow Condensed', Inter, sans-serif;
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+#hud > * {
+  pointer-events: auto;
+}
+/* Between the tab of the menu and as much on the other side: in the middle of the window. */
+#title {
+  position: absolute;
+  left: 224px;
+  right: 224px;
+  top: 14px;
+  text-align: center;
+  pointer-events: none;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.7),
+    0 2px 12px rgba(0, 0, 0, 0.6);
+  transition: right 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.beside #title {
+  right: 424px;
+}
+/* Shade behind the title, so that it can be read before a bright sky. */
+#title::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -60px 0;
+  background: radial-gradient(closest-side, rgba(6, 16, 12, 0.55), transparent);
+}
+#title h1 {
+  font-size: clamp(28px, 4vw, 44px);
+}
+#title p {
+  margin: 4px 0 0;
+  color: #e6e2d4;
+  font-size: 14px;
+}
+#panel {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  bottom: 12px;
+  width: 400px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(calc(100% + 24px));
+  visibility: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0.35s;
+}
+#panel.open {
+  transform: none;
+  visibility: visible;
+}
+#panel.full {
+  inset: 0;
+  width: auto;
+  border: 0;
+  border-radius: 0;
+  background: #0c1814;
+  flex-direction: row;
+}
+#panel .facts {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  --above: 486px;
+  --beside: 18px;
+  --under: 18px;
+  padding: 14px var(--beside) var(--under);
+}
+#panel .facts.guide h2 {
+  padding-right: 110px;
+}
+#panel.full .facts {
+  flex: 0 1 520px;
+  --above: 300px;
+  --beside: 28px;
+  --under: 28px;
+  padding-top: 70px;
+}
+#panel.full .facts.guide {
+  flex-basis: 720px;
+  margin: 0 auto;
+  padding-top: 28px;
+}
+#panel .frame {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+}
+.viewer {
+  position: relative;
+  flex: none;
+  height: min(230px, 36vh);
+  background: #1b2b24;
+}
+.full .viewer {
+  flex: 1;
+  height: auto;
+}
+.viewer canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  /* Up and down still scrolls the panel on a touch screen. */
+  touch-action: pan-y;
+}
+.viewer canvas:active {
+  cursor: grabbing;
+}
+.viewer canvas:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -2px;
+}
+.viewer .hint {
+  position: absolute;
+  left: 12px;
+  bottom: 8px;
+  margin: 0;
+  font-size: 12px;
+  color: #dfe6da;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+}
+.viewer .turn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+.marker {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 3px solid var(--acc);
+  border-radius: 50%;
+  background: rgba(12, 24, 20, 0.5);
+  pointer-events: none;
+}
+.marker b {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  background: #0c1814;
+  border-radius: 6px;
+  padding: 1px 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#panel h2 {
+  font-size: 34px;
+}
+#panel .lat {
+  font-style: italic;
+  color: var(--mute);
+  margin: 2px 0 0;
+}
+.sec {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 14px;
+}
+.sec h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.value {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.diet {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.diet.plants {
+  color: #8fcf7c;
+}
+.diet.meat {
+  color: #ef9a8a;
+}
+.figure {
+  display: block;
+  width: 100%;
+  margin: 8px 0 4px;
+  font-size: 13px;
+}
+.figure path {
+  vector-effect: non-scaling-stroke;
+}
+.figure .grid path {
+  stroke: rgba(255, 255, 255, 0.07);
+}
+.figure .ground {
+  stroke: var(--mute);
+}
+.figure .animal {
+  fill: #d98f6c;
+}
+.figure .human {
+  fill: #8fb7d9;
+}
+.figure .measure,
+.figure .hips {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.figure .hips {
+  stroke-dasharray: 3 3;
+}
+.figure text {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.figure .of {
+  fill: var(--mute);
+  font-weight: 400;
+}
+.figure .person {
+  fill: #8fb7d9;
+}
+.mass {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 10px 0 0;
+}
+.mass span {
+  position: relative;
+  width: 100px;
+  aspect-ratio: 96 / 67;
+}
+.mass.person span {
+  width: 20px;
+  aspect-ratio: 0.64 / 1.77;
+}
+.mass.person span:only-child {
+  width: 34px;
+}
+.mass svg {
+  position: absolute;
+  inset: 0;
+  fill: #d98f6c;
+}
+.mass .none {
+  fill: rgba(255, 255, 255, 0.14);
+}
+.mass .most {
+  opacity: 0.5;
+}
+.unit {
+  margin: 6px 0 2px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.time {
+  margin-top: 10px;
+  font-size: 12px;
+}
+.time .period rect {
+  fill: #35493f;
+}
+.time .p2 rect {
+  fill: #4d7a5f;
+}
+.time .p3 rect {
+  fill: #3b3f4a;
+}
+.time .lens {
+  fill: rgba(255, 255, 255, 0.06);
+}
+.time .range {
+  fill: #a85f3d;
+}
+.time .impact {
+  stroke: #ffd27a;
+  stroke-width: 2;
+}
+.time .asteroid,
+.time .asteroid-name {
+  fill: #ffd27a;
+}
+.sheet {
+  position: sticky;
+  z-index: 1;
+  bottom: calc(-1 * var(--under));
+}
+#part {
+  position: relative;
+  /* Under the buttons of the body parts, where the window is high enough. */
+  max-height: max(33vh, 100vh - var(--above));
+  overflow-y: auto;
+  margin: 18px calc(-1 * var(--beside)) calc(-1 * var(--under));
+  padding: 12px var(--beside) 16px;
+  border-top: 2px solid var(--acc);
+  border-radius: 14px 14px 0 0;
+  background: #2b2320;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+  animation: rise 0.2s ease-out;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+#part h3 {
+  font-size: 22px;
+}
+#part .btn {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  float: right;
+  width: 34px;
+  min-height: 34px;
+  margin: -4px -6px 0 8px;
+  padding: 5px;
+}
+#part .btn svg {
+  width: 22px;
+  height: 22px;
+}
+.b-ok {
+  --sure: var(--ok);
+}
+.b-mid {
+  --sure: var(--mid);
+}
+.b-hyp {
+  --sure: var(--hyp);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sure);
+}
+.badge::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.now {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+.now b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.myth .m,
+.myth .n {
+  margin: 8px 0 0;
+}
+.myth .m {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(233, 120, 120, 0.12);
+}
+.myth .m b {
+  color: #f0a5a5;
+}
+.myth .n b {
+  color: #a9e3bd;
+}
+.btnrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+/*
+ * One look for what can be pressed: a soft key on the dark ground, lighter under the pointer, and
+ * filled with the accent when it is the chosen one.
+ */
+.btn,
+.chip,
+.tile,
+.flag {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--key);
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.1s;
+}
+.btn:hover,
+.chip:hover,
+.tile:hover,
+.flag:hover {
+  background: var(--key-lit);
+}
+.btn:active,
+.chip:active,
+.tile:active,
+.flag:active {
+  transform: scale(0.97);
+}
+.btn.on,
+.chip.on,
+.tile.on,
+.flag.on {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #1b0d06;
+  font-weight: 600;
+}
+.btn.on:hover,
+.chip.on:hover,
+.tile.on:hover,
+.flag.on:hover {
+  background: #ffcdba;
+}
+.btn {
+  padding: 9px 13px;
+  min-height: 44px;
+}
+.btn.small {
+  min-height: 34px;
+  padding: 4px 11px;
+  font-size: 14px;
+}
+.btn.square {
+  width: 44px;
+  padding: 9px;
+}
+.btn.square svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+/* Around the selected animal. The simulation places the middle, and says how far they stand. */
+#actions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: spread 0.2s ease-out;
+}
+#hud > #actions {
+  pointer-events: none;
+}
+#actions button {
+  pointer-events: auto;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+#actions svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+/* What is known of it, and the camera on it: one bar above the animal. */
+#actions .look {
+  position: absolute;
+  top: calc(var(--up) * -1);
+  transform: translate(-50%, -50%);
+  display: flex;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+#actions .look button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 108px;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: var(--acc);
+  color: #1b0d06;
+  font-size: 13px;
+}
+#actions .look button + button {
+  border-left: 1px solid rgba(27, 13, 6, 0.35);
+}
+#actions .look button:hover {
+  background: #ffcdba;
+}
+#actions .look button[aria-pressed='true'] {
+  background: #12241e;
+  color: var(--acc);
+}
+#actions .look button:focus-visible {
+  outline-offset: -4px;
+  outline-color: currentColor;
+}
+/* What it can be told to do: round and green, under a heading, on an arc around the animal. */
+#actions h2 {
+  position: absolute;
+  top: calc(var(--up) * -1 + 39px);
+  transform: translate(-50%, -50%);
+  padding: 2px 9px 3px;
+  border-radius: 8px;
+  background: #12241e;
+  color: var(--ink);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+#actions .act {
+  position: absolute;
+  left: calc(var(--across) * sin(var(--turn)));
+  top: calc(var(--up) * -1 * cos(var(--turn)));
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 78px;
+  height: 70px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.act i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #b9ecc6;
+  color: #12241e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+.act span {
+  margin-top: -4px;
+  padding: 2px 6px 3px;
+  border-radius: 7px;
+  background: #12241e;
+}
+.act:hover i {
+  background: #d6f6de;
+}
+/* What it is doing now. */
+.act.on i {
+  background: #2fa35c;
+  color: #fff;
+}
+.act:disabled {
+  cursor: default;
+}
+.act:disabled i {
+  background: #55605a;
+  color: #2a3631;
+  box-shadow: none;
+}
+.act:disabled span {
+  background: #1d2a25;
+  color: #8b978c;
+}
+@keyframes spread {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+/*
+ * A menu at an edge of the window: its tab is all there is to see until it rolls out. Three of
+ * them: the era behind the logo, the sky in the other upper corner, the settings below.
+ */
+.drawer {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(400px, 100vw - 24px);
+}
+.drawer.open {
+  z-index: 3;
+}
+#hud > .drawer {
+  pointer-events: none;
+}
+/* Under a panel over the whole window. */
+.drawer[inert] {
+  display: none;
+}
+#menu {
+  top: 0;
+  left: 12px;
+}
+#sky {
+  top: 0;
+  right: 12px;
+  align-items: flex-end;
+  width: min(400px, 100vw - 24px);
+  transition: right 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.beside #sky {
+  right: 424px;
+}
+#settings {
+  bottom: 0;
+  left: 12px;
+  flex-direction: column-reverse;
+}
+.drawer > .tab,
+.drawer > .body {
+  pointer-events: auto;
+  background: var(--menu);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+.drawer > .tab {
+  flex: none;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 12px 0 8px;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: left;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.drawer.open > .tab {
+  border-bottom-color: var(--menu);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.drawer > .tab:hover {
+  background: #1b332a;
+}
+.drawer > .tab svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--mute);
+}
+#menu-tab svg:first-child {
+  width: 44px;
+  height: 44px;
+}
+.drawer > .tab b {
+  display: block;
+  font:
+    700 21px/1 'Barlow Condensed',
+    sans-serif;
+}
+/* The sky and the settings: lower tabs, with a picture of what they hold. */
+#sky-tab,
+#settings-tab {
+  height: 48px;
+  padding: 0 10px 0 12px;
+  gap: 8px;
+}
+#sky-tab svg:first-child,
+#settings-tab svg:first-child {
+  width: 26px;
+  height: 26px;
+  color: var(--acc);
+}
+#sky-tab b {
+  font-variant-numeric: tabular-nums;
+}
+#sky-tab small {
+  display: block;
+  margin-top: 1px;
+  color: var(--mute);
+  font-size: 12px;
+}
+#settings-tab {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  font:
+    700 19px/1 'Barlow Condensed',
+    sans-serif;
+}
+.drawer.up.open > .tab {
+  border-top-color: var(--menu);
+  border-radius: 0;
+}
+/* Rolls out from under the tab. */
+.drawer > .body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100dvh - 68px);
+  margin-top: -1px;
+  overflow-y: auto;
+  padding: 4px 14px 14px;
+  border-radius: 0 14px 14px 14px;
+  /* Wider than itself at the sides and below: room for its shadow. */
+  clip-path: inset(0 -30px 100% -30px);
+  visibility: hidden;
+  transition:
+    clip-path 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0.35s;
+}
+#sky-body {
+  border-radius: 14px 0 14px 14px;
+}
+.drawer.up > .body {
+  margin: 0 0 -1px;
+  border-radius: 14px 14px 14px 0;
+  clip-path: inset(100% -30px 0 -30px);
+}
+.drawer.open > .body {
+  clip-path: inset(0 -30px -30px -30px);
+  visibility: visible;
+}
+.drawer.up.open > .body {
+  clip-path: inset(-30px -30px 0 -30px);
+}
+/*
+ * The animals: a tab in the middle of the left edge. The whole of it slides out from behind that
+ * edge, its tab ahead of it.
+ */
+#animals {
+  --tab: 176px;
+  left: 0;
+  top: 50%;
+  flex-direction: row-reverse;
+  align-items: center;
+  width: auto;
+  transform: translate(calc(48px - 100%), -50%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#animals.open {
+  transform: translate(0, -50%);
+}
+#animals-tab {
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  width: 48px;
+  height: var(--tab);
+  margin-left: -1px;
+  padding: 14px 0 10px;
+  border-top: 1px solid var(--line);
+  border-left-color: var(--menu);
+  border-radius: 0 14px 14px 0;
+  font:
+    700 19px/1 'Barlow Condensed',
+    sans-serif;
+}
+/* On the tab of the animals and on the animal in their menu: the camera goes with it. */
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: #1b0d06;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+.drawer .mark svg {
+  width: 15px;
+  height: 15px;
+  color: inherit;
+}
+/* The mark is a button at the upper corner of the tab: a click sets the camera free. */
+#unwatch {
+  position: absolute;
+  top: calc(50% - var(--tab) / 2 - 19px);
+  right: -19px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+#unwatch .mark {
+  transition: transform 0.15s;
+}
+#unwatch:hover .mark {
+  transform: scale(1.15);
+}
+#unwatch:active .mark {
+  transform: scale(0.92);
+}
+.chip .mark {
+  margin-left: auto;
+}
+.chip.on .mark {
+  background: #1b0d06;
+  color: var(--acc);
+}
+#animals-tab span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+#animals-tab > svg:first-child {
+  width: 26px;
+  height: 26px;
+  color: var(--acc);
+}
+.drawer.right > .body {
+  width: min(270px, 100vw - 60px);
+  max-height: calc(100dvh - 140px);
+  margin: 0;
+  padding-top: 8px;
+  border-left: 0;
+  border-radius: 0 14px 14px 0;
+  clip-path: none;
+  transition: visibility 0.35s;
+}
+/* One under another: a name and its measures need the whole width. */
+.drawer.right .chips {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Half a thumb at each end, so that what is along the axis is where the thumb is. */
+.axis {
+  --thumb: 22px;
+  display: flex;
+  flex-direction: column;
+}
+.axis > div {
+  position: relative;
+  margin: 0 calc(var(--thumb) / 2);
+}
+.axis .flags {
+  height: 52px;
+}
+.flag {
+  position: absolute;
+  bottom: 4px;
+  min-height: 44px;
+  padding: 2px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.spans {
+  height: 6px;
+}
+.spans i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 4px;
+  border-radius: 3px;
+  background: var(--acc);
+}
+.axis input,
+#time {
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  background: none;
+  appearance: none;
+}
+.axis input::-webkit-slider-runnable-track,
+#time::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.axis input::-moz-range-track,
+#time::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.axis input::-webkit-slider-thumb,
+#time::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--acc);
+}
+.axis input::-moz-range-thumb,
+#time::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 50%;
+  background: var(--acc);
+}
+.periods {
+  display: flex;
+  gap: 2px;
+  font-size: 13px;
+  text-align: center;
+}
+.periods span {
+  flex-basis: 0;
+  padding: 2px 0;
+  border-radius: 4px;
+  background: #35493f;
+}
+.btn:disabled {
+  background: none;
+  border-color: var(--line);
+  color: var(--mute);
+  cursor: default;
+}
+/* Each part of the menu under its heading, with a line before the next. */
+.drawer > .body > section {
+  flex: none;
+  padding: 7px 0 11px;
+}
+.drawer > .body > section + section {
+  border-top: 1px solid var(--line);
+}
+.drawer > .body > section:last-child {
+  padding-bottom: 0;
+}
+.drawer > .body h2 {
+  margin-bottom: 7px;
+  font:
+    600 12px/1.2 Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+.chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+#time-bar .set {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#time-bar .set b {
+  min-width: 116px;
+  text-align: center;
+  font:
+    700 21px/1.1 'Barlow Condensed',
+    sans-serif;
+  white-space: nowrap;
+}
+#time-bar .set .on {
+  margin-left: auto;
+}
+#time-bar p {
+  margin: 6px 0;
+  /* As high with a scene as without: the slider below must not move under the hand. */
+  min-height: 40px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 4px 6px;
+  text-align: left;
+}
+.chip svg {
+  flex: none;
+  width: 36px;
+  height: 28px;
+}
+.chip b {
+  display: block;
+  font-family: 'Barlow Condensed';
+  font-size: 19px;
+  line-height: 1.1;
+}
+.chip small {
+  display: block;
+  color: var(--mute);
+  font-size: 11px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.chip.on small {
+  color: #4a2a1c;
+}
+.tiles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 8px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.2;
+}
+/* Five in a row: the picture above the word. */
+.upright .tile {
+  flex-direction: column;
+  gap: 4px;
+  min-height: 58px;
+  padding: 6px 2px;
+  font-size: 11px;
+}
+.tile svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+#quality .tiles + .tiles {
+  margin-top: 6px;
+}
+/*
+ * The settings stay below the middle of the tab of the animals, which is clicked there. So the
+ * languages stand beside their heading in one low row, and in a wide window the settings are wide,
+ * with all the qualities in one row.
+ */
+#settings-body {
+  padding-bottom: 10px;
+}
+#settings-body > #view,
+#settings-body > #quality {
+  padding-bottom: 7px;
+}
+#settings-body > #language {
+  padding-top: 4px;
+}
+@media (min-width: 821px) {
+  #settings {
+    width: 560px;
+  }
+  #quality {
+    display: grid;
+    grid-template-columns: 1fr 2.4fr;
+    column-gap: 6px;
+  }
+  #quality h2,
+  #quality p {
+    grid-column: 1 / -1;
+  }
+  #quality .tiles + .tiles {
+    margin-top: 0;
+  }
+}
+#language {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#language h2 {
+  flex: none;
+  margin: 0;
+}
+#language .tiles {
+  flex: 1;
+}
+#language .tile {
+  gap: 5px;
+  padding: 4px 6px;
+}
+#language .tile svg {
+  width: 18px;
+  height: 18px;
+}
+#quality p {
+  margin: 6px 0 0;
+  /* As high with one line as with two: what is below must not move under the hand. */
+  min-height: 34px;
+  font-size: 12px;
+  line-height: 17px;
+}
+.day {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+}
+#time {
+  --thumb: 22px;
+}
+#clock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 4.6em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#clock svg {
+  width: 22px;
+  height: 22px;
+  color: var(--mid);
+}
+.tags {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(10, 20, 16, 0.72);
+  border-radius: 6px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  color: #fff;
+}
+/* The selected animal: its name, what it does below it, and a tip that points to it. */
+.tag.chosen {
+  z-index: 1;
+  margin-top: -8px;
+  padding: 7px 14px 9px;
+  font:
+    600 22px/1.15 'Barlow Condensed',
+    sans-serif;
+  text-align: center;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--acc);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+.tag.chosen::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -8px;
+  border: 8px solid transparent;
+  border-top-color: var(--acc);
+  border-bottom: 0;
+}
+.tag em {
+  display: block;
+  margin-top: 1px;
+  font:
+    500 14px/1.35 Inter,
+    system-ui,
+    sans-serif;
+  color: var(--mute);
+}
+.tag em::first-letter {
+  text-transform: uppercase;
+}
+#ring {
+  position: fixed;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 3px solid var(--acc);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+}
+#ring.go {
+  animation: ring 0.9s ease-out;
+}
+@keyframes ring {
+  0% {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+#quiz {
+  background: #12241e;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  width: min(520px, 100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 22px;
+}
+#quiz::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+#quiz h2 {
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+#quiz .opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 8px 0;
+}
+#quiz .opt.good {
+  background: #256640;
+  border-color: #256640;
+}
+#quiz .opt.bad {
+  background: #7d2f2f;
+  border-color: #7d2f2f;
+}
+#quiz .why {
+  color: #d9e5d2;
+  font-size: 14px;
+  min-height: 1.5em;
+}
+/* The loading screen: the logo in the middle, the ring of the progress around it. */
+#load,
+#loaded {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 80% at 50% 108%, rgba(184, 80, 47, 0.34), transparent 62%),
+    radial-gradient(70% 55% at 50% 44%, rgba(255, 181, 154, 0.09), transparent 70%), #0c1814;
+  z-index: 9;
+  font-family: 'Barlow Condensed';
+  font-size: 28px;
+}
+/* Ready: it fades away over the scene, and takes no clicks meanwhile. */
+#loaded {
+  pointer-events: none;
+  animation: load-away 0.6s ease-out forwards;
+}
+@keyframes load-away {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+#load .progress,
+#loaded .progress {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.progress .emblem {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
+}
+.progress .emblem > svg:not(.ring) {
+  position: absolute;
+  inset: 14px;
+  width: auto;
+  height: auto;
+}
+.progress .ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 3.5;
+}
+.progress .ring .track {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+.progress .ring .bar {
+  stroke: var(--acc);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.3s ease-out;
+}
+.progress .turning .ring {
+  animation: load-turn 1.2s linear infinite;
+}
+@keyframes load-turn {
+  to {
+    transform: rotate(270deg);
+  }
+}
+.progress .name {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+.progress .world {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+#load .progress .said,
+#loaded .progress .said {
+  min-height: 1.5em;
+  margin-top: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.note {
+  font-size: 12px;
+  color: var(--mute);
+}
+.note a {
+  color: #ffb59c;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+@media (max-width: 820px) {
+  /* On a phone the panel takes the whole screen, with the animal at the top of it. */
+  #panel,
+  #panel.full {
+    inset: 0;
+    width: auto;
+    border: 0;
+    border-radius: 0;
+    background: #0c1814;
+    flex-direction: column;
+  }
+  #panel .widen {
+    display: none;
+  }
+  #panel .facts,
+  #panel.full .facts {
+    flex: 1;
+    --above: calc(36vh + 232px);
+    --beside: 14px;
+    --under: 14px;
+    padding-top: 14px;
+  }
+  .viewer,
+  .full .viewer {
+    flex: none;
+    height: 36vh;
+  }
+  /* Too narrow for both side by side. */
+  #title,
+  .beside #title {
+    left: 12px;
+    right: 12px;
+    top: 66px;
+  }
+  #menu,
+  #settings {
+    left: 8px;
+    width: min(400px, 100vw - 16px);
+  }
+  #sky {
+    right: 8px;
+  }
+  /* One animal in a row: two would not have room for their names. */
+  /* Beside the logo there is room for the hour alone. */
+  #sky-tab small {
+    display: none;
+  }
+  #title .where {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loaded {
+    display: none;
+  }
+  .progress .turning .ring {
+    animation: none;
+  }
+  #ring.go,
+  #actions,
+  #part {
+    animation: none;
+  }
+  #panel,
+  #title,
+  #sky,
+  #animals,
+  .drawer > .body {
+    transition: none;
+  }
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+}
+#title .hint {
+  font-weight: 600;
+}
+.parts {
+  gap: 6px;
+  margin-top: 14px;
+}
+.facts section {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 14px;
+}
+.facts section h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+/* Room for most of them, so that a change of it moves what is below as little as it can. */
+.why-now {
+  min-height: 212px;
+}
+.facts section .note:empty {
+  display: none;
+}
+.fact {
+  border-left: 3px solid var(--sure);
+  padding-left: 12px;
+  margin-top: 12px;
+}
+.fact p {
+  margin: 0;
+}
+.artistic {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--acc);
+  background: rgba(255, 181, 154, 0.12);
+}
+.inhabitant {
+  display: block;
+}
+#load,
+#loaded {
+  text-align: center;
+  padding: 16px;
+}
+#load p,
+#loaded p {
+  font:
+    15px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  color: var(--mute);
+}
+#load .failure,
+#load.failed .progress,
+[data-failed] #load .progress {
+  display: none;
+}
+#load.failed .failure,
+[data-failed] #load .failure {
+  display: block;
+}
+#load .btn {
+  display: inline-block;
+  text-decoration: none;
+  font:
+    600 15px/1.5 Inter,
+    system-ui,
+    sans-serif;
+}
+#title .notice {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--mid);
+  color: #0c1814;
+  text-shadow: none;
+}

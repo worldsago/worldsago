@@ -1,0 +1,3122 @@
+[
+  {
+    "id": "3181f8b1-90f9-4bfe-a0c8-51da7100281a",
+    "name": "Next stage: realistic models for all",
+    "nodes": {
+      "03b43db4-7380-4e0f-b076-3ee529816519": {
+        "collapsed": false,
+        "given": "public/models/triceratops.json holds the Triceratops Prorsus model",
+        "height": 80,
+        "id": "03b43db4-7380-4e0f-b076-3ee529816519",
+        "label": "Prorsus model loaded",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "both Triceratops are shown with that model",
+        "type": "scenario",
+        "when": "the simulator loads",
+        "width": 200,
+        "x": 14470,
+        "y": 120
+      },
+      "06171c0d-07f1-4fd6-bb13-8dd84b50fc9d": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "06171c0d-07f1-4fd6-bb13-8dd84b50fc9d",
+        "label": "Click it in the scene",
+        "order": 2,
+        "parentId": "8d5119c1-7284-4ec1-9b1a-1315a77ec98f",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 270,
+        "y": 120
+      },
+      "0671d51c-6157-4b36-ade7-849fae28c926": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "0671d51c-6157-4b36-ade7-849fae28c926",
+        "label": "Encode the GLB as base64 JSON",
+        "order": 5,
+        "parentId": "2f1ba021-6a82-461b-a095-ebafcda0125c",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 990,
+        "y": 120
+      },
+      "0d657815-d554-47d5-879a-3539d1d5d5e7": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "0d657815-d554-47d5-879a-3539d1d5d5e7",
+        "label": "Choose an answer",
+        "order": 1,
+        "parentId": "a9adcfe8-d8f1-4ac7-9162-28f85b46a46b",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 30,
+        "y": 120
+      },
+      "0f580cda-b7a9-465f-ba15-64943d248b71": {
+        "action": "the system shall show T. rex, Edmontosaurus and Acheroraptor with realistic models, under CC BY or its own, as it does Triceratops",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "0f580cda-b7a9-465f-ba15-64943d248b71",
+        "label": "Realistic models for all",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "They are still placeholder bodies built in code.",
+        "type": "requirement",
+        "width": 200,
+        "x": 14030,
+        "y": 120
+      },
+      "1789db9e-3166-4014-876e-d27f2a20dc7e": {
+        "alternatives": "Serving .glb files directly, which works locally.",
+        "collapsed": false,
+        "consequences": "Works on hosting that serves no .glb files. Downloads are about a third larger than the binary files before compression. The application must be served over HTTP, not opened from disk.",
+        "context": "The hosting of the prototype did not serve .glb files, so its Triceratops model is a GLB in base64 inside a JSON file, now public/models/triceratops.json.",
+        "date": "2026-12-14",
+        "decision": "Keep every binary asset the application loads as base64 inside JSON files, not only the Triceratops model.",
+        "height": 52,
+        "id": "1789db9e-3166-4014-876e-d27f2a20dc7e",
+        "label": "Assets as base64 JSON",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "status": "accepted",
+        "type": "adr",
+        "width": 180,
+        "x": 7690,
+        "y": 120
+      },
+      "18a03dda-9d95-4a77-817e-a1ba65c93377": {
+        "collapsed": false,
+        "given": "a Triceratops walks on uneven ground",
+        "height": 80,
+        "id": "18a03dda-9d95-4a77-817e-a1ba65c93377",
+        "label": "Supporting foot still",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the foot stays in place at the height of the terrain under it while the body moves on",
+        "type": "scenario",
+        "when": "one of its feet is in the supporting part of the step",
+        "width": 200,
+        "x": 14910,
+        "y": 120
+      },
+      "197e394c-d9d8-49a9-99a6-676267cbb328": {
+        "collapsed": false,
+        "given": "the rendering library cannot be loaded",
+        "height": 80,
+        "id": "197e394c-d9d8-49a9-99a6-676267cbb328",
+        "label": "Rendering library blocked",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the loading screen says that the scene could not be loaded and offers to try again",
+        "type": "scenario",
+        "when": "the learner opens the simulator",
+        "width": 200,
+        "x": 17550,
+        "y": 120
+      },
+      "1cc96359-14fa-4bbf-a234-dc39848f1c16": {
+        "action": "the system shall load every binary asset as base64 from a JSON file",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "1cc96359-14fa-4bbf-a234-dc39848f1c16",
+        "label": "Assets from base64 JSON",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "type": "requirement",
+        "width": 200,
+        "x": 16230,
+        "y": 120
+      },
+      "1f71c63f-d29f-423d-bd46-255c05f02fa2": {
+        "action": "the system shall show Triceratops with the Triceratops Prorsus model already in use",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "1f71c63f-d29f-423d-bd46-255c05f02fa2",
+        "label": "Current Triceratops model",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "type": "requirement",
+        "width": 200,
+        "x": 14250,
+        "y": 120
+      },
+      "1f7a4d91-9fc0-43be-870f-96de1527b9e3": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "1f7a4d91-9fc0-43be-870f-96de1527b9e3",
+        "label": "Show the right answer and why",
+        "order": 2,
+        "parentId": "a9adcfe8-d8f1-4ac7-9162-28f85b46a46b",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 270,
+        "y": 120
+      },
+      "231074d1-8574-411c-bfc9-6f13f6f7fd3b": {
+        "collapsed": false,
+        "height": 220,
+        "id": "231074d1-8574-411c-bfc9-6f13f6f7fd3b",
+        "kind": "normal",
+        "label": "Resting",
+        "parentId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "type": "state",
+        "width": 320,
+        "x": 888,
+        "y": 194
+      },
+      "23d3ec53-1636-40a0-9e6f-c81781c883da": {
+        "collapsed": false,
+        "description": "The Hell Creek Formation (Montana), about 66 million years ago, the last millennia before the asteroid impact. A floodplain with a river.\n\nSpecies in the prototype: Tyrannosaurus rex, Triceratops horridus (with young ones, a herd), Edmontosaurus annectens, Acheroraptor temertyorum (a feathered dromaeosaur).",
+        "height": 80,
+        "id": "23d3ec53-1636-40a0-9e6f-c81781c883da",
+        "kind": "brief",
+        "label": "Hell Creek starting scene",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "source": "spec/needs/01-cel-i-zalozenia.md",
+        "type": "need",
+        "width": 200,
+        "x": 7050,
+        "y": 120
+      },
+      "2510a73a-f891-4884-81d5-139dcd35555f": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "2510a73a-f891-4884-81d5-139dcd35555f",
+        "label": "Read the species panel",
+        "order": 3,
+        "parentId": "5340cf11-9f9b-4b2b-a47e-477b875046bc",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 510,
+        "y": 120
+      },
+      "26cef1b0-4d73-43fd-8f8a-3fed200d01a7": {
+        "collapsed": false,
+        "description": "Scripts run by hand to prepare animal models: scaling, rigging and test renders in Blender (Miedziocha model), and packing a Sketchfab scene into one GLB without Blender (Prorsus model). Most of their inputs and outputs are fixed paths in /tmp. No script here makes public/models/triceratops.json from the GLB.",
+        "height": 200,
+        "id": "26cef1b0-4d73-43fd-8f8a-3fed200d01a7",
+        "label": "3D Model Workshop",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "technology": "Blender 5.2 (bpy), Python, Pillow",
+        "type": "container",
+        "width": 300,
+        "x": 260,
+        "y": 648
+      },
+      "27432c49-7ffc-4d5a-83a2-6a1a0f085cb8": {
+        "action": "the system shall play a closed-mouth sound marked as a hypothesis, or say that its sound is not known",
+        "collapsed": false,
+        "ears_type": "event-driven",
+        "height": 80,
+        "id": "27432c49-7ffc-4d5a-83a2-6a1a0f085cb8",
+        "label": "Hypothetical sound",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "trigger": "the learner asks how the selected animal may have sounded",
+        "type": "requirement",
+        "width": 200,
+        "x": 8970,
+        "y": 120
+      },
+      "29666cfe-9001-46f8-bb9c-cf2c9562fe59": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "29666cfe-9001-46f8-bb9c-cf2c9562fe59",
+        "label": "Pack the scene into one GLB",
+        "order": 4,
+        "parentId": "2f1ba021-6a82-461b-a095-ebafcda0125c",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 750,
+        "y": 120
+      },
+      "2b605a3d-215d-415b-a028-9480c94e641f": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "2b605a3d-215d-415b-a028-9480c94e641f",
+        "label": "Show the score",
+        "order": 4,
+        "parentId": "760bc0e9-db2f-4854-a6f8-9bd6cdda712f",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 750,
+        "y": 120
+      },
+      "2c3477bb-4412-4792-af12-9975dbac165e": {
+        "collapsed": false,
+        "description": "Goes to the other bank, wading, and swimming where the water is too deep to stand in.",
+        "height": 220,
+        "id": "2c3477bb-4412-4792-af12-9975dbac165e",
+        "kind": "normal",
+        "label": "Crossing the river",
+        "parentId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "type": "state",
+        "width": 320,
+        "x": 2004,
+        "y": 120
+      },
+      "2c5896d2-82a7-48ed-a07d-2769ceff060e": {
+        "action": "the system shall open from a link, with nothing to install, as a static Next.js and React application that renders with Three.js",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "2c5896d2-82a7-48ed-a07d-2769ceff060e",
+        "label": "Static Next.js application",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "Decided by the project owner on 2026-12-14. The prototype opens from a link but is a single HTML file.",
+        "type": "requirement",
+        "width": 200,
+        "x": 16010,
+        "y": 120
+      },
+      "2dd8b536-553a-46ca-960c-850bb96c9283": {
+        "collapsed": false,
+        "height": 220,
+        "id": "2dd8b536-553a-46ca-960c-850bb96c9283",
+        "kind": "normal",
+        "label": "Idle",
+        "parentId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "type": "state",
+        "width": 320,
+        "x": 128,
+        "y": 194
+      },
+      "2ec7b8db-38c0-4521-a703-d35f5628663b": {
+        "collapsed": false,
+        "description": "Synthesises a hypothetical closed-mouth sound for T. rex and Edmontosaurus, and says that the sound of the other two is unknown.",
+        "height": 120,
+        "id": "2ec7b8db-38c0-4521-a703-d35f5628663b",
+        "label": "Vocalisation",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "Web Audio API",
+        "type": "component",
+        "width": 200,
+        "x": 2660,
+        "y": 120
+      },
+      "2f1ba021-6a82-461b-a095-ebafcda0125c": {
+        "children": "sequence",
+        "collapsed": false,
+        "description": "How the Triceratops Prorsus model now in use got from Sketchfab into the simulator. No script makes the final JSON file.",
+        "height": 230,
+        "id": "2f1ba021-6a82-461b-a095-ebafcda0125c",
+        "label": "Prepare a realistic model",
+        "order": 3,
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "type": "process",
+        "width": 1480,
+        "x": 4890,
+        "y": 120
+      },
+      "32a22f33-d609-428a-b86f-078b03d28bdf": {
+        "collapsed": false,
+        "description": "Source of the Triceratops models, published there under CC BY 4.0, and of the author pages the credits link to.",
+        "external": true,
+        "height": 260,
+        "id": "32a22f33-d609-428a-b86f-078b03d28bdf",
+        "label": "Sketchfab",
+        "type": "system",
+        "width": 360,
+        "x": 1320,
+        "y": -908
+      },
+      "3548ed20-ebcb-42a2-8465-9befc1ede8d6": {
+        "collapsed": false,
+        "given": "the simulator has loaded",
+        "height": 80,
+        "id": "3548ed20-ebcb-42a2-8465-9befc1ede8d6",
+        "label": "Triceratops selected",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the panel shows Triceratops, Triceratops horridus and what the animal is doing now",
+        "type": "scenario",
+        "when": "the learner chooses Triceratops in the species bar",
+        "width": 200,
+        "x": 8310,
+        "y": 120
+      },
+      "35b17a8e-9496-4295-9596-df9e8d12daeb": {
+        "collapsed": false,
+        "given": "the simulator has loaded",
+        "height": 80,
+        "id": "35b17a8e-9496-4295-9596-df9e8d12daeb",
+        "label": "Quiz started",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the first question is shown as Pytanie 1 z 6",
+        "type": "scenario",
+        "when": "the learner starts the quiz",
+        "width": 200,
+        "x": 9850,
+        "y": 120
+      },
+      "36a17303-7441-4637-8d8d-d33359842782": {
+        "alternatives": "The prototype's single HTML file. A full game engine (Unity, Unreal), ruled out because the simulator must open from a link in a browser.",
+        "collapsed": false,
+        "consequences": "Opens from a link and needs no server of its own, only a host for static files. Three.js is part of the build, so jsDelivr is no longer needed. The prototype stays in web/ as a reference; on 2026-12-14 both drew the same scene pixel for pixel.",
+        "context": "The simulator must open from a link in a browser, with nothing to install. The prototype is one HTML file that loads Three.js r170 from jsDelivr.",
+        "date": "2026-12-14",
+        "decision": "Build the simulator as a static Next.js and React application that renders with Three.js.",
+        "height": 52,
+        "id": "36a17303-7441-4637-8d8d-d33359842782",
+        "label": "Static Next.js and Three.js app",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "status": "accepted",
+        "type": "adr",
+        "width": 180,
+        "x": 7490,
+        "y": 120
+      },
+      "3a7e9f92-1be0-41ce-b25d-5b17a2298bf8": {
+        "action": "the system shall make Edmontosaurus and Acheroraptor flee from it and Triceratops turn to face it",
+        "collapsed": false,
+        "ears_type": "event-driven",
+        "height": 80,
+        "id": "3a7e9f92-1be0-41ce-b25d-5b17a2298bf8",
+        "label": "Reactions to T. rex",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "trigger": "a T. rex comes near another animal",
+        "type": "requirement",
+        "width": 200,
+        "x": 12050,
+        "y": 120
+      },
+      "3c0591c5-762f-4d32-934d-5ae4da058a40": {
+        "children": "sequence",
+        "collapsed": false,
+        "description": "Downloads the Triceratops model with its progress shown, then builds the scene. If the model fails, the body built in code stands in.",
+        "height": 80,
+        "id": "3c0591c5-762f-4d32-934d-5ae4da058a40",
+        "label": "Load the scene",
+        "order": 1,
+        "parentId": "5340cf11-9f9b-4b2b-a47e-477b875046bc",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 30,
+        "y": 204
+      },
+      "3de11b81-030b-44d2-93f1-38d416d17791": {
+        "collapsed": false,
+        "given": "the Triceratops is selected",
+        "height": 80,
+        "id": "3de11b81-030b-44d2-93f1-38d416d17791",
+        "label": "Triceratops sound unknown",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the note says Nie wiemy and that no fossil structures allow it to be reconstructed",
+        "type": "scenario",
+        "when": "the learner chooses Jak mógł brzmieć?",
+        "width": 200,
+        "x": 9410,
+        "y": 120
+      },
+      "409d0207-c21f-4197-b396-0906ed9c1022": {
+        "collapsed": false,
+        "given": "an Edmontosaurus in the deepest part of the river",
+        "height": 80,
+        "id": "409d0207-c21f-4197-b396-0906ed9c1022",
+        "label": "Edmontosaurus swims across",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "it swims with its hips above the surface",
+        "type": "scenario",
+        "when": "it goes on to the other bank",
+        "width": 200,
+        "x": 19950,
+        "y": 120
+      },
+      "415ea1a2-3b7b-41da-96ed-99ac5a9cbc5f": {
+        "collapsed": false,
+        "description": "Draws the textures of the world in code when the page loads: forest floor, fern fronds, conifer needles, leaves, palm fans, bark, water normals.",
+        "height": 120,
+        "id": "415ea1a2-3b7b-41da-96ed-99ac5a9cbc5f",
+        "label": "Procedural Textures",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "Canvas 2D",
+        "type": "component",
+        "width": 200,
+        "x": 240,
+        "y": 120
+      },
+      "421ba4d6-8970-4622-b8ab-e6273d146c40": {
+        "collapsed": false,
+        "description": "The 700 x 700 m height field (hgt), with the river bed, banks and ground colouring, and the water plane. Other parts ask it for the ground height at a point.",
+        "height": 120,
+        "id": "421ba4d6-8970-4622-b8ab-e6273d146c40",
+        "label": "Terrain and River",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "Three.js",
+        "type": "component",
+        "width": 200,
+        "x": 460,
+        "y": 120
+      },
+      "428eacf9-8de2-4645-8782-e83c433b888f": {
+        "alternatives": "A physics engine: pushes bodies apart after they meet, which makes the feet slide, and adds a large dependency.",
+        "collapsed": false,
+        "consequences": "A new action or species is an entry in a table. A refused step means an animal may have to wait, step back or go around. The rules run without the renderer, so tests can simulate many minutes in seconds.",
+        "context": "What an animal does, how fast it goes and where it stands were one function with a branch per species, so animals passed through one another and walked on the river bed.",
+        "date": "2026-12-14",
+        "decision": "Define each action once, with where it leads and how fast, and give every species its own list of them. Keep how the animal moves (stand, walk, run, wade, swim) apart: it follows from the depth of the water and the abilities of the species. Plan routes on a grid of the ground, and refuse any step that would enter another animal, a trunk or water the animal cannot cross.",
+        "height": 52,
+        "id": "428eacf9-8de2-4645-8782-e83c433b888f",
+        "label": "Actions apart from locomotion",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "status": "accepted",
+        "type": "adr",
+        "width": 180,
+        "x": 19310,
+        "y": 120
+      },
+      "42f67c17-251c-4c1b-a2ab-de5f9106b14b": {
+        "collapsed": false,
+        "description": "Goes on until its timer ends, then picks the next activity.",
+        "height": 724,
+        "id": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "kind": "normal",
+        "label": "Undisturbed",
+        "parentId": "773d03b6-632f-475b-99ea-e318310b8f50",
+        "type": "state",
+        "width": 2354,
+        "x": 86,
+        "y": 120
+      },
+      "452d4ab8-2106-4505-a9aa-79efdd04047d": {
+        "collapsed": false,
+        "description": "The sky dome with sun and clouds, the light of the hour (dawn, day, dusk, night), the fog colour and the environment map computed from the sky.",
+        "height": 120,
+        "id": "452d4ab8-2106-4505-a9aa-79efdd04047d",
+        "label": "Sky and Daylight",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "Three.js, GLSL, PMREM",
+        "type": "component",
+        "width": 200,
+        "x": 1120,
+        "y": 120
+      },
+      "46e12051-60d0-4b07-8e1f-fa221c2db8c8": {
+        "collapsed": false,
+        "given": "the hour is 22:00 and no T. rex is near",
+        "height": 80,
+        "id": "46e12051-60d0-4b07-8e1f-fa221c2db8c8",
+        "label": "Resting at 22:00",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "it rests with a chance of at least 80%",
+        "type": "scenario",
+        "when": "an animal picks its next activity",
+        "width": 200,
+        "x": 12930,
+        "y": 120
+      },
+      "477384b7-9c0a-497b-932f-d225a996d5ce": {
+        "collapsed": false,
+        "description": "The distant ranges, highest in the west, and the escarpment with its waterfall, mist, plateau stream and forest.",
+        "height": 120,
+        "id": "477384b7-9c0a-497b-932f-d225a996d5ce",
+        "label": "Mountains and Waterfall",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "Three.js, GLSL",
+        "type": "component",
+        "width": 200,
+        "x": 900,
+        "y": 120
+      },
+      "4786bef0-35dd-4e4f-b1f0-531affebbbc7": {
+        "collapsed": false,
+        "description": "What is known about one body part of a species, with its confidence level: documented by fossils, probable or hypothesis.",
+        "height": 56,
+        "id": "4786bef0-35dd-4e4f-b1f0-531affebbbc7",
+        "kind": "entity",
+        "label": "Body Part Fact",
+        "parentId": "b5aadb4e-1e6a-43db-9a3b-dd2ebbd978b3",
+        "type": "entity",
+        "width": 170,
+        "x": 220,
+        "y": 120
+      },
+      "49997a4c-604f-4017-873a-dfa94d84d356": {
+        "collapsed": false,
+        "description": "Photorealism in various respects: models, movement, the world and light.\n\nModels: 3D models of the highest quality. In the end realistic, \"hyper-realistic\" models and world. Similar models with a CC BY licence (or our own) for T. rex, Edmontosaurus and Acheroraptor. Which models can be used legally. CC BY requires: the author's credit, a link, the licence and a description of the changes. Always check the origin (timelapse, earlier versions, no traces of games).\n\nMovement: \"Work on the movement, at the moment it does not look good\". The same gait system with IK for the other species after their models are replaced.\n\nWorld: \"Work on the 3D world\", then \"a hyper-realistic effect, add mountains, a waterfall\", \"add the sun, it cannot be seen at all\", \"work on the hill with the waterfall\".\n\nLight: \"it is too harsh and I see nothing in the shadows\".\n\nQ: Needs taken from spec/needs (2/2). Which ones to write into the model?\nA: merge them all because this is exactly about photorealism in various respects\n\nQ: P13: which triceratops model is to apply? The origin of the Prorsus model is not confirmed, and its skeleton looks as if taken from a game.\nA: do not write this down as an adr, use what there is",
+        "height": 80,
+        "id": "49997a4c-604f-4017-873a-dfa94d84d356",
+        "kind": "stakeholder-note",
+        "label": "Photorealism",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "source": "spec/needs/01-cel-i-zalozenia.md, 02-modele-3d.md, 03-animacja.md, 04-swiat.md",
+        "type": "need",
+        "width": 200,
+        "x": 7270,
+        "y": 120
+      },
+      "4b599048-dd22-4a76-9c62-b7831005d562": {
+        "action": "the system shall show its name, Latin name, length and hip height beside a human's height, mass, period, diet, a myth with what science says, and what it is doing now",
+        "collapsed": false,
+        "ears_type": "event-driven",
+        "height": 80,
+        "id": "4b599048-dd22-4a76-9c62-b7831005d562",
+        "label": "Species panel",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "trigger": "the learner selects an animal",
+        "type": "requirement",
+        "width": 200,
+        "x": 8090,
+        "y": 120
+      },
+      "4c14fa54-c190-4c40-9412-92c5367b642b": {
+        "collapsed": false,
+        "description": "The interface in Polish: the loading screen, which also reports a failed start, the species bar, the side panel (guide, or the facts of the selected animal), the hour slider and the switches for flowing time, human for scale, labels and free camera, and the model credits.",
+        "height": 120,
+        "id": "4c14fa54-c190-4c40-9412-92c5367b642b",
+        "label": "Panel and Controls",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "React, CSS",
+        "type": "component",
+        "width": 200,
+        "x": 2220,
+        "y": 120
+      },
+      "4e0f2eb2-10a9-4674-93dd-e063274abe75": {
+        "collapsed": false,
+        "description": "ok, now work on the movement and the collisions, sometimes the animals pass through each other .... they walk in water where they should swim ... if they can, of course .... it seems to me that it is worth defining the various actions an animal can do here .. what do you think?",
+        "height": 80,
+        "id": "4e0f2eb2-10a9-4674-93dd-e063274abe75",
+        "kind": "stakeholder-note",
+        "label": "Movement and collisions",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "source": "Project owner, 2026-12-14",
+        "type": "need",
+        "width": 200,
+        "x": 18210,
+        "y": 120
+      },
+      "4fcf1949-e859-4f4b-be98-b2d030497f9b": {
+        "collapsed": false,
+        "description": "A question with four answers, the right one and why it is right.",
+        "height": 56,
+        "id": "4fcf1949-e859-4f4b-be98-b2d030497f9b",
+        "kind": "aggregate-root",
+        "label": "Quiz Question",
+        "parentId": "b5aadb4e-1e6a-43db-9a3b-dd2ebbd978b3",
+        "type": "entity",
+        "width": 170,
+        "x": 600,
+        "y": 120
+      },
+      "513a3057-bb98-4182-9c8d-dbb436b78c75": {
+        "action": "the system shall show what is known about it with its confidence level",
+        "collapsed": false,
+        "ears_type": "event-driven",
+        "height": 80,
+        "id": "513a3057-bb98-4182-9c8d-dbb436b78c75",
+        "label": "Body part fact",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "trigger": "the learner chooses a body part of the selected animal",
+        "type": "requirement",
+        "width": 200,
+        "x": 8530,
+        "y": 120
+      },
+      "532ed303-7d49-4a15-8299-5be4f8204741": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "532ed303-7d49-4a15-8299-5be4f8204741",
+        "label": "Check the licence and origin",
+        "order": 1,
+        "parentId": "2f1ba021-6a82-461b-a095-ebafcda0125c",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 30,
+        "y": 120
+      },
+      "5340cf11-9f9b-4b2b-a47e-477b875046bc": {
+        "children": "sequence",
+        "collapsed": false,
+        "description": "From opening the link to a fact and how sure science is of it.",
+        "height": 464,
+        "id": "5340cf11-9f9b-4b2b-a47e-477b875046bc",
+        "label": "Learn about a dinosaur",
+        "order": 1,
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "type": "process",
+        "width": 1260,
+        "x": 4330,
+        "y": 854
+      },
+      "540856c9-ceb9-45c0-8938-bad6eceb7409": {
+        "action": "the system shall show the size and the body features of a young one, not of an adult",
+        "collapsed": false,
+        "ears_type": "event-driven",
+        "height": 80,
+        "id": "540856c9-ceb9-45c0-8938-bad6eceb7409",
+        "label": "Young animals shown as young",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "The prototype shows the young Triceratops with the long forward horns of an adult and gives it a length of 8.5 m and a mass of 6 to 12 t, while its own text says young horns curved backwards.",
+        "trigger": "the learner selects a young animal",
+        "type": "requirement",
+        "width": 200,
+        "x": 13810,
+        "y": 120
+      },
+      "5583c910-d02e-41ee-8843-af3a826dc61e": {
+        "collapsed": false,
+        "given": "the Triceratops is shown with the Triceratops Prorsus model",
+        "height": 80,
+        "id": "5583c910-d02e-41ee-8843-af3a826dc61e",
+        "label": "Prorsus credited",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the panel names the author Nobilis the Palaeovespa 2, links to the model, and gives CC BY 4.0 and the changes",
+        "type": "scenario",
+        "when": "the learner opens the simulator or selects the Triceratops",
+        "width": 200,
+        "x": 15790,
+        "y": 120
+      },
+      "57f1820e-3e25-4349-84ad-41915f6b66f4": {
+        "collapsed": false,
+        "concern": "backend-stack, capacity, availability, observability, operational-readiness, incident-management, decomposition",
+        "concern_outcome": "not-needed",
+        "consequences": "The check stops asking about them. Uptime is whatever the static host gives, and nobody is told when a visitor's page fails. Decide them again if the simulator gets a server.",
+        "context": "Radical Check asks how the services of the system are built, scaled, watched and recovered. The build writes plain files, a static host serves them, and the simulation runs in the visitor's browser. The 3D Model Workshop is a set of scripts run by hand.",
+        "date": "2026-12-14",
+        "decision": "Leave out the backend stack, capacity, availability targets, observability, operational readiness, incident management and the split into deployables. There is one deployable and no server of our own.",
+        "height": 52,
+        "id": "57f1820e-3e25-4349-84ad-41915f6b66f4",
+        "label": "No server to run",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "status": "accepted",
+        "type": "adr",
+        "width": 180,
+        "x": 20790,
+        "y": 120
+      },
+      "5abaa2cc-1285-4af8-9f08-5defc03943d1": {
+        "collapsed": false,
+        "given": "a Triceratops",
+        "height": 80,
+        "id": "5abaa2cc-1285-4af8-9f08-5defc03943d1",
+        "label": "Triceratops faces T. rex",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the Triceratops stops and turns towards the T. rex",
+        "type": "scenario",
+        "when": "the T. rex is less than 24 m away",
+        "width": 200,
+        "x": 12490,
+        "y": 120
+      },
+      "5ae1e39d-7223-4288-accc-2db35cce32cd": {
+        "collapsed": false,
+        "given": "the simulator has loaded at 9:00",
+        "height": 80,
+        "id": "5ae1e39d-7223-4288-accc-2db35cce32cd",
+        "label": "Hour set to 22:00",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the clock shows 22:00",
+        "type": "scenario",
+        "when": "the learner moves the slider to 22",
+        "width": 200,
+        "x": 10510,
+        "y": 120
+      },
+      "5b0195ca-2208-43cc-bc46-c8e0b320e60d": {
+        "action": "the system shall show it swimming at the surface",
+        "collapsed": false,
+        "ears_type": "state-driven",
+        "height": 80,
+        "id": "5b0195ca-2208-43cc-bc46-c8e0b320e60d",
+        "label": "Swimming in deep water",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "precondition": "an animal that can swim is in water too deep for it to stand in",
+        "rationale": "Tyrannosaurus rex, Edmontosaurus and Acheroraptor swim. Swim tracks of other theropods are known (Ezquerra et al. 2007), none of a tyrannosaur; floating models let hadrosaurs keep their heads above water (Henderson 2014).",
+        "type": "requirement",
+        "width": 200,
+        "x": 18650,
+        "y": 120
+      },
+      "5ecd3aa3-324f-4c79-adf8-7d45f1b9235a": {
+        "collapsed": false,
+        "height": 220,
+        "id": "5ecd3aa3-324f-4c79-adf8-7d45f1b9235a",
+        "kind": "normal",
+        "label": "Walking",
+        "parentId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "type": "state",
+        "width": 320,
+        "x": 508,
+        "y": 194
+      },
+      "628a0c40-00ee-4350-a0eb-c89ec5e5895a": {
+        "action": "the system shall tell the learner to select an animal",
+        "collapsed": false,
+        "ears_type": "unwanted-behaviour",
+        "height": 80,
+        "id": "628a0c40-00ee-4350-a0eb-c89ec5e5895a",
+        "label": "Human without an animal",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "In the prototype the button lights up and nothing appears.",
+        "type": "requirement",
+        "unwanted_condition": "the learner switches on the human for scale with no animal selected",
+        "width": 200,
+        "x": 17110,
+        "y": 120
+      },
+      "64c96dff-a1b7-4cfe-8014-faf6d9e6aae4": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "64c96dff-a1b7-4cfe-8014-faf6d9e6aae4",
+        "label": "Go to the next question",
+        "order": 3,
+        "parentId": "a9adcfe8-d8f1-4ac7-9162-28f85b46a46b",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 510,
+        "y": 120
+      },
+      "64f43445-6937-4fbc-adbe-b58d8fba8cff": {
+        "collapsed": false,
+        "given": "the hour is one at which the sun is below the horizon",
+        "height": 80,
+        "id": "64f43445-6937-4fbc-adbe-b58d8fba8cff",
+        "label": "Moonlight at night",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the sun's light turns dim and blue",
+        "type": "scenario",
+        "when": "the scene is drawn",
+        "width": 200,
+        "x": 10730,
+        "y": 120
+      },
+      "679307c3-ca7d-47a6-b8f5-017f2cf8f824": {
+        "action": "the system shall tell the learner that the waterfall and the hill it falls from are an artistic addition",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "679307c3-ca7d-47a6-b8f5-017f2cf8f824",
+        "label": "Artistic additions marked",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "Such cliffs belonged to the uplands, not the plain. The prototype says so only in a comment of its code.",
+        "type": "requirement",
+        "width": 200,
+        "x": 13590,
+        "y": 120
+      },
+      "6987b76a-9c8c-4f7c-b747-b87233ddd692": {
+        "collapsed": false,
+        "height": 220,
+        "id": "6987b76a-9c8c-4f7c-b747-b87233ddd692",
+        "kind": "normal",
+        "label": "Fleeing",
+        "parentId": "773d03b6-632f-475b-99ea-e318310b8f50",
+        "type": "state",
+        "width": 320,
+        "x": 2806,
+        "y": 120
+      },
+      "6ea28652-73f2-4db6-b7c3-ffada4bc4c29": {
+        "collapsed": false,
+        "description": "Sets the requirements, chooses the models and prepares them in Blender.",
+        "height": 170,
+        "id": "6ea28652-73f2-4db6-b7c3-ffada4bc4c29",
+        "label": "Project Owner",
+        "type": "person",
+        "width": 150,
+        "x": 1990,
+        "y": -898
+      },
+      "7495ac18-f3a6-418a-bf22-15c3f951b562": {
+        "children": "sequence",
+        "collapsed": false,
+        "condition": "for each body part of interest",
+        "description": "Clicks the part on the animal or its button, and reads the fact with its confidence level.",
+        "height": 80,
+        "id": "7495ac18-f3a6-418a-bf22-15c3f951b562",
+        "label": "Read a body part fact",
+        "order": 4,
+        "parentId": "5340cf11-9f9b-4b2b-a47e-477b875046bc",
+        "repeat": "0..n",
+        "type": "step",
+        "width": 220,
+        "x": 810,
+        "y": 204
+      },
+      "755dd5d3-8419-4490-bb5d-a6e2c84d1761": {
+        "collapsed": false,
+        "description": "Interaction: choosing an animal, clicking body parts, watching behaviour, the time of day, a quiz.\n\nA click on an animal, and then on a body part, shows a description with its confidence level. Species panel: name, Latin name, length and height compared with a human, mass, period, diet, current state of behaviour. A Myth and science section. \"How might it have sounded?\": hypothetical sounds with a closed mouth, with a note that this is a hypothesis. Quiz: random questions with the answer explained. Language of the interface: Polish.",
+        "height": 80,
+        "id": "755dd5d3-8419-4490-bb5d-a6e2c84d1761",
+        "kind": "brief",
+        "label": "Interaction and learning",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "source": "spec/needs/01-cel-i-zalozenia.md, 05-interakcja-i-edukacja.md",
+        "type": "need",
+        "width": 200,
+        "x": 6830,
+        "y": 120
+      },
+      "75b54ca1-8eb4-49fb-8eb3-9cf1f30ce042": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "75b54ca1-8eb4-49fb-8eb3-9cf1f30ce042",
+        "label": "Download the model",
+        "order": 2,
+        "parentId": "2f1ba021-6a82-461b-a095-ebafcda0125c",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 270,
+        "y": 120
+      },
+      "760bc0e9-db2f-4854-a6f8-9bd6cdda712f": {
+        "children": "sequence",
+        "collapsed": false,
+        "description": "Six questions with the explanation of each answer, then the score.",
+        "height": 464,
+        "id": "760bc0e9-db2f-4854-a6f8-9bd6cdda712f",
+        "label": "Take the quiz",
+        "order": 2,
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "type": "process",
+        "width": 1300,
+        "x": 4610,
+        "y": 370
+      },
+      "773d03b6-632f-475b-99ea-e318310b8f50": {
+        "collapsed": false,
+        "description": "What an animal does. An undisturbed animal picks its next activity when its timer ends; a T. rex coming near makes the others flee or face it. Nothing dies or is attacked: a hunting T. rex only approaches and watches.",
+        "height": 874,
+        "id": "773d03b6-632f-475b-99ea-e318310b8f50",
+        "label": "Animal lifecycle",
+        "parentId": "b5aadb4e-1e6a-43db-9a3b-dd2ebbd978b3",
+        "type": "state-machine",
+        "width": 3876,
+        "x": 790,
+        "y": 120
+      },
+      "7a1e32ed-29e9-47c6-8882-b1a2bdb82cc5": {
+        "action": "the system shall show mountains on the horizon, a solid hill with a waterfall and the sun in the sky",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "7a1e32ed-29e9-47c6-8882-b1a2bdb82cc5",
+        "label": "Mountains, waterfall and sun",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "type": "requirement",
+        "width": 200,
+        "x": 15130,
+        "y": 120
+      },
+      "7b73a550-143e-4fb9-8a3d-500212c0be0c": {
+        "collapsed": false,
+        "description": "Goes from place to place nearby and looks for small prey.",
+        "height": 220,
+        "id": "7b73a550-143e-4fb9-8a3d-500212c0be0c",
+        "kind": "normal",
+        "label": "Foraging",
+        "parentId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "type": "state",
+        "width": 320,
+        "x": 1664,
+        "y": 120
+      },
+      "7db70ddf-b71f-497c-a8e4-b309eb68e802": {
+        "action": "the system shall light the sky and the scene for that hour, through dawn, day, dusk and night",
+        "collapsed": false,
+        "ears_type": "event-driven",
+        "height": 80,
+        "id": "7db70ddf-b71f-497c-a8e4-b309eb68e802",
+        "label": "Time of day",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "trigger": "the learner sets the hour or lets time flow",
+        "type": "requirement",
+        "width": 200,
+        "x": 10290,
+        "y": 120
+      },
+      "8196a105-d7f6-43b6-848e-1516fe02cb18": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "8196a105-d7f6-43b6-848e-1516fe02cb18",
+        "label": "Draw 6 of the 8 questions",
+        "order": 2,
+        "parentId": "760bc0e9-db2f-4854-a6f8-9bd6cdda712f",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 270,
+        "y": 204
+      },
+      "887c5cbc-eea1-41a2-96bf-645c6ecb6d36": {
+        "collapsed": false,
+        "given": "the Triceratops model cannot be loaded",
+        "height": 80,
+        "id": "887c5cbc-eea1-41a2-96bf-645c6ecb6d36",
+        "label": "Triceratops model blocked",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the scene loads and a notice says that a simplified body stands in for the model",
+        "type": "scenario",
+        "when": "the learner opens the simulator",
+        "width": 200,
+        "x": 17770,
+        "y": 120
+      },
+      "89cedf49-be2f-4ba3-aada-6d4e5e6d37cc": {
+        "action": "the system shall mark every scientific fact it shows as documented, probable or a hypothesis",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "89cedf49-be2f-4ba3-aada-6d4e5e6d37cc",
+        "label": "Confidence on every fact",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "In the prototype only body part facts carry a badge. The myth and science notes, the behaviour explanations and the sizes carry none, though the guide says every fact does. The colours of the frill, a hypothesis, stand under the badge documented.",
+        "type": "requirement",
+        "width": 200,
+        "x": 13370,
+        "y": 120
+      },
+      "8a029ad9-2c21-4558-89c8-cfbaba376dbd": {
+        "collapsed": false,
+        "description": "Every frame: advances the hour when time flows, updates the animals, moves the camera after the selected one, refreshes light, water and labels, and renders.",
+        "height": 120,
+        "id": "8a029ad9-2c21-4558-89c8-cfbaba376dbd",
+        "label": "Simulation Loop",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "Three.js, requestAnimationFrame",
+        "type": "component",
+        "width": 200,
+        "x": 3100,
+        "y": 120
+      },
+      "8bcae45e-a55d-4c23-b906-5716218d59a2": {
+        "collapsed": false,
+        "height": 220,
+        "id": "8bcae45e-a55d-4c23-b906-5716218d59a2",
+        "kind": "normal",
+        "label": "Alert",
+        "parentId": "773d03b6-632f-475b-99ea-e318310b8f50",
+        "type": "state",
+        "width": 320,
+        "x": 3146,
+        "y": 120
+      },
+      "8d5119c1-7284-4ec1-9b1a-1315a77ec98f": {
+        "children": "choice",
+        "collapsed": false,
+        "height": 230,
+        "id": "8d5119c1-7284-4ec1-9b1a-1315a77ec98f",
+        "label": "Select an animal",
+        "order": 2,
+        "parentId": "5340cf11-9f9b-4b2b-a47e-477b875046bc",
+        "repeat": "1",
+        "type": "step",
+        "width": 520,
+        "x": 270,
+        "y": 204
+      },
+      "8f71db5d-c3be-40a1-8c43-8eedff7fdf91": {
+        "collapsed": false,
+        "description": "The species panel with a chosen body part: its name, the badge with the confidence level, and the description.",
+        "height": 190,
+        "id": "8f71db5d-c3be-40a1-8c43-8eedff7fdf91",
+        "label": "Body part fact",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "screen": "/",
+        "type": "mockup",
+        "width": 220,
+        "x": 3850,
+        "y": 648
+      },
+      "9155cc06-f221-41b0-a177-5594d6942122": {
+        "collapsed": false,
+        "description": "One of the four species: names, length, hip height, mass, diet, period, a myth and what science says. Kept as a constant in the code.",
+        "height": 56,
+        "id": "9155cc06-f221-41b0-a177-5594d6942122",
+        "kind": "aggregate-root",
+        "label": "Species",
+        "parentId": "b5aadb4e-1e6a-43db-9a3b-dd2ebbd978b3",
+        "type": "entity",
+        "width": 170,
+        "x": 30,
+        "y": 120
+      },
+      "934587d3-d2cf-4b20-90d2-5b2d1eb3610f": {
+        "children": "sequence",
+        "collapsed": false,
+        "description": "Choosing the same species again goes to its next animal.",
+        "height": 80,
+        "id": "934587d3-d2cf-4b20-90d2-5b2d1eb3610f",
+        "label": "Choose it in the species bar",
+        "order": 1,
+        "parentId": "8d5119c1-7284-4ec1-9b1a-1315a77ec98f",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 30,
+        "y": 120
+      },
+      "9347edb1-86d2-4a3c-9ea0-c8d1c07ae0ca": {
+        "collapsed": false,
+        "description": "First screen: the scene with labelled animals, the guide panel (how to use it, where we are, inhabitants, model sources), the species bar and the scene controls.",
+        "height": 190,
+        "id": "9347edb1-86d2-4a3c-9ea0-c8d1c07ae0ca",
+        "label": "Guide",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "screen": "/",
+        "type": "mockup",
+        "width": 220,
+        "x": 3370,
+        "y": 618
+      },
+      "93b57db8-b47e-489d-b745-68d19bd9e7c9": {
+        "collapsed": false,
+        "height": 52,
+        "id": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
+        "label": "Timer ends",
+        "parentId": "773d03b6-632f-475b-99ea-e318310b8f50",
+        "source": "external",
+        "type": "event",
+        "width": 170,
+        "x": 3486,
+        "y": 120
+      },
+      "94403643-710e-4029-898f-4cc5f9cb332a": {
+        "collapsed": false,
+        "description": "Scientific fidelity: looks, behaviour and environment in line with current research. Every fact has its confidence level marked (documented / probable / hypothesis). Artistic elements must be clearly marked.",
+        "height": 80,
+        "id": "94403643-710e-4029-898f-4cc5f9cb332a",
+        "kind": "brief",
+        "label": "Scientific fidelity",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "source": "spec/needs/01-cel-i-zalozenia.md",
+        "type": "need",
+        "width": 200,
+        "x": 6610,
+        "y": 120
+      },
+      "96f133c9-ac86-454d-8974-0d18813a13d6": {
+        "collapsed": false,
+        "description": "The whole application, exported as static files with no backend: 3D scene, animals, interface and quiz. The scene runs outside React, which shows the interface and gets events from it. It keeps no data between visits.",
+        "height": 260,
+        "id": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "label": "Simulator",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "technology": "Next.js 16 static export, React 19, TypeScript, Three.js r170 (WebGL)",
+        "type": "webapp",
+        "width": 3540,
+        "x": 30,
+        "y": 828
+      },
+      "9878459c-f666-4162-a462-6fa68b7498fe": {
+        "collapsed": false,
+        "given": "triceratops.json holds a GLB in base64",
+        "height": 80,
+        "id": "9878459c-f666-4162-a462-6fa68b7498fe",
+        "label": "Model from JSON",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the model is decoded from that file and no .glb file is requested",
+        "type": "scenario",
+        "when": "the simulator loads",
+        "width": 200,
+        "x": 16450,
+        "y": 120
+      },
+      "9ba957e9-9810-46ea-a248-2eedfe663f9c": {
+        "collapsed": false,
+        "given": "a quiz question is shown",
+        "height": 80,
+        "id": "9ba957e9-9810-46ea-a248-2eedfe663f9c",
+        "label": "Answer explained",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the right answer is marked and the reason is shown, and the score does not change",
+        "type": "scenario",
+        "when": "the learner chooses a wrong answer",
+        "width": 200,
+        "x": 10070,
+        "y": 120
+      },
+      "a1d817e8-2c48-4c1f-ac97-5756fe1cec14": {
+        "children": "sequence",
+        "collapsed": false,
+        "condition": "if the learner asks for the sound",
+        "height": 80,
+        "id": "a1d817e8-2c48-4c1f-ac97-5756fe1cec14",
+        "label": "Hear how it may have sounded",
+        "order": 5,
+        "parentId": "5340cf11-9f9b-4b2b-a47e-477b875046bc",
+        "repeat": "0..1",
+        "type": "step",
+        "width": 220,
+        "x": 1010,
+        "y": 204
+      },
+      "a3c7420d-cea0-4301-820a-7adaf04d646f": {
+        "collapsed": false,
+        "description": "Decides what each animal does next. Every action is defined once, and each species has its own list of them with how often it does them; the hour, the distance to the T. rex and the herd leader decide too. How the animal moves (stand, walk, run, wade, swim) follows from the depth of the water and what its species can do.",
+        "height": 120,
+        "id": "a3c7420d-cea0-4301-820a-7adaf04d646f",
+        "label": "Animal Behaviour",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "TypeScript",
+        "type": "component",
+        "width": 200,
+        "x": 1780,
+        "y": 120
+      },
+      "a6bf8a58-c683-4893-bee7-5ebe4b85ceab": {
+        "action": "the system shall let most animals lie down and rest",
+        "collapsed": false,
+        "ears_type": "state-driven",
+        "height": 80,
+        "id": "a6bf8a58-c683-4893-bee7-5ebe4b85ceab",
+        "label": "Rest at night",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "precondition": "it is night, before 5:30 or after 20:30",
+        "rationale": "The hours 5:30 and 20:30 are the prototype's own choice, not the person's.",
+        "type": "requirement",
+        "width": 200,
+        "x": 12710,
+        "y": 120
+      },
+      "a908c0f7-18e8-4689-bec4-ee7e6d56404b": {
+        "action": "the system shall keep animals from passing through one another and through tree trunks",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "a908c0f7-18e8-4689-bec4-ee7e6d56404b",
+        "label": "Animals kept apart",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "The person named animals passing through one another; tree trunks are our reading of \"kolizje\". Measured before the change: in 15 simulated minutes some pair overlapped 76% of the time.",
+        "type": "requirement",
+        "width": 200,
+        "x": 18430,
+        "y": 120
+      },
+      "a9adcfe8-d8f1-4ac7-9162-28f85b46a46b": {
+        "children": "sequence",
+        "collapsed": false,
+        "condition": "for each of the 6 questions, unless the learner closes the quiz",
+        "height": 230,
+        "id": "a9adcfe8-d8f1-4ac7-9162-28f85b46a46b",
+        "label": "Answer a question",
+        "order": 3,
+        "parentId": "760bc0e9-db2f-4854-a6f8-9bd6cdda712f",
+        "repeat": "1..n",
+        "type": "step",
+        "width": 760,
+        "x": 510,
+        "y": 204
+      },
+      "ad13ae30-31f8-46d7-b30e-781a3ad9997b": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "ad13ae30-31f8-46d7-b30e-781a3ad9997b",
+        "label": "Start the quiz",
+        "order": 1,
+        "parentId": "760bc0e9-db2f-4854-a6f8-9bd6cdda712f",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 30,
+        "y": 204
+      },
+      "ad13d0df-e7f3-4500-93fd-7417ad9095ec": {
+        "collapsed": false,
+        "given": "the T. rex is selected",
+        "height": 80,
+        "id": "ad13d0df-e7f3-4500-93fd-7417ad9095ec",
+        "label": "Human beside T. rex",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "a human figure stands beside the T. rex and follows it",
+        "type": "scenario",
+        "when": "the learner switches on the human for scale",
+        "width": 200,
+        "x": 11170,
+        "y": 120
+      },
+      "ad922df8-36fc-40f9-a46e-66d86f36b41c": {
+        "collapsed": false,
+        "description": "Asks 6 questions drawn at random from 8, explains each answer and shows the score.",
+        "height": 120,
+        "id": "ad922df8-36fc-40f9-a46e-66d86f36b41c",
+        "label": "Quiz",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "React",
+        "type": "component",
+        "width": 200,
+        "x": 2880,
+        "y": 120
+      },
+      "af54d418-09fc-4baf-a4f6-d21528c6357f": {
+        "collapsed": false,
+        "given": "a Triceratops on the bank of the deep river",
+        "height": 80,
+        "id": "af54d418-09fc-4baf-a4f6-d21528c6357f",
+        "label": "Triceratops stops at deep water",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "it never stands in water deeper than 1.2 m",
+        "type": "scenario",
+        "when": "it wants to go straight on",
+        "width": 200,
+        "x": 20170,
+        "y": 120
+      },
+      "b0f214be-91c4-4af9-934a-b067fd7c2b40": {
+        "collapsed": false,
+        "height": 220,
+        "id": "b0f214be-91c4-4af9-934a-b067fd7c2b40",
+        "kind": "normal",
+        "label": "Watching prey",
+        "parentId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "type": "state",
+        "width": 320,
+        "x": 1268,
+        "y": 194
+      },
+      "b3eef90d-6394-4e49-9b8a-ce3f6df0515e": {
+        "action": "the system shall keep each supporting foot still on the ground at the height of the terrain",
+        "collapsed": false,
+        "ears_type": "state-driven",
+        "height": 80,
+        "id": "b3eef90d-6394-4e49-9b8a-ce3f6df0515e",
+        "label": "Planted feet",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "precondition": "an animal with a realistic model walks",
+        "type": "requirement",
+        "width": 200,
+        "x": 14690,
+        "y": 120
+      },
+      "b5aadb4e-1e6a-43db-9a3b-dd2ebbd978b3": {
+        "collapsed": false,
+        "description": "The animals of Hell Creek, how they behave, and what science knows about them.",
+        "height": 1024,
+        "id": "b5aadb4e-1e6a-43db-9a3b-dd2ebbd978b3",
+        "kind": "core",
+        "label": "Dinosaur Ecosystem",
+        "type": "domain",
+        "width": 4696,
+        "x": 3460,
+        "y": 660
+      },
+      "b64d01e0-09b9-40fd-b886-a01627b0c223": {
+        "collapsed": false,
+        "description": "Serves the Barlow Condensed and Inter fonts of the interface.",
+        "external": true,
+        "height": 260,
+        "id": "b64d01e0-09b9-40fd-b886-a01627b0c223",
+        "label": "Google Fonts",
+        "type": "system",
+        "width": 360,
+        "x": 880,
+        "y": -908
+      },
+      "b7dd8d09-8461-459d-8425-ffe89daea167": {
+        "action": "the system shall tell the learner what failed instead of loading without end or silently showing a substitute",
+        "collapsed": false,
+        "ears_type": "unwanted-behaviour",
+        "height": 80,
+        "id": "b7dd8d09-8461-459d-8425-ffe89daea167",
+        "label": "Failed loading reported",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "With its rendering library blocked the prototype stayed on its loading screen for good. With the model blocked it showed the body built in code and said nothing.",
+        "type": "requirement",
+        "unwanted_condition": "the rendering library or a model cannot be loaded",
+        "width": 200,
+        "x": 16670,
+        "y": 120
+      },
+      "b9dd3f98-527a-4150-bf54-6da36566d779": {
+        "collapsed": false,
+        "given": "the simulator is opened",
+        "height": 80,
+        "id": "b9dd3f98-527a-4150-bf54-6da36566d779",
+        "label": "Animals of the scene",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "it holds 1 T. rex, 2 Triceratops of which 1 is young, 4 Edmontosaurus of which 1 is young, and 2 Acheroraptor",
+        "type": "scenario",
+        "when": "the scene has loaded",
+        "width": 200,
+        "x": 11830,
+        "y": 120
+      },
+      "b9e4c395-eb2e-45f9-be3c-315ad09cecd0": {
+        "collapsed": false,
+        "concern": "delivery-metrics, code-review-branching, secure-development, technology-lifecycle, release-versioning, eu-dora",
+        "concern_outcome": "not-needed",
+        "consequences": "The check stops asking about them. Decide code review, branching and releases again when a second person starts changing the code.",
+        "context": "Radical Check asks about the processes of teams and regulated organisations. The repository has one author, and the product is an educational static site, not a financial service. Visitors always get the one version that is published.",
+        "date": "2026-12-14",
+        "decision": "Leave out delivery metrics, code review and branching rules, a secure development programme, a technology lifecycle, release numbering and the EU Digital Operational Resilience Act.",
+        "height": 52,
+        "id": "b9e4c395-eb2e-45f9-be3c-315ad09cecd0",
+        "label": "No organisation processes",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "status": "accepted",
+        "type": "adr",
+        "width": 180,
+        "x": 20990,
+        "y": 120
+      },
+      "bc4f96ac-9c18-4952-95d7-1b65e2dc18ed": {
+        "collapsed": false,
+        "height": 220,
+        "id": "bc4f96ac-9c18-4952-95d7-1b65e2dc18ed",
+        "kind": "normal",
+        "label": "Hunting",
+        "parentId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "type": "state",
+        "width": 320,
+        "x": 888,
+        "y": 474
+      },
+      "bc579571-aafa-4f17-8754-2e72efcce73f": {
+        "action": "the system shall show its interface in Polish",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "bc579571-aafa-4f17-8754-2e72efcce73f",
+        "label": "Polish interface",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "type": "requirement",
+        "width": 200,
+        "x": 11390,
+        "y": 120
+      },
+      "bcc48d05-d361-484e-8ab1-cfa10746a9ca": {
+        "collapsed": false,
+        "description": "A dinosaur simulator that runs in the browser and is meant for education. It is to show dinosaurs very faithfully, in line with current scientific knowledge, and let people interact with them.\n\nBrowser, no installation: it opens from a link.\n\nQ: Decisions from the documents (written down as ADRs with the status \"accepted\"). Which ones to accept?\nA: P15 Artistic waterfall, a change of p10 + p11 - it is to be a static next.js/react and three.js application ..... everything in json base64",
+        "height": 80,
+        "id": "bcc48d05-d361-484e-8ab1-cfa10746a9ca",
+        "kind": "brief",
+        "label": "Educational simulator in browser",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "source": "spec/needs/01-cel-i-zalozenia.md",
+        "type": "need",
+        "width": 200,
+        "x": 6390,
+        "y": 120
+      },
+      "bd124749-43ba-4749-a48c-f28e0350a4b8": {
+        "action": "the system shall ask 6 questions drawn at random, explain the right answer after each one and show the score at the end",
+        "collapsed": false,
+        "ears_type": "event-driven",
+        "height": 80,
+        "id": "bd124749-43ba-4749-a48c-f28e0350a4b8",
+        "label": "Quiz",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "The number of questions, 6, is the prototype's own choice, not the person's: it draws them from a set of 8.",
+        "trigger": "the learner starts the quiz",
+        "type": "requirement",
+        "width": 200,
+        "x": 9630,
+        "y": 120
+      },
+      "bf2381b9-09c7-4abd-bb46-98690d373f0d": {
+        "action": "the system shall keep the note on the panel",
+        "collapsed": false,
+        "ears_type": "unwanted-behaviour",
+        "height": 80,
+        "id": "bf2381b9-09c7-4abd-bb46-98690d373f0d",
+        "label": "Sound note stays",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "The prototype redrew the whole panel and the note, which says the sound is a hypothesis, disappeared.",
+        "type": "requirement",
+        "unwanted_condition": "the selected animal changes its behaviour while the note about its sound is shown",
+        "width": 200,
+        "x": 16890,
+        "y": 120
+      },
+      "bfb166bc-0489-4330-8489-cfbfd71b7de3": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "bfb166bc-0489-4330-8489-cfbfd71b7de3",
+        "label": "Shrink the textures to 2048 px",
+        "order": 3,
+        "parentId": "2f1ba021-6a82-461b-a095-ebafcda0125c",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 510,
+        "y": 120
+      },
+      "c08a8052-b30d-4bb5-bc57-5510a5077bb5": {
+        "action": "the system shall show a human standing beside that animal",
+        "collapsed": false,
+        "ears_type": "event-driven",
+        "height": 80,
+        "id": "c08a8052-b30d-4bb5-bc57-5510a5077bb5",
+        "label": "Human for scale",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "trigger": "the learner switches on the human for scale with an animal selected",
+        "type": "requirement",
+        "width": 200,
+        "x": 10950,
+        "y": 120
+      },
+      "c1927923-63e8-4edc-8895-00a7410dd9d3": {
+        "collapsed": false,
+        "given": "the 9 animals of the scene",
+        "height": 80,
+        "id": "c1927923-63e8-4edc-8895-00a7410dd9d3",
+        "label": "Only its own actions",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "Acheroraptor forages and never grazes, the T. rex never grazes, and Triceratops never sets out across the river",
+        "type": "scenario",
+        "when": "they live for an hour, by day and night",
+        "width": 200,
+        "x": 19730,
+        "y": 120
+      },
+      "c208cdcd-b821-4fc3-853f-1b77bebc8d7b": {
+        "collapsed": false,
+        "description": "A question of the quiz over the scene: its number, four answers in random order, and Close.",
+        "height": 190,
+        "id": "c208cdcd-b821-4fc3-853f-1b77bebc8d7b",
+        "label": "Quiz question",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "screen": "/",
+        "type": "mockup",
+        "width": 220,
+        "x": 4090,
+        "y": 648
+      },
+      "c787d467-0999-4c36-9d2f-f4ae7ad7132e": {
+        "collapsed": false,
+        "height": 220,
+        "id": "c787d467-0999-4c36-9d2f-f4ae7ad7132e",
+        "kind": "normal",
+        "label": "Grazing",
+        "parentId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "type": "state",
+        "width": 320,
+        "x": 128,
+        "y": 474
+      },
+      "c9ebe984-5088-4283-a529-b56cac796ab5": {
+        "collapsed": false,
+        "description": "Finds each animal a way around trunks, other animals and water it cannot cross, and refuses any step that would enter them. Bodies are rows of circles from tail to snout. An animal that cannot get past shuffles to where there is room, asks the others to move, or does something else.",
+        "height": 120,
+        "id": "c9ebe984-5088-4283-a529-b56cac796ab5",
+        "label": "Routes and Collisions",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "TypeScript, A* on a 2 m grid",
+        "type": "component",
+        "width": 200,
+        "x": 3320,
+        "y": 120
+      },
+      "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051": {
+        "collapsed": false,
+        "description": "Someone who opens the simulator in a browser to watch dinosaurs and learn about them. The documents name no narrower audience (age, school or museum).",
+        "height": 170,
+        "id": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051",
+        "label": "Learner",
+        "type": "person",
+        "width": 150,
+        "x": 1760,
+        "y": -898
+      },
+      "d245d226-f70e-4f8f-9eb2-ec295ca71afa": {
+        "collapsed": false,
+        "given": "the static export of the Next.js application is served by a plain file server",
+        "height": 80,
+        "id": "d245d226-f70e-4f8f-9eb2-ec295ca71afa",
+        "label": "Static export opened",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the simulator draws the scene with Three.js, and every script it runs comes from that same server",
+        "type": "scenario",
+        "when": "the learner opens its link",
+        "width": 200,
+        "x": 17330,
+        "y": 120
+      },
+      "d2d74072-6fe4-4326-999e-094fed69434f": {
+        "collapsed": false,
+        "given": "the 9 animals of the scene",
+        "height": 80,
+        "id": "d2d74072-6fe4-4326-999e-094fed69434f",
+        "label": "An hour without overlaps",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "no two bodies are ever in each other",
+        "type": "scenario",
+        "when": "they live for an hour, by day and night",
+        "width": 200,
+        "x": 19510,
+        "y": 120
+      },
+      "d44b3952-e95b-49ad-a211-7c4bb9dc34cf": {
+        "children": "sequence",
+        "collapsed": false,
+        "height": 80,
+        "id": "d44b3952-e95b-49ad-a211-7c4bb9dc34cf",
+        "label": "Credit the author",
+        "order": 6,
+        "parentId": "2f1ba021-6a82-461b-a095-ebafcda0125c",
+        "repeat": "1",
+        "type": "step",
+        "width": 220,
+        "x": 1230,
+        "y": 120
+      },
+      "d545417c-9382-423e-9397-c07c84aa978a": {
+        "alternatives": "No waterfall, as on the real plain.",
+        "collapsed": false,
+        "consequences": "The scene departs from science there, and the user should be told so. The note in the panel was proposed and waits for a decision.",
+        "context": "Mountains and a waterfall were asked for, but Hell Creek was a flat coastal plain; the rising Rocky Mountains lay far to the west.",
+        "date": "2026-12-14",
+        "decision": "Keep the ranges on the horizon, highest in the west, and add the hill with the waterfall as an artistic addition.",
+        "height": 52,
+        "id": "d545417c-9382-423e-9397-c07c84aa978a",
+        "label": "Waterfall as artistic addition",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "status": "accepted",
+        "type": "adr",
+        "width": 180,
+        "x": 7890,
+        "y": 120
+      },
+      "d6f210bf-3206-42aa-a3f6-e09762f36a1a": {
+        "collapsed": false,
+        "concern": "authentication, authorization, audit-trail, encryption, rate-limiting, secrets, security-detection, threat-modelling",
+        "concern_outcome": "not-needed",
+        "consequences": "The check stops asking about them. Serving the site over HTTPS is up to the host. Decide them again before adding accounts, saved quiz results, forms or any key.",
+        "context": "Radical Check asks who is calling, what they may do, and how data, credentials and requests are protected. The site has no login, form, cookie or browser storage, sends nothing the user enters, and uses no credentials. It only serves public files.",
+        "date": "2026-12-14",
+        "decision": "Leave out authentication, authorization, the audit trail, encryption of stored data, rate limiting, secrets, security event detection and threat modelling. There is no account, user data or secret to protect.",
+        "height": 52,
+        "id": "d6f210bf-3206-42aa-a3f6-e09762f36a1a",
+        "label": "No accounts or user data",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "status": "accepted",
+        "type": "adr",
+        "width": 180,
+        "x": 20590,
+        "y": 120
+      },
+      "d752bc7e-c5ca-4da3-8b06-d47be4448c2a": {
+        "action": "the system shall let each animal do only the actions defined for its species",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "d752bc7e-c5ca-4da3-8b06-d47be4448c2a",
+        "label": "Actions of each species",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "One shared list of actions made Acheroraptor, a predator, graze on low plants.",
+        "type": "requirement",
+        "width": 200,
+        "x": 19090,
+        "y": 120
+      },
+      "d7cd4185-63b8-44b6-854b-753bb0da65f4": {
+        "collapsed": false,
+        "description": "Turns a click on the scene into the animal and the body part under it.",
+        "height": 120,
+        "id": "d7cd4185-63b8-44b6-854b-753bb0da65f4",
+        "label": "Picking",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "Three.js Raycaster",
+        "type": "component",
+        "width": 200,
+        "x": 2440,
+        "y": 120
+      },
+      "d878df98-392a-40c8-9a82-2f7f4370aa40": {
+        "collapsed": false,
+        "given": "the note about the T. rex's sound is shown",
+        "height": 80,
+        "id": "d878df98-392a-40c8-9a82-2f7f4370aa40",
+        "label": "Note after behaviour change",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the panel shows the new behaviour and still shows the note",
+        "type": "scenario",
+        "when": "the T. rex changes its behaviour",
+        "width": 200,
+        "x": 17990,
+        "y": 120
+      },
+      "dc1fabe1-7f92-4ed0-98d9-755eb1c62029": {
+        "collapsed": false,
+        "given": "the T. rex is selected",
+        "height": 80,
+        "id": "dc1fabe1-7f92-4ed0-98d9-755eb1c62029",
+        "label": "T. rex sound",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the note says Hipoteza: niskie dudnienie z zamkniętym pyskiem",
+        "type": "scenario",
+        "when": "the learner chooses Jak mógł brzmieć?",
+        "width": 200,
+        "x": 9190,
+        "y": 120
+      },
+      "df0dd5be-5469-4626-bab3-5b5f001c0f7e": {
+        "action": "the system shall light the scene by day so that detail in the shadows stays visible",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "df0dd5be-5469-4626-bab3-5b5f001c0f7e",
+        "label": "Visible detail in shadows",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "The first light was too harsh. No measure of visible is set yet.",
+        "type": "requirement",
+        "width": 200,
+        "x": 15350,
+        "y": 120
+      },
+      "e11ba851-f049-484b-9157-9e497a4e3156": {
+        "collapsed": false,
+        "height": 52,
+        "id": "e11ba851-f049-484b-9157-9e497a4e3156",
+        "label": "T. rex comes near",
+        "parentId": "773d03b6-632f-475b-99ea-e318310b8f50",
+        "source": "external",
+        "type": "event",
+        "width": 170,
+        "x": 3676,
+        "y": 120
+      },
+      "e22c645e-2133-4401-b7c7-10c11d9d6616": {
+        "collapsed": false,
+        "description": "Scatters conifers, broadleaf trees, Sabalites palms, shrubs, up to 11 thousand fern clumps, horsetails, stones and logs over the terrain, with no grass, and sways the plants in the wind.",
+        "height": 120,
+        "id": "e22c645e-2133-4401-b7c7-10c11d9d6616",
+        "label": "Vegetation",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "Three.js instancing, vertex shader wind",
+        "type": "component",
+        "width": 200,
+        "x": 680,
+        "y": 120
+      },
+      "e295d246-a50f-4611-8996-01296d18e8b0": {
+        "collapsed": false,
+        "description": "Moves the bodies: for the GLB Triceratops a lateral sequence walk with planted feet fitted to the terrain by two-bone IK; for the bodies built in code a simpler sine driven walk, and paddling legs with the head held up while they swim. Also breathing, tail, neck, jaw, blinking and lying down.",
+        "height": 120,
+        "id": "e295d246-a50f-4611-8996-01296d18e8b0",
+        "label": "Gait and Posture",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "JavaScript, two-bone inverse kinematics",
+        "type": "component",
+        "width": 200,
+        "x": 1560,
+        "y": 120
+      },
+      "e2f2c59d-b26b-4b5c-9da8-bfe82f690a43": {
+        "action": "the system shall show the author, a link, the licence and the changes made for every model made by others",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "e2f2c59d-b26b-4b5c-9da8-bfe82f690a43",
+        "label": "Model credits",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "type": "requirement",
+        "width": 200,
+        "x": 15570,
+        "y": 120
+      },
+      "e44d62e6-0e7a-4628-a28c-d34edaa40d60": {
+        "action": "the system shall show Tyrannosaurus rex, Triceratops horridus with young in a herd, Edmontosaurus annectens and Acheroraptor temertyorum on a floodplain with a river",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "e44d62e6-0e7a-4628-a28c-d34edaa40d60",
+        "label": "Four species with young",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "type": "requirement",
+        "width": 200,
+        "x": 11610,
+        "y": 120
+      },
+      "e5753c28-6109-48ce-812c-0447ff628001": {
+        "collapsed": false,
+        "description": "Builds each animal's body: a rigged GLB model for Triceratops, and bodies lofted in code around a spine for T. rex, Edmontosaurus and Acheroraptor. Says which body part a point of the body belongs to.",
+        "height": 120,
+        "id": "e5753c28-6109-48ce-812c-0447ff628001",
+        "label": "Animal Bodies",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "Three.js, SkeletonUtils",
+        "type": "component",
+        "width": 200,
+        "x": 1340,
+        "y": 120
+      },
+      "ea4bcc19-5d29-430d-9997-fb6450abbeb0": {
+        "collapsed": false,
+        "given": "the T. rex is selected",
+        "height": 80,
+        "id": "ea4bcc19-5d29-430d-9997-fb6450abbeb0",
+        "label": "T. rex lips",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the panel shows the fact about the lips marked Prawdopodobne (wnioskowanie)",
+        "type": "scenario",
+        "when": "the learner chooses Wargi",
+        "width": 200,
+        "x": 8750,
+        "y": 120
+      },
+      "ebcbe80a-8edb-4652-b180-0fbf15b65a96": {
+        "collapsed": false,
+        "description": "Walks to the edge of the water, then drinks there for 8 s.",
+        "height": 220,
+        "id": "ebcbe80a-8edb-4652-b180-0fbf15b65a96",
+        "kind": "normal",
+        "label": "Drinking",
+        "parentId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "type": "state",
+        "width": 320,
+        "x": 508,
+        "y": 474
+      },
+      "ec5b726c-1739-48dd-9b61-f90e204513f9": {
+        "collapsed": false,
+        "description": "Downloads and unpacks the Triceratops model, showing its progress, and places the 9 animals: 1 T. rex, 2 Triceratops, 4 Edmontosaurus, 2 Acheroraptor. Without the model the Triceratops falls back to the body built in code, and a notice says so.",
+        "height": 120,
+        "id": "ec5b726c-1739-48dd-9b61-f90e204513f9",
+        "label": "Population Loader",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "Fetch API, GLTFLoader",
+        "type": "component",
+        "width": 200,
+        "x": 2000,
+        "y": 120
+      },
+      "ed3ea52d-4243-4b00-9586-2cb4acdbd0b5": {
+        "collapsed": false,
+        "description": "The educational content: per species its names, size, mass, diet, period, myth and science note and body part facts with a confidence level (documented, probable, hypothesis), the explanations of behaviours, and the 8 quiz questions.",
+        "height": 120,
+        "id": "ed3ea52d-4243-4b00-9586-2cb4acdbd0b5",
+        "label": "Species Knowledge",
+        "parentId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "TypeScript constants",
+        "type": "component",
+        "width": 200,
+        "x": 20,
+        "y": 120
+      },
+      "ed6e6eea-61cc-44fd-9c48-0565db1b0289": {
+        "collapsed": false,
+        "height": 36,
+        "id": "ed6e6eea-61cc-44fd-9c48-0565db1b0289",
+        "kind": "initial",
+        "label": "Start",
+        "parentId": "773d03b6-632f-475b-99ea-e318310b8f50",
+        "type": "pseudostate",
+        "width": 36,
+        "x": 30,
+        "y": 120
+      },
+      "f040008f-199c-42f0-9a25-bf0be1ff3d00": {
+        "action": "the system shall cover the ground with ferns, horsetails, litter, moss and mud, and show no grass",
+        "collapsed": false,
+        "ears_type": "ubiquitous",
+        "height": 80,
+        "id": "f040008f-199c-42f0-9a25-bf0be1ff3d00",
+        "label": "Flora without grass",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "There was practically no grass at Hell Creek.",
+        "type": "requirement",
+        "width": 200,
+        "x": 13150,
+        "y": 120
+      },
+      "f0d3b466-a5ac-4d27-b665-9eada7a394a9": {
+        "collapsed": false,
+        "given": "an Edmontosaurus that is not fleeing",
+        "height": 80,
+        "id": "f0d3b466-a5ac-4d27-b665-9eada7a394a9",
+        "label": "Edmontosaurus flees",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "then": "the Edmontosaurus runs away from the T. rex",
+        "type": "scenario",
+        "when": "the T. rex is less than 28 m away",
+        "width": 200,
+        "x": 12270,
+        "y": 120
+      },
+      "f31bb429-3ab0-4e0c-a69a-c078283834cd": {
+        "collapsed": false,
+        "description": "One animal of the scene: its species, scale (juvenile under 0.7), position, herd leader and what it is doing.",
+        "height": 56,
+        "id": "f31bb429-3ab0-4e0c-a69a-c078283834cd",
+        "kind": "aggregate-root",
+        "label": "Animal",
+        "parentId": "b5aadb4e-1e6a-43db-9a3b-dd2ebbd978b3",
+        "type": "entity",
+        "width": 170,
+        "x": 410,
+        "y": 120
+      },
+      "f349da4d-1f7a-4e38-891a-ccd6ef5a8103": {
+        "collapsed": false,
+        "height": 36,
+        "id": "f349da4d-1f7a-4e38-891a-ccd6ef5a8103",
+        "kind": "initial",
+        "label": "Start",
+        "parentId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "type": "pseudostate",
+        "width": 36,
+        "x": 1608,
+        "y": 120
+      },
+      "fc17c6b4-8b91-4273-9903-b94bc03a3a07": {
+        "collapsed": false,
+        "description": "Educational dinosaur simulator that runs in the browser: the Hell Creek ecosystem (Montana, about 66 million years ago) with four species the user can observe, select and learn about, with scientific confidence levels on the body part facts.",
+        "height": 1348,
+        "id": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "label": "Hell Creek",
+        "type": "system",
+        "width": 21200,
+        "x": 0,
+        "y": -708
+      },
+      "fde5f273-af53-49d9-8e63-fdf4c982624f": {
+        "action": "the system shall keep that animal out of it",
+        "collapsed": false,
+        "ears_type": "unwanted-behaviour",
+        "height": 80,
+        "id": "fde5f273-af53-49d9-8e63-fdf4c982624f",
+        "label": "Deep water avoided",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "rationale": "Triceratops only wades. Floating models of a horned dinosaur, Centrosaurus, could hardly keep the heavy head above water (Henderson 2014).",
+        "type": "requirement",
+        "unwanted_condition": "the water ahead is deeper than an animal that cannot swim can wade",
+        "width": 200,
+        "x": 18870,
+        "y": 120
+      },
+      "ff7da8e4-f476-421d-8ead-88d552ddb238": {
+        "collapsed": false,
+        "description": "A selected animal: its names, what it does now and why, size against a human, mass, period, diet, myth and science, its sound, and the buttons of its body parts.",
+        "height": 190,
+        "id": "ff7da8e4-f476-421d-8ead-88d552ddb238",
+        "label": "Species panel",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "screen": "/",
+        "type": "mockup",
+        "width": 220,
+        "x": 3610,
+        "y": 648
+      },
+      "ffa40154-f5fb-4a09-a60b-91bff75cf720": {
+        "collapsed": false,
+        "concern": "api-collections, api-errors, api-idempotency, api-resource-design, api-style-guide, communication-style",
+        "concern_outcome": "not-needed",
+        "consequences": "The check stops asking about them. Decide them again if the simulator ever offers an API or gets a server.",
+        "context": "Radical Check asks how the APIs of the system look and how its parts talk to each other. The simulator is a static site: its components are modules of one page that call each other as functions, and nothing outside calls them.",
+        "date": "2026-12-14",
+        "decision": "Leave out API design, API errors, idempotency, the API style guide and the communication style between services. The system offers no API.",
+        "height": 52,
+        "id": "ffa40154-f5fb-4a09-a60b-91bff75cf720",
+        "label": "No API concerns",
+        "parentId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "status": "accepted",
+        "type": "adr",
+        "width": 180,
+        "x": 20390,
+        "y": 120
+      }
+    },
+    "relations": {
+      "0017b8ad-52e7-4274-858a-16af1becd235": {
+        "id": "0017b8ad-52e7-4274-858a-16af1becd235",
+        "relationType": "satisfies",
+        "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
+        "targetId": "4b599048-dd22-4a76-9c62-b7831005d562"
+      },
+      "017a7064-dfb4-4bf0-9ac2-eec622a5d516": {
+        "id": "017a7064-dfb4-4bf0-9ac2-eec622a5d516",
+        "quote": "it is to be a static next.js/react and three.js application\nno installation: it opens from a link",
+        "relationType": "derives",
+        "sourceId": "2c5896d2-82a7-48ed-a07d-2769ceff060e",
+        "targetId": "bcc48d05-d361-484e-8ab1-cfa10746a9ca"
+      },
+      "02f63d66-ca9f-4a9e-99c8-ac0433109280": {
+        "id": "02f63d66-ca9f-4a9e-99c8-ac0433109280",
+        "quote": "Species panel: name, Latin name, length and height compared with a human, mass, period, diet, current state of behaviour.\nA Myth and science section.",
+        "relationType": "derives",
+        "sourceId": "4b599048-dd22-4a76-9c62-b7831005d562",
+        "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
+      },
+      "066a9c57-6fb2-4273-b667-de136fae21ba": {
+        "id": "066a9c57-6fb2-4273-b667-de136fae21ba",
+        "quote": "Scientific fidelity: looks, behaviour and environment in line with current research.",
+        "relationType": "derives",
+        "sourceId": "540856c9-ceb9-45c0-8938-bad6eceb7409",
+        "targetId": "94403643-710e-4029-898f-4cc5f9cb332a"
+      },
+      "069baa03-3337-4e22-b2bf-00d199171f1d": {
+        "id": "069baa03-3337-4e22-b2bf-00d199171f1d",
+        "label": "reads facts and behaviour explanations from",
+        "relationType": "interacts",
+        "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
+        "targetId": "ed3ea52d-4243-4b00-9586-2cb4acdbd0b5"
+      },
+      "072e1ab1-15fa-49d1-a4a1-d70126bab827": {
+        "id": "072e1ab1-15fa-49d1-a4a1-d70126bab827",
+        "relationType": "illustrates",
+        "sourceId": "ff7da8e4-f476-421d-8ead-88d552ddb238",
+        "targetId": "a1d817e8-2c48-4c1f-ac97-5756fe1cec14"
+      },
+      "077eced9-d763-4b84-8a44-d477007cb78c": {
+        "id": "077eced9-d763-4b84-8a44-d477007cb78c",
+        "quote": "Quiz: random questions with the answer explained.",
+        "relationType": "derives",
+        "sourceId": "bd124749-43ba-4749-a48c-f28e0350a4b8",
+        "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
+      },
+      "082bffc1-1836-49c2-95bc-e7b405c18742": {
+        "id": "082bffc1-1836-49c2-95bc-e7b405c18742",
+        "quote": "if they can, of course",
+        "relationType": "derives",
+        "sourceId": "fde5f273-af53-49d9-8e63-fdf4c982624f",
+        "targetId": "4e0f2eb2-10a9-4674-93dd-e063274abe75"
+      },
+      "0a78876c-bf7f-4cdf-ab94-4267209359a6": {
+        "id": "0a78876c-bf7f-4cdf-ab94-4267209359a6",
+        "relationType": "verifies",
+        "sourceId": "5abaa2cc-1285-4af8-9f08-5defc03943d1",
+        "targetId": "3a7e9f92-1be0-41ce-b25d-5b17a2298bf8"
+      },
+      "111d85ba-5a27-4b0a-a08e-54027da1f7f8": {
+        "id": "111d85ba-5a27-4b0a-a08e-54027da1f7f8",
+        "relationType": "illustrates",
+        "sourceId": "9347edb1-86d2-4a3c-9ea0-c8d1c07ae0ca",
+        "targetId": "934587d3-d2cf-4b20-90d2-5b2d1eb3610f"
+      },
+      "1450a874-d5a2-41ff-b407-715f7201a27c": {
+        "id": "1450a874-d5a2-41ff-b407-715f7201a27c",
+        "relationType": "presented-by",
+        "sourceId": "8f71db5d-c3be-40a1-8c43-8eedff7fdf91",
+        "targetId": "96f133c9-ac86-454d-8974-0d18813a13d6"
+      },
+      "14f9875b-3877-4ca9-abe0-602756117533": {
+        "id": "14f9875b-3877-4ca9-abe0-602756117533",
+        "relationType": "transition",
+        "sourceId": "ed6e6eea-61cc-44fd-9c48-0565db1b0289",
+        "targetId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b"
+      },
+      "17b16935-8817-4165-bca3-babd67fc86f5": {
+        "id": "17b16935-8817-4165-bca3-babd67fc86f5",
+        "label": "takes models from and credits their authors on",
+        "relationType": "interacts",
+        "sourceId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "targetId": "32a22f33-d609-428a-b86f-078b03d28bdf"
+      },
+      "18b23294-c8fe-46a1-bd2b-567611c9f490": {
+        "id": "18b23294-c8fe-46a1-bd2b-567611c9f490",
+        "relationType": "verifies",
+        "sourceId": "5ae1e39d-7223-4288-accc-2db35cce32cd",
+        "targetId": "7db70ddf-b71f-497c-a8e4-b309eb68e802"
+      },
+      "194f6888-00bb-4682-bd4f-015a9a5c5a20": {
+        "id": "194f6888-00bb-4682-bd4f-015a9a5c5a20",
+        "relationType": "satisfies",
+        "sourceId": "e295d246-a50f-4611-8996-01296d18e8b0",
+        "targetId": "b3eef90d-6394-4e49-9b8a-ce3f6df0515e"
+      },
+      "1b939e29-a97f-497a-9879-79bf1423de35": {
+        "id": "1b939e29-a97f-497a-9879-79bf1423de35",
+        "relationType": "verifies",
+        "sourceId": "3548ed20-ebcb-42a2-8465-9befc1ede8d6",
+        "targetId": "4b599048-dd22-4a76-9c62-b7831005d562"
+      },
+      "1c2a2e68-0cb5-42ed-aa69-825f6e8760c5": {
+        "id": "1c2a2e68-0cb5-42ed-aa69-825f6e8760c5",
+        "relationType": "performed-by",
+        "sourceId": "bfb166bc-0489-4330-8489-cfbfd71b7de3",
+        "targetId": "26cef1b0-4d73-43fd-8f8a-3fed200d01a7"
+      },
+      "1eddcab3-eb38-4112-89d7-27aca3be752a": {
+        "id": "1eddcab3-eb38-4112-89d7-27aca3be752a",
+        "relationType": "verifies",
+        "sourceId": "dc1fabe1-7f92-4ed0-98d9-755eb1c62029",
+        "targetId": "27432c49-7ffc-4d5a-83a2-6a1a0f085cb8"
+      },
+      "1f03c5e8-437a-4d5b-b029-2f23321efaa7": {
+        "id": "1f03c5e8-437a-4d5b-b029-2f23321efaa7",
+        "relationType": "verifies",
+        "sourceId": "d245d226-f70e-4f8f-9eb2-ec295ca71afa",
+        "targetId": "2c5896d2-82a7-48ed-a07d-2769ceff060e"
+      },
+      "1fe81168-cc16-4f63-82be-e800f0c149aa": {
+        "id": "1fe81168-cc16-4f63-82be-e800f0c149aa",
+        "relationType": "performed-by",
+        "sourceId": "8d5119c1-7284-4ec1-9b1a-1315a77ec98f",
+        "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
+      },
+      "22511399-c102-40d0-89b6-bd7c3b02da7c": {
+        "id": "22511399-c102-40d0-89b6-bd7c3b02da7c",
+        "label": "watches and learns about dinosaurs in",
+        "relationType": "interacts",
+        "sourceId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051",
+        "targetId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07"
+      },
+      "23e0c548-6f7d-450a-810d-2fd656db3a70": {
+        "id": "23e0c548-6f7d-450a-810d-2fd656db3a70",
+        "relationType": "verifies",
+        "sourceId": "03b43db4-7380-4e0f-b076-3ee529816519",
+        "targetId": "1f71c63f-d29f-423d-bd46-255c05f02fa2"
+      },
+      "26a6cd15-34fa-4d4c-b958-13bee0d253f1": {
+        "event": "e11ba851-f049-484b-9157-9e497a4e3156",
+        "guard": "Edmontosaurus under 28 m or Acheroraptor under 18 m away",
+        "id": "26a6cd15-34fa-4d4c-b958-13bee0d253f1",
+        "label": "T. rex comes near",
+        "relationType": "transition",
+        "sourceId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "targetId": "6987b76a-9c8c-4f7c-b747-b87233ddd692"
+      },
+      "2c623330-bb5a-4a37-bc34-3a3fdb42120a": {
+        "id": "2c623330-bb5a-4a37-bc34-3a3fdb42120a",
+        "relationType": "verifies",
+        "sourceId": "64f43445-6937-4fbc-adbe-b58d8fba8cff",
+        "targetId": "7db70ddf-b71f-497c-a8e4-b309eb68e802"
+      },
+      "2c9f6351-de72-461f-bf4a-67d287b5c09f": {
+        "id": "2c9f6351-de72-461f-bf4a-67d287b5c09f",
+        "relationType": "performed-by",
+        "sourceId": "1f7a4d91-9fc0-43be-870f-96de1527b9e3",
+        "targetId": "ad922df8-36fc-40f9-a46e-66d86f36b41c"
+      },
+      "2ec70fa4-ecc3-4054-b0ae-a87a43e8259a": {
+        "id": "2ec70fa4-ecc3-4054-b0ae-a87a43e8259a",
+        "relationType": "verifies",
+        "sourceId": "f0d3b466-a5ac-4d27-b665-9eada7a394a9",
+        "targetId": "3a7e9f92-1be0-41ce-b25d-5b17a2298bf8"
+      },
+      "300ea60d-e293-47d8-9244-508eac8b70c2": {
+        "id": "300ea60d-e293-47d8-9244-508eac8b70c2",
+        "relationType": "performed-by",
+        "sourceId": "532ed303-7d49-4a15-8299-5be4f8204741",
+        "targetId": "6ea28652-73f2-4db6-b7c3-ffada4bc4c29"
+      },
+      "30849d27-4bee-458b-8ae9-757f0e03b3a1": {
+        "id": "30849d27-4bee-458b-8ae9-757f0e03b3a1",
+        "relationType": "performed-by",
+        "sourceId": "ad13ae30-31f8-46d7-b30e-781a3ad9997b",
+        "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
+      },
+      "32842232-b121-4508-8a41-2fda2096d7a2": {
+        "id": "32842232-b121-4508-8a41-2fda2096d7a2",
+        "relationType": "verifies",
+        "sourceId": "d878df98-392a-40c8-9a82-2f7f4370aa40",
+        "targetId": "bf2381b9-09c7-4abd-bb46-98690d373f0d"
+      },
+      "3481c433-32dd-48e4-8269-242bfc7cdf40": {
+        "id": "3481c433-32dd-48e4-8269-242bfc7cdf40",
+        "quote": "the time of day",
+        "relationType": "derives",
+        "sourceId": "7db70ddf-b71f-497c-a8e4-b309eb68e802",
+        "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
+      },
+      "389b1b70-7d8b-4856-8c6a-3d2d53b0415b": {
+        "id": "389b1b70-7d8b-4856-8c6a-3d2d53b0415b",
+        "relationType": "performed-by",
+        "sourceId": "8196a105-d7f6-43b6-848e-1516fe02cb18",
+        "targetId": "ad922df8-36fc-40f9-a46e-66d86f36b41c"
+      },
+      "3923b1d1-359c-45df-99e0-777992b04f8e": {
+        "id": "3923b1d1-359c-45df-99e0-777992b04f8e",
+        "quote": "A click on an animal, and then on a body part, shows a description with its confidence level.",
+        "relationType": "derives",
+        "sourceId": "513a3057-bb98-4182-9c8d-dbb436b78c75",
+        "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
+      },
+      "3a4b1af8-2505-490f-bb80-292dc13a615f": {
+        "id": "3a4b1af8-2505-490f-bb80-292dc13a615f",
+        "label": "uses ground and water textures of",
+        "relationType": "interacts",
+        "sourceId": "421ba4d6-8970-4622-b8ab-e6273d146c40",
+        "targetId": "415ea1a2-3b7b-41da-96ed-99ac5a9cbc5f"
+      },
+      "3d4ff5f8-b302-4bf2-b4b6-b34a1e6e2aa8": {
+        "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
+        "guard": "Triceratops or Edmontosaurus, by chance (40-45%)",
+        "id": "3d4ff5f8-b302-4bf2-b4b6-b34a1e6e2aa8",
+        "label": "Timer ends",
+        "relationType": "transition",
+        "sourceId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "targetId": "c787d467-0999-4c36-9d2f-f4ae7ad7132e"
+      },
+      "3ffb2bd1-b7df-4356-a42d-97697e9f9a45": {
+        "id": "3ffb2bd1-b7df-4356-a42d-97697e9f9a45",
+        "quote": "Artistic elements must be clearly marked.",
+        "relationType": "derives",
+        "sourceId": "679307c3-ca7d-47a6-b8f5-017f2cf8f824",
+        "targetId": "94403643-710e-4029-898f-4cc5f9cb332a"
+      },
+      "40061a62-ee2d-4c64-a676-480a3b323e98": {
+        "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
+        "guard": "3 s after the T. rex was last under 24 m away, or after facing it for 20 s",
+        "id": "40061a62-ee2d-4c64-a676-480a3b323e98",
+        "label": "Timer ends",
+        "relationType": "transition",
+        "sourceId": "8bcae45e-a55d-4c23-b906-5716218d59a2",
+        "targetId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b"
+      },
+      "405edc7c-d82a-439b-bb56-a84d539b5165": {
+        "id": "405edc7c-d82a-439b-bb56-a84d539b5165",
+        "quote": "they walk in water where they should swim",
+        "relationType": "derives",
+        "sourceId": "5b0195ca-2208-43cc-bc46-c8e0b320e60d",
+        "targetId": "4e0f2eb2-10a9-4674-93dd-e063274abe75"
+      },
+      "443243e3-076a-4085-8d4f-b042c02044bd": {
+        "id": "443243e3-076a-4085-8d4f-b042c02044bd",
+        "relationType": "verifies",
+        "sourceId": "3de11b81-030b-44d2-93f1-38d416d17791",
+        "targetId": "27432c49-7ffc-4d5a-83a2-6a1a0f085cb8"
+      },
+      "4517da56-b8d3-4314-bc39-6a1463b0800c": {
+        "id": "4517da56-b8d3-4314-bc39-6a1463b0800c",
+        "relationType": "performed-by",
+        "sourceId": "0671d51c-6157-4b36-ade7-849fae28c926",
+        "targetId": "6ea28652-73f2-4db6-b7c3-ffada4bc4c29"
+      },
+      "48537a76-67e8-41e4-9ce0-f2a49901bfea": {
+        "id": "48537a76-67e8-41e4-9ce0-f2a49901bfea",
+        "relationType": "satisfies",
+        "sourceId": "452d4ab8-2106-4505-a9aa-79efdd04047d",
+        "targetId": "df0dd5be-5469-4626-bab3-5b5f001c0f7e"
+      },
+      "49f7f28b-c368-48fa-aee7-0cbbcc1af6b1": {
+        "id": "49f7f28b-c368-48fa-aee7-0cbbcc1af6b1",
+        "label": "shows the picked part in",
+        "relationType": "interacts",
+        "sourceId": "d7cd4185-63b8-44b6-854b-753bb0da65f4",
+        "targetId": "4c14fa54-c190-4c40-9412-92c5367b642b"
+      },
+      "4a6aed34-7206-463c-898c-503a8ed04185": {
+        "id": "4a6aed34-7206-463c-898c-503a8ed04185",
+        "relationType": "verifies",
+        "sourceId": "9ba957e9-9810-46ea-a248-2eedfe663f9c",
+        "targetId": "bd124749-43ba-4749-a48c-f28e0350a4b8"
+      },
+      "4cd60a9a-ae82-4f9d-87ae-77b77b3e145f": {
+        "id": "4cd60a9a-ae82-4f9d-87ae-77b77b3e145f",
+        "relationType": "verifies",
+        "sourceId": "18a03dda-9d95-4a77-817e-a1ba65c93377",
+        "targetId": "b3eef90d-6394-4e49-9b8a-ce3f6df0515e"
+      },
+      "4dcfe9d4-5278-415b-93fd-dc775531e019": {
+        "id": "4dcfe9d4-5278-415b-93fd-dc775531e019",
+        "quote": "Every fact has its confidence level marked (documented / probable / hypothesis).",
+        "relationType": "derives",
+        "sourceId": "89cedf49-be2f-4ba3-aada-6d4e5e6d37cc",
+        "targetId": "94403643-710e-4029-898f-4cc5f9cb332a"
+      },
+      "4e544d69-a098-4912-b938-3baf7370cdf2": {
+        "id": "4e544d69-a098-4912-b938-3baf7370cdf2",
+        "relationType": "performed-by",
+        "sourceId": "2510a73a-f891-4884-81d5-139dcd35555f",
+        "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
+      },
+      "50d9ac2e-c20c-4c32-8825-741d070a720c": {
+        "id": "50d9ac2e-c20c-4c32-8825-741d070a720c",
+        "relationType": "satisfies",
+        "sourceId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "targetId": "2c5896d2-82a7-48ed-a07d-2769ceff060e"
+      },
+      "54a5c9a3-57d3-415b-a644-ff4d3b089507": {
+        "id": "54a5c9a3-57d3-415b-a644-ff4d3b089507",
+        "label": "animates the waterfall of",
+        "relationType": "interacts",
+        "sourceId": "8a029ad9-2c21-4558-89c8-cfbaba376dbd",
+        "targetId": "477384b7-9c0a-497b-932f-d225a996d5ce"
+      },
+      "56cec5e6-0a58-4e23-9f3e-a9e1e39356f5": {
+        "id": "56cec5e6-0a58-4e23-9f3e-a9e1e39356f5",
+        "relationType": "satisfies",
+        "sourceId": "ec5b726c-1739-48dd-9b61-f90e204513f9",
+        "targetId": "1cc96359-14fa-4bbf-a234-dc39848f1c16"
+      },
+      "57463bc5-7dba-459e-a6c9-c106be503233": {
+        "id": "57463bc5-7dba-459e-a6c9-c106be503233",
+        "relationType": "performed-by",
+        "sourceId": "3c0591c5-762f-4d32-934d-5ae4da058a40",
+        "targetId": "ec5b726c-1739-48dd-9b61-f90e204513f9"
+      },
+      "595e6553-dc46-4be3-8b40-dadd34b8c884": {
+        "id": "595e6553-dc46-4be3-8b40-dadd34b8c884",
+        "relationType": "satisfies",
+        "sourceId": "477384b7-9c0a-497b-932f-d225a996d5ce",
+        "targetId": "7a1e32ed-29e9-47c6-8882-b1a2bdb82cc5"
+      },
+      "5ba46b9c-e73f-4bb7-a359-786473de0c70": {
+        "id": "5ba46b9c-e73f-4bb7-a359-786473de0c70",
+        "relationType": "satisfies",
+        "sourceId": "c9ebe984-5088-4283-a529-b56cac796ab5",
+        "targetId": "a908c0f7-18e8-4689-bec4-ee7e6d56404b"
+      },
+      "5bf938eb-6f12-4a23-a484-daefcb93b386": {
+        "id": "5bf938eb-6f12-4a23-a484-daefcb93b386",
+        "label": "sets the light of the hour in",
+        "relationType": "interacts",
+        "sourceId": "8a029ad9-2c21-4558-89c8-cfbaba376dbd",
+        "targetId": "452d4ab8-2106-4505-a9aa-79efdd04047d"
+      },
+      "5d9c4dda-a725-4488-84f7-89cf4f99e2cc": {
+        "id": "5d9c4dda-a725-4488-84f7-89cf4f99e2cc",
+        "label": "supplies the Triceratops model to",
+        "relationType": "interacts",
+        "sourceId": "26cef1b0-4d73-43fd-8f8a-3fed200d01a7",
+        "targetId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "GLB, base64 in JSON"
+      },
+      "5e881a93-32a6-48b4-a847-a4d812cdc44a": {
+        "id": "5e881a93-32a6-48b4-a847-a4d812cdc44a",
+        "quote": "with a note that this is a hypothesis",
+        "relationType": "derives",
+        "sourceId": "bf2381b9-09c7-4abd-bb46-98690d373f0d",
+        "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
+      },
+      "5eb007bf-c943-4d85-afbb-cc082596ca36": {
+        "id": "5eb007bf-c943-4d85-afbb-cc082596ca36",
+        "relationType": "verifies",
+        "sourceId": "35b17a8e-9496-4295-9596-df9e8d12daeb",
+        "targetId": "bd124749-43ba-4749-a48c-f28e0350a4b8"
+      },
+      "5f84e1c3-8b51-4fbd-9abf-730191cb5ea8": {
+        "id": "5f84e1c3-8b51-4fbd-9abf-730191cb5ea8",
+        "relationType": "satisfies",
+        "sourceId": "a3c7420d-cea0-4301-820a-7adaf04d646f",
+        "targetId": "d752bc7e-c5ca-4da3-8b06-d47be4448c2a"
+      },
+      "666246b1-fe21-4644-8e01-d813b0b41bf0": {
+        "id": "666246b1-fe21-4644-8e01-d813b0b41bf0",
+        "label": "takes source models from",
+        "relationType": "interacts",
+        "sourceId": "26cef1b0-4d73-43fd-8f8a-3fed200d01a7",
+        "targetId": "32a22f33-d609-428a-b86f-078b03d28bdf",
+        "technology": "glTF"
+      },
+      "66956d8f-8d9f-4fe1-800f-3df1e213b375": {
+        "id": "66956d8f-8d9f-4fe1-800f-3df1e213b375",
+        "relationType": "satisfies",
+        "sourceId": "a3c7420d-cea0-4301-820a-7adaf04d646f",
+        "targetId": "a6bf8a58-c683-4893-bee7-5ebe4b85ceab"
+      },
+      "67af31b7-c8c0-4f7f-a830-d0a806df1407": {
+        "id": "67af31b7-c8c0-4f7f-a830-d0a806df1407",
+        "quote": "choosing an animal\ncompared with a human",
+        "relationType": "derives",
+        "sourceId": "628a0c40-00ee-4350-a0eb-c89ec5e5895a",
+        "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
+      },
+      "6a2b0511-a1bb-4cef-ae6a-19cf74e692fe": {
+        "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
+        "guard": "6 s after it began to flee",
+        "id": "6a2b0511-a1bb-4cef-ae6a-19cf74e692fe",
+        "label": "Timer ends",
+        "relationType": "transition",
+        "sourceId": "6987b76a-9c8c-4f7c-b747-b87233ddd692",
+        "targetId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b"
+      },
+      "6c27ec1b-3c49-477d-82ee-6613639f1aac": {
+        "id": "6c27ec1b-3c49-477d-82ee-6613639f1aac",
+        "relationType": "transition",
+        "sourceId": "f349da4d-1f7a-4e38-891a-ccd6ef5a8103",
+        "targetId": "2dd8b536-553a-46ca-960c-850bb96c9283"
+      },
+      "6eef1ef3-94e0-4cc8-bc73-3059b70f8ae5": {
+        "id": "6eef1ef3-94e0-4cc8-bc73-3059b70f8ae5",
+        "relationType": "verifies",
+        "sourceId": "af54d418-09fc-4baf-a4f6-d21528c6357f",
+        "targetId": "fde5f273-af53-49d9-8e63-fdf4c982624f"
+      },
+      "72c6af30-224f-4616-87cf-5ce76aee7b5d": {
+        "id": "72c6af30-224f-4616-87cf-5ce76aee7b5d",
+        "relationType": "satisfies",
+        "sourceId": "452d4ab8-2106-4505-a9aa-79efdd04047d",
+        "targetId": "7db70ddf-b71f-497c-a8e4-b309eb68e802"
+      },
+      "782c1f58-f334-4049-9688-7a2e4ff9bcd6": {
+        "id": "782c1f58-f334-4049-9688-7a2e4ff9bcd6",
+        "relationType": "satisfies",
+        "sourceId": "e22c645e-2133-4401-b7c7-10c11d9d6616",
+        "targetId": "f040008f-199c-42f0-9a25-bf0be1ff3d00"
+      },
+      "786c8ec4-0720-4556-925e-96f039ebd770": {
+        "id": "786c8ec4-0720-4556-925e-96f039ebd770",
+        "quote": "Work on the movement, at the moment it does not look good\nsame gait system with IK for the other species after their models are replaced",
+        "relationType": "derives",
+        "sourceId": "b3eef90d-6394-4e49-9b8a-ce3f6df0515e",
+        "targetId": "49997a4c-604f-4017-873a-dfa94d84d356"
+      },
+      "78cb44c8-7bd9-457e-bd7c-bb0a277289d7": {
+        "id": "78cb44c8-7bd9-457e-bd7c-bb0a277289d7",
+        "quote": "Similar models with a CC BY licence (or our own) for T. rex, Edmontosaurus and Acheroraptor.\nmerge them all because this is exactly about photorealism in various respects",
+        "relationType": "derives",
+        "sourceId": "0f580cda-b7a9-465f-ba15-64943d248b71",
+        "targetId": "49997a4c-604f-4017-873a-dfa94d84d356"
+      },
+      "78df0f17-87fc-4deb-bd68-43fbb8c3de6d": {
+        "id": "78df0f17-87fc-4deb-bd68-43fbb8c3de6d",
+        "relationType": "verifies",
+        "sourceId": "ad13d0df-e7f3-4500-93fd-7417ad9095ec",
+        "targetId": "c08a8052-b30d-4bb5-bc57-5510a5077bb5"
+      },
+      "7a0d2807-f593-4b3b-99b4-092da02457c1": {
+        "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
+        "guard": "by chance",
+        "id": "7a0d2807-f593-4b3b-99b4-092da02457c1",
+        "label": "Timer ends",
+        "relationType": "transition",
+        "sourceId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "targetId": "2dd8b536-553a-46ca-960c-850bb96c9283"
+      },
+      "7dada427-4030-4a4e-aaa3-dd88e8f03e2f": {
+        "id": "7dada427-4030-4a4e-aaa3-dd88e8f03e2f",
+        "relationType": "constrains",
+        "sourceId": "57f1820e-3e25-4349-84ad-41915f6b66f4",
+        "targetId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07"
+      },
+      "7dce7670-b634-4f21-8101-21f3e0c426d1": {
+        "id": "7dce7670-b634-4f21-8101-21f3e0c426d1",
+        "relationType": "satisfies",
+        "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
+        "targetId": "b7dd8d09-8461-459d-8425-ffe89daea167"
+      },
+      "7e733134-6b6b-47d9-b3e6-32046bb46f42": {
+        "id": "7e733134-6b6b-47d9-b3e6-32046bb46f42",
+        "relationType": "satisfies",
+        "sourceId": "e295d246-a50f-4611-8996-01296d18e8b0",
+        "targetId": "5b0195ca-2208-43cc-bc46-c8e0b320e60d"
+      },
+      "7eca6696-e6d3-42ee-a3b8-b72388cb0737": {
+        "id": "7eca6696-e6d3-42ee-a3b8-b72388cb0737",
+        "relationType": "performed-by",
+        "sourceId": "d44b3952-e95b-49ad-a211-7c4bb9dc34cf",
+        "targetId": "6ea28652-73f2-4db6-b7c3-ffada4bc4c29"
+      },
+      "80104609-540c-4fa0-8ece-b00d0d770b15": {
+        "id": "80104609-540c-4fa0-8ece-b00d0d770b15",
+        "relationType": "performed-by",
+        "sourceId": "a9adcfe8-d8f1-4ac7-9162-28f85b46a46b",
+        "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
+      },
+      "819c28ab-e277-43b8-9f95-fcbe8b038554": {
+        "id": "819c28ab-e277-43b8-9f95-fcbe8b038554",
+        "relationType": "satisfies",
+        "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
+        "targetId": "bf2381b9-09c7-4abd-bb46-98690d373f0d"
+      },
+      "81f490a8-e9eb-41af-a965-9017ad4d881e": {
+        "id": "81f490a8-e9eb-41af-a965-9017ad4d881e",
+        "label": "uses leaf and bark textures of",
+        "relationType": "interacts",
+        "sourceId": "e22c645e-2133-4401-b7c7-10c11d9d6616",
+        "targetId": "415ea1a2-3b7b-41da-96ed-99ac5a9cbc5f"
+      },
+      "83061fb1-c84f-4e00-a360-d1a6a127fa21": {
+        "id": "83061fb1-c84f-4e00-a360-d1a6a127fa21",
+        "relationType": "verifies",
+        "sourceId": "ea4bcc19-5d29-430d-9997-fb6450abbeb0",
+        "targetId": "513a3057-bb98-4182-9c8d-dbb436b78c75"
+      },
+      "83ac564c-800f-4c11-a597-a16743e09bed": {
+        "id": "83ac564c-800f-4c11-a597-a16743e09bed",
+        "relationType": "verifies",
+        "sourceId": "46e12051-60d0-4b07-8e1f-fa221c2db8c8",
+        "targetId": "a6bf8a58-c683-4893-bee7-5ebe4b85ceab"
+      },
+      "83b6cf2f-f8a2-438a-9ff3-01ff64754b5c": {
+        "id": "83b6cf2f-f8a2-438a-9ff3-01ff64754b5c",
+        "relationType": "verifies",
+        "sourceId": "b9dd3f98-527a-4150-bf54-6da36566d779",
+        "targetId": "e44d62e6-0e7a-4628-a28c-d34edaa40d60"
+      },
+      "83e5d3c4-9817-4a68-8ff7-12df70fbcbc6": {
+        "id": "83e5d3c4-9817-4a68-8ff7-12df70fbcbc6",
+        "relationType": "illustrates",
+        "sourceId": "8f71db5d-c3be-40a1-8c43-8eedff7fdf91",
+        "targetId": "7495ac18-f3a6-418a-bf22-15c3f951b562"
+      },
+      "83ea050f-8c42-4349-bd37-c2b0d6d75634": {
+        "id": "83ea050f-8c42-4349-bd37-c2b0d6d75634",
+        "label": "updates every animal through",
+        "relationType": "interacts",
+        "sourceId": "8a029ad9-2c21-4558-89c8-cfbaba376dbd",
+        "targetId": "a3c7420d-cea0-4301-820a-7adaf04d646f"
+      },
+      "8417993c-5ac3-4ffe-aaad-ddf2cf661c1b": {
+        "id": "8417993c-5ac3-4ffe-aaad-ddf2cf661c1b",
+        "quote": "A floodplain with a river.\nTyrannosaurus rex, Triceratops horridus (with young ones, a herd), Edmontosaurus annectens, Acheroraptor temertyorum (a feathered dromaeosaur)",
+        "relationType": "derives",
+        "sourceId": "e44d62e6-0e7a-4628-a28c-d34edaa40d60",
+        "targetId": "23d3ec53-1636-40a0-9e6f-c81781c883da"
+      },
+      "84d764bb-aa14-4b72-9746-b0a40c63a462": {
+        "id": "84d764bb-aa14-4b72-9746-b0a40c63a462",
+        "label": "places plants by the height of",
+        "relationType": "interacts",
+        "sourceId": "e22c645e-2133-4401-b7c7-10c11d9d6616",
+        "targetId": "421ba4d6-8970-4622-b8ab-e6273d146c40"
+      },
+      "850c0e90-b2e9-4b0e-aba3-964a0da8fa10": {
+        "id": "850c0e90-b2e9-4b0e-aba3-964a0da8fa10",
+        "relationType": "verifies",
+        "sourceId": "197e394c-d9d8-49a9-99a6-676267cbb328",
+        "targetId": "b7dd8d09-8461-459d-8425-ffe89daea167"
+      },
+      "8674bd4d-6195-457f-a4ee-f6d4402de020": {
+        "id": "8674bd4d-6195-457f-a4ee-f6d4402de020",
+        "label": "advances the wind in",
+        "relationType": "interacts",
+        "sourceId": "8a029ad9-2c21-4558-89c8-cfbaba376dbd",
+        "targetId": "e22c645e-2133-4401-b7c7-10c11d9d6616"
+      },
+      "86c4c792-21fb-4905-8403-565655522eec": {
+        "id": "86c4c792-21fb-4905-8403-565655522eec",
+        "relationType": "verifies",
+        "sourceId": "887c5cbc-eea1-41a2-96bf-645c6ecb6d36",
+        "targetId": "b7dd8d09-8461-459d-8425-ffe89daea167"
+      },
+      "8729d516-0f74-483a-823f-5f7369b39e2d": {
+        "id": "8729d516-0f74-483a-823f-5f7369b39e2d",
+        "relationType": "satisfies",
+        "sourceId": "8a029ad9-2c21-4558-89c8-cfbaba376dbd",
+        "targetId": "c08a8052-b30d-4bb5-bc57-5510a5077bb5"
+      },
+      "89af9345-269f-4767-bf00-729c8e146d84": {
+        "id": "89af9345-269f-4767-bf00-729c8e146d84",
+        "relationType": "satisfies",
+        "sourceId": "ad922df8-36fc-40f9-a46e-66d86f36b41c",
+        "targetId": "bd124749-43ba-4749-a48c-f28e0350a4b8"
+      },
+      "8a1d0060-08c3-4272-bdb1-cb24249f29fd": {
+        "id": "8a1d0060-08c3-4272-bdb1-cb24249f29fd",
+        "label": "refreshes the panel when the selected animal's behaviour changes in",
+        "relationType": "interacts",
+        "sourceId": "8a029ad9-2c21-4558-89c8-cfbaba376dbd",
+        "targetId": "4c14fa54-c190-4c40-9412-92c5367b642b"
+      },
+      "8fc0906a-3b44-48c0-b401-7716e8888450": {
+        "id": "8fc0906a-3b44-48c0-b401-7716e8888450",
+        "relationType": "performed-by",
+        "sourceId": "64c96dff-a1b7-4cfe-8014-faf6d9e6aae4",
+        "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
+      },
+      "9063f048-7cdf-4c0f-b651-d4fea50620d4": {
+        "id": "9063f048-7cdf-4c0f-b651-d4fea50620d4",
+        "relationType": "realises",
+        "sourceId": "ec5b726c-1739-48dd-9b61-f90e204513f9",
+        "targetId": "f31bb429-3ab0-4e0c-a69a-c078283834cd"
+      },
+      "9179f30a-4681-485c-ae19-80ba499f39c0": {
+        "id": "9179f30a-4681-485c-ae19-80ba499f39c0",
+        "relationType": "satisfies",
+        "sourceId": "a3c7420d-cea0-4301-820a-7adaf04d646f",
+        "targetId": "3a7e9f92-1be0-41ce-b25d-5b17a2298bf8"
+      },
+      "93216ef2-a4a9-4258-a833-78d6db991d53": {
+        "id": "93216ef2-a4a9-4258-a833-78d6db991d53",
+        "relationType": "satisfies",
+        "sourceId": "2ec7b8db-38c0-4521-a703-d35f5628663b",
+        "targetId": "27432c49-7ffc-4d5a-83a2-6a1a0f085cb8"
+      },
+      "947c133a-9fa9-497f-b22d-d883c92e13f4": {
+        "id": "947c133a-9fa9-497f-b22d-d883c92e13f4",
+        "label": "takes questions from",
+        "relationType": "interacts",
+        "sourceId": "ad922df8-36fc-40f9-a46e-66d86f36b41c",
+        "targetId": "ed3ea52d-4243-4b00-9586-2cb4acdbd0b5"
+      },
+      "9653924f-dc3d-4966-9fd4-2a56813cc75d": {
+        "id": "9653924f-dc3d-4966-9fd4-2a56813cc75d",
+        "relationType": "satisfies",
+        "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
+        "targetId": "513a3057-bb98-4182-9c8d-dbb436b78c75"
+      },
+      "986fef63-c1b0-49e7-8694-144afd4a0bc5": {
+        "id": "986fef63-c1b0-49e7-8694-144afd4a0bc5",
+        "quote": "it is too harsh and I see nothing in the shadows",
+        "relationType": "derives",
+        "sourceId": "df0dd5be-5469-4626-bab3-5b5f001c0f7e",
+        "targetId": "49997a4c-604f-4017-873a-dfa94d84d356"
+      },
+      "9a958f11-5c8e-40c1-a047-680a9c7d2e64": {
+        "id": "9a958f11-5c8e-40c1-a047-680a9c7d2e64",
+        "relationType": "verifies",
+        "sourceId": "5583c910-d02e-41ee-8843-af3a826dc61e",
+        "targetId": "e2f2c59d-b26b-4b5c-9da8-bfe82f690a43"
+      },
+      "9ab849ef-6d43-4332-84c4-0a2e330c36f2": {
+        "id": "9ab849ef-6d43-4332-84c4-0a2e330c36f2",
+        "label": "explores the scene, reads facts, takes the quiz in",
+        "relationType": "interacts",
+        "sourceId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051",
+        "targetId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "technology": "Web browser"
+      },
+      "9b87e63f-86e2-42a8-819b-2e190186b4c0": {
+        "id": "9b87e63f-86e2-42a8-819b-2e190186b4c0",
+        "relationType": "performed-by",
+        "sourceId": "7495ac18-f3a6-418a-bf22-15c3f951b562",
+        "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
+      },
+      "9c6a9e18-37ce-4ff0-8b7d-82b9f4da768e": {
+        "id": "9c6a9e18-37ce-4ff0-8b7d-82b9f4da768e",
+        "relationType": "presented-by",
+        "sourceId": "9347edb1-86d2-4a3c-9ea0-c8d1c07ae0ca",
+        "targetId": "96f133c9-ac86-454d-8974-0d18813a13d6"
+      },
+      "9cb80b5b-0c7b-46e2-8ba7-6b528a647af6": {
+        "id": "9cb80b5b-0c7b-46e2-8ba7-6b528a647af6",
+        "label": "prepares animal models for",
+        "relationType": "interacts",
+        "sourceId": "6ea28652-73f2-4db6-b7c3-ffada4bc4c29",
+        "targetId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07"
+      },
+      "9f58b4c6-cf5a-4ea1-9a7a-0f18c05244b4": {
+        "id": "9f58b4c6-cf5a-4ea1-9a7a-0f18c05244b4",
+        "relationType": "satisfies",
+        "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
+        "targetId": "bc579571-aafa-4f17-8754-2e72efcce73f"
+      },
+      "9fbb9cf0-90bc-45b8-b04d-c7326810fe24": {
+        "id": "9fbb9cf0-90bc-45b8-b04d-c7326810fe24",
+        "relationType": "performed-by",
+        "sourceId": "934587d3-d2cf-4b20-90d2-5b2d1eb3610f",
+        "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
+      },
+      "a0a33852-6c23-4ebb-9254-b410005702d0": {
+        "id": "a0a33852-6c23-4ebb-9254-b410005702d0",
+        "relationType": "performed-by",
+        "sourceId": "75b54ca1-8eb4-49fb-8eb3-9cf1f30ce042",
+        "targetId": "6ea28652-73f2-4db6-b7c3-ffada4bc4c29"
+      },
+      "a27455bf-6721-4437-acf4-7ea73fe22d01": {
+        "id": "a27455bf-6721-4437-acf4-7ea73fe22d01",
+        "relationType": "verifies",
+        "sourceId": "9878459c-f666-4162-a462-6fa68b7498fe",
+        "targetId": "1cc96359-14fa-4bbf-a234-dc39848f1c16"
+      },
+      "a2bb61d6-f77b-4ce0-8c93-912a559f07bf": {
+        "id": "a2bb61d6-f77b-4ce0-8c93-912a559f07bf",
+        "relationType": "performed-by",
+        "sourceId": "0d657815-d554-47d5-879a-3539d1d5d5e7",
+        "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
+      },
+      "a423f11c-c271-42f0-9f11-1ce2d60f2863": {
+        "id": "a423f11c-c271-42f0-9f11-1ce2d60f2863",
+        "relationType": "constrains",
+        "sourceId": "36a17303-7441-4637-8d8d-d33359842782",
+        "targetId": "96f133c9-ac86-454d-8974-0d18813a13d6"
+      },
+      "a4571791-0ddf-4275-af24-426cc434ae9d": {
+        "id": "a4571791-0ddf-4275-af24-426cc434ae9d",
+        "relationType": "realises",
+        "sourceId": "ed3ea52d-4243-4b00-9586-2cb4acdbd0b5",
+        "targetId": "4fcf1949-e859-4f4b-be98-b2d030497f9b"
+      },
+      "a873ec33-0466-4187-8587-6f8269728dce": {
+        "id": "a873ec33-0466-4187-8587-6f8269728dce",
+        "relationType": "illustrates",
+        "sourceId": "9347edb1-86d2-4a3c-9ea0-c8d1c07ae0ca",
+        "targetId": "ad13ae30-31f8-46d7-b30e-781a3ad9997b"
+      },
+      "a880b6fb-1b92-4d9f-a7c7-d0ba22a64e94": {
+        "cardinality": "one",
+        "id": "a880b6fb-1b92-4d9f-a7c7-d0ba22a64e94",
+        "label": "belongs to",
+        "relationType": "references",
+        "sourceId": "f31bb429-3ab0-4e0c-a69a-c078283834cd",
+        "targetId": "9155cc06-f221-41b0-a177-5594d6942122"
+      },
+      "a9a356c8-8f95-4cef-a9b6-cb38878278c3": {
+        "id": "a9a356c8-8f95-4cef-a9b6-cb38878278c3",
+        "label": "sets the escarpment on the height field of",
+        "relationType": "interacts",
+        "sourceId": "477384b7-9c0a-497b-932f-d225a996d5ce",
+        "targetId": "421ba4d6-8970-4622-b8ab-e6273d146c40"
+      },
+      "ab61b452-ed0b-40a9-b3f0-86ec0526cc4a": {
+        "id": "ab61b452-ed0b-40a9-b3f0-86ec0526cc4a",
+        "relationType": "illustrates",
+        "sourceId": "ff7da8e4-f476-421d-8ead-88d552ddb238",
+        "targetId": "2510a73a-f891-4884-81d5-139dcd35555f"
+      },
+      "ae1677b0-112b-4704-a4c5-4d885e397747": {
+        "id": "ae1677b0-112b-4704-a4c5-4d885e397747",
+        "relationType": "verifies",
+        "sourceId": "409d0207-c21f-4197-b396-0906ed9c1022",
+        "targetId": "5b0195ca-2208-43cc-bc46-c8e0b320e60d"
+      },
+      "af1d58cd-0921-404f-a6fb-6ec17b99f59b": {
+        "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
+        "guard": "before 5:30 or after 20:30 (80%), or T. rex (10%)",
+        "id": "af1d58cd-0921-404f-a6fb-6ec17b99f59b",
+        "label": "Timer ends",
+        "relationType": "transition",
+        "sourceId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "targetId": "231074d1-8574-411c-bfc9-6f13f6f7fd3b"
+      },
+      "b066374e-3106-402d-aa44-90e12783f233": {
+        "event": "e11ba851-f049-484b-9157-9e497a4e3156",
+        "guard": "Triceratops under 24 m away",
+        "id": "b066374e-3106-402d-aa44-90e12783f233",
+        "label": "T. rex comes near",
+        "relationType": "transition",
+        "sourceId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "targetId": "8bcae45e-a55d-4c23-b906-5716218d59a2"
+      },
+      "b0d5f731-ab94-42a9-aae6-a941ba847a50": {
+        "id": "b0d5f731-ab94-42a9-aae6-a941ba847a50",
+        "relationType": "constrains",
+        "sourceId": "ffa40154-f5fb-4a09-a60b-91bff75cf720",
+        "targetId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07"
+      },
+      "b27a4d0a-3f24-4588-a593-5a9a1c42db35": {
+        "id": "b27a4d0a-3f24-4588-a593-5a9a1c42db35",
+        "relationType": "constrains",
+        "sourceId": "428eacf9-8de2-4645-8782-e83c433b888f",
+        "targetId": "a3c7420d-cea0-4301-820a-7adaf04d646f"
+      },
+      "b27a6031-225c-48e4-a514-73e7ca458abb": {
+        "id": "b27a6031-225c-48e4-a514-73e7ca458abb",
+        "label": "creates the animals with",
+        "relationType": "interacts",
+        "sourceId": "ec5b726c-1739-48dd-9b61-f90e204513f9",
+        "targetId": "e5753c28-6109-48ce-812c-0447ff628001"
+      },
+      "b46036fe-0cda-4aaa-ba8c-2c14b8351d15": {
+        "id": "b46036fe-0cda-4aaa-ba8c-2c14b8351d15",
+        "label": "loads fonts from",
+        "relationType": "interacts",
+        "sourceId": "96f133c9-ac86-454d-8974-0d18813a13d6",
+        "targetId": "b64d01e0-09b9-40fd-b886-a01627b0c223",
+        "technology": "HTTPS"
+      },
+      "b540da30-bb0e-4dfb-ac25-3ff21efcb525": {
+        "id": "b540da30-bb0e-4dfb-ac25-3ff21efcb525",
+        "relationType": "realises",
+        "sourceId": "ed3ea52d-4243-4b00-9586-2cb4acdbd0b5",
+        "targetId": "4786bef0-35dd-4e4f-b1f0-531affebbbc7"
+      },
+      "b6208866-a09e-46dc-9702-671715f4ffa6": {
+        "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
+        "guard": "too far from its herd leader, or by chance",
+        "id": "b6208866-a09e-46dc-9702-671715f4ffa6",
+        "label": "Timer ends",
+        "relationType": "transition",
+        "sourceId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "targetId": "5ecd3aa3-324f-4c79-adf8-7d45f1b9235a"
+      },
+      "b7a78e00-84b6-435e-9bdb-68d3968f383d": {
+        "id": "b7a78e00-84b6-435e-9bdb-68d3968f383d",
+        "relationType": "constrains",
+        "sourceId": "b9e4c395-eb2e-45f9-be3c-315ad09cecd0",
+        "targetId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07"
+      },
+      "b9f6b2fc-728f-43df-9f79-21c9e91a47c9": {
+        "id": "b9f6b2fc-728f-43df-9f79-21c9e91a47c9",
+        "quote": "environment in line with current research",
+        "relationType": "derives",
+        "sourceId": "f040008f-199c-42f0-9a25-bf0be1ff3d00",
+        "targetId": "94403643-710e-4029-898f-4cc5f9cb332a"
+      },
+      "ba14c83a-bf8b-4119-a8d9-953f79debf62": {
+        "id": "ba14c83a-bf8b-4119-a8d9-953f79debf62",
+        "relationType": "satisfies",
+        "sourceId": "ec5b726c-1739-48dd-9b61-f90e204513f9",
+        "targetId": "1f71c63f-d29f-423d-bd46-255c05f02fa2"
+      },
+      "ba250f29-831e-4b37-a21b-6eeff9843959": {
+        "id": "ba250f29-831e-4b37-a21b-6eeff9843959",
+        "label": "asks for ground height and river course",
+        "relationType": "interacts",
+        "sourceId": "a3c7420d-cea0-4301-820a-7adaf04d646f",
+        "targetId": "421ba4d6-8970-4622-b8ab-e6273d146c40"
+      },
+      "bbdfd79c-6518-4a64-a28d-a2d0d7810ff3": {
+        "id": "bbdfd79c-6518-4a64-a28d-a2d0d7810ff3",
+        "relationType": "satisfies",
+        "sourceId": "ec5b726c-1739-48dd-9b61-f90e204513f9",
+        "targetId": "e44d62e6-0e7a-4628-a28c-d34edaa40d60"
+      },
+      "bd72373a-1e86-4e62-bead-8115f004ceed": {
+        "id": "bd72373a-1e86-4e62-bead-8115f004ceed",
+        "quote": "it is worth defining the various actions an animal can do",
+        "relationType": "derives",
+        "sourceId": "d752bc7e-c5ca-4da3-8b06-d47be4448c2a",
+        "targetId": "4e0f2eb2-10a9-4674-93dd-e063274abe75"
+      },
+      "bdcdc134-466f-4dac-9656-03869643520e": {
+        "id": "bdcdc134-466f-4dac-9656-03869643520e",
+        "label": "loads fonts from",
+        "relationType": "interacts",
+        "sourceId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07",
+        "targetId": "b64d01e0-09b9-40fd-b886-a01627b0c223",
+        "technology": "HTTPS"
+      },
+      "be9c0e5a-34f7-4165-90d6-41e7e92cdfd8": {
+        "id": "be9c0e5a-34f7-4165-90d6-41e7e92cdfd8",
+        "quote": "a hyper-realistic effect, add mountains, a waterfall\nadd the sun, it cannot be seen at all\nwork on the hill with the waterfall",
+        "relationType": "derives",
+        "sourceId": "7a1e32ed-29e9-47c6-8882-b1a2bdb82cc5",
+        "targetId": "49997a4c-604f-4017-873a-dfa94d84d356"
+      },
+      "c0e9911e-75df-4ffd-bec7-6589cc22a411": {
+        "id": "c0e9911e-75df-4ffd-bec7-6589cc22a411",
+        "label": "clicks animals and body parts through",
+        "relationType": "interacts",
+        "sourceId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051",
+        "targetId": "d7cd4185-63b8-44b6-854b-753bb0da65f4"
+      },
+      "c16bb31a-18d3-49bf-b928-63fd77d02590": {
+        "id": "c16bb31a-18d3-49bf-b928-63fd77d02590",
+        "quote": "watching behaviour, the time of day",
+        "relationType": "derives",
+        "sourceId": "a6bf8a58-c683-4893-bee7-5ebe4b85ceab",
+        "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
+      },
+      "c257c05c-8e03-410e-b23e-f5bbdad01219": {
+        "id": "c257c05c-8e03-410e-b23e-f5bbdad01219",
+        "relationType": "implements",
+        "sourceId": "a3c7420d-cea0-4301-820a-7adaf04d646f",
+        "targetId": "773d03b6-632f-475b-99ea-e318310b8f50"
+      },
+      "c330389c-9021-4f7d-abbf-fb443e228a02": {
+        "id": "c330389c-9021-4f7d-abbf-fb443e228a02",
+        "quote": "watching behaviour",
+        "relationType": "derives",
+        "sourceId": "3a7e9f92-1be0-41ce-b25d-5b17a2298bf8",
+        "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
+      },
+      "c676b07f-81f9-4ad0-bf15-357d0ea209ce": {
+        "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
+        "guard": "T. rex, by chance (35%), prey 22 m away or more",
+        "id": "c676b07f-81f9-4ad0-bf15-357d0ea209ce",
+        "label": "Timer ends",
+        "relationType": "transition",
+        "sourceId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "targetId": "bc4f96ac-9c18-4952-95d7-1b65e2dc18ed"
+      },
+      "c68092ed-bd14-4392-8787-58825c8fb5b4": {
+        "id": "c68092ed-bd14-4392-8787-58825c8fb5b4",
+        "label": "selects species, reads facts and sets the scene in",
+        "relationType": "interacts",
+        "sourceId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051",
+        "targetId": "4c14fa54-c190-4c40-9412-92c5367b642b"
+      },
+      "c6b1ec67-76fe-4318-8a72-85ae8be2f1c9": {
+        "id": "c6b1ec67-76fe-4318-8a72-85ae8be2f1c9",
+        "quote": "hypothetical sounds with a closed mouth, with a note that this is a hypothesis",
+        "relationType": "derives",
+        "sourceId": "27432c49-7ffc-4d5a-83a2-6a1a0f085cb8",
+        "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
+      },
+      "c7cdb338-a645-4b49-9218-3f2b0ba0b9f0": {
+        "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
+        "guard": "Acheroraptor, by chance (50%)",
+        "id": "c7cdb338-a645-4b49-9218-3f2b0ba0b9f0",
+        "label": "Timer ends",
+        "relationType": "transition",
+        "sourceId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "targetId": "7b73a550-143e-4fb9-8a3d-500212c0be0c"
+      },
+      "c985b76f-35d6-4528-80c5-65d3c093f879": {
+        "id": "c985b76f-35d6-4528-80c5-65d3c093f879",
+        "relationType": "satisfies",
+        "sourceId": "5340cf11-9f9b-4b2b-a47e-477b875046bc",
+        "targetId": "27432c49-7ffc-4d5a-83a2-6a1a0f085cb8"
+      },
+      "cc321e7d-367b-4227-bef4-8baad9d54570": {
+        "id": "cc321e7d-367b-4227-bef4-8baad9d54570",
+        "relationType": "part-of",
+        "sourceId": "4786bef0-35dd-4e4f-b1f0-531affebbbc7",
+        "targetId": "9155cc06-f221-41b0-a177-5594d6942122"
+      },
+      "ccfb4cca-f2d4-4910-9d3b-ee891434583a": {
+        "id": "ccfb4cca-f2d4-4910-9d3b-ee891434583a",
+        "label": "asks for a way and whether a step fits",
+        "relationType": "interacts",
+        "sourceId": "a3c7420d-cea0-4301-820a-7adaf04d646f",
+        "targetId": "c9ebe984-5088-4283-a529-b56cac796ab5"
+      },
+      "cde64ec2-240e-4ba3-ace0-6226c4082a3d": {
+        "id": "cde64ec2-240e-4ba3-ace0-6226c4082a3d",
+        "label": "runs model scripts in",
+        "relationType": "interacts",
+        "sourceId": "6ea28652-73f2-4db6-b7c3-ffada4bc4c29",
+        "targetId": "26cef1b0-4d73-43fd-8f8a-3fed200d01a7",
+        "technology": "Blender, command line"
+      },
+      "ce520ea3-14c6-47d0-9b7f-d6cc6d75c32e": {
+        "id": "ce520ea3-14c6-47d0-9b7f-d6cc6d75c32e",
+        "quote": "CC BY requires: the author's credit, a link, the licence and a description of the changes.",
+        "relationType": "derives",
+        "sourceId": "e2f2c59d-b26b-4b5c-9da8-bfe82f690a43",
+        "targetId": "49997a4c-604f-4017-873a-dfa94d84d356"
+      },
+      "d1be8e87-b7cf-42d9-b0a5-3cfe602c0674": {
+        "id": "d1be8e87-b7cf-42d9-b0a5-3cfe602c0674",
+        "relationType": "satisfies",
+        "sourceId": "5340cf11-9f9b-4b2b-a47e-477b875046bc",
+        "targetId": "4b599048-dd22-4a76-9c62-b7831005d562"
+      },
+      "d4128f36-5452-4212-be70-5c7b771a85f1": {
+        "id": "d4128f36-5452-4212-be70-5c7b771a85f1",
+        "quote": "length and height compared with a human",
+        "relationType": "derives",
+        "sourceId": "c08a8052-b30d-4bb5-bc57-5510a5077bb5",
+        "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
+      },
+      "d482d631-032c-4451-bb6a-036758588596": {
+        "id": "d482d631-032c-4451-bb6a-036758588596",
+        "relationType": "performed-by",
+        "sourceId": "a1d817e8-2c48-4c1f-ac97-5756fe1cec14",
+        "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
+      },
+      "d4d5cc4b-30fd-4c23-9bec-13955c0f84ad": {
+        "id": "d4d5cc4b-30fd-4c23-9bec-13955c0f84ad",
+        "quote": "Language of the interface: Polish.",
+        "relationType": "derives",
+        "sourceId": "bc579571-aafa-4f17-8754-2e72efcce73f",
+        "targetId": "755dd5d3-8419-4490-bb5d-a6e2c84d1761"
+      },
+      "d51fb83e-8f3b-4733-aa0d-195d19d3fe77": {
+        "id": "d51fb83e-8f3b-4733-aa0d-195d19d3fe77",
+        "relationType": "verifies",
+        "sourceId": "c1927923-63e8-4edc-8895-00a7410dd9d3",
+        "targetId": "d752bc7e-c5ca-4da3-8b06-d47be4448c2a"
+      },
+      "d5a3fee8-3beb-4d43-97e9-aa27486ea098": {
+        "id": "d5a3fee8-3beb-4d43-97e9-aa27486ea098",
+        "label": "plays the species' sound with",
+        "relationType": "interacts",
+        "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
+        "targetId": "2ec7b8db-38c0-4521-a703-d35f5628663b"
+      },
+      "db6c66f0-ffe7-4921-8f7a-dd6050172179": {
+        "id": "db6c66f0-ffe7-4921-8f7a-dd6050172179",
+        "relationType": "lifecycle-of",
+        "sourceId": "773d03b6-632f-475b-99ea-e318310b8f50",
+        "targetId": "f31bb429-3ab0-4e0c-a69a-c078283834cd"
+      },
+      "dd86c9db-f617-4348-ab4a-f886c5dc4ee2": {
+        "id": "dd86c9db-f617-4348-ab4a-f886c5dc4ee2",
+        "relationType": "satisfies",
+        "sourceId": "c9ebe984-5088-4283-a529-b56cac796ab5",
+        "targetId": "fde5f273-af53-49d9-8e63-fdf4c982624f"
+      },
+      "de586521-c03c-47bf-bbd7-1380038fbefa": {
+        "id": "de586521-c03c-47bf-bbd7-1380038fbefa",
+        "label": "reuses the conifers of",
+        "relationType": "interacts",
+        "sourceId": "477384b7-9c0a-497b-932f-d225a996d5ce",
+        "targetId": "e22c645e-2133-4401-b7c7-10c11d9d6616"
+      },
+      "de7edc63-2dca-4aaa-9930-4e6efb593cff": {
+        "id": "de7edc63-2dca-4aaa-9930-4e6efb593cff",
+        "label": "fits feet to the ground height of",
+        "relationType": "interacts",
+        "sourceId": "e295d246-a50f-4611-8996-01296d18e8b0",
+        "targetId": "421ba4d6-8970-4622-b8ab-e6273d146c40"
+      },
+      "e0db342a-1f86-4dc9-9375-79c46b4f86c5": {
+        "id": "e0db342a-1f86-4dc9-9375-79c46b4f86c5",
+        "relationType": "satisfies",
+        "sourceId": "760bc0e9-db2f-4854-a6f8-9bd6cdda712f",
+        "targetId": "bd124749-43ba-4749-a48c-f28e0350a4b8"
+      },
+      "e19cdde8-0655-4053-a78e-3de171a14137": {
+        "id": "e19cdde8-0655-4053-a78e-3de171a14137",
+        "relationType": "constrains",
+        "sourceId": "d545417c-9382-423e-9397-c07c84aa978a",
+        "targetId": "477384b7-9c0a-497b-932f-d225a996d5ce"
+      },
+      "e4814857-dda8-4e84-b34e-34c20e89a1b4": {
+        "id": "e4814857-dda8-4e84-b34e-34c20e89a1b4",
+        "relationType": "performed-by",
+        "sourceId": "06171c0d-07f1-4fd6-bb13-8dd84b50fc9d",
+        "targetId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051"
+      },
+      "e65f3c8c-86bc-4e0d-98b0-4a3f51a1d52e": {
+        "id": "e65f3c8c-86bc-4e0d-98b0-4a3f51a1d52e",
+        "relationType": "illustrates",
+        "sourceId": "c208cdcd-b821-4fc3-853f-1b77bebc8d7b",
+        "targetId": "a9adcfe8-d8f1-4ac7-9162-28f85b46a46b"
+      },
+      "e75c9545-0bc3-4db5-9c0c-2d45a274fa25": {
+        "id": "e75c9545-0bc3-4db5-9c0c-2d45a274fa25",
+        "label": "gives state, speed and turn to",
+        "relationType": "interacts",
+        "sourceId": "a3c7420d-cea0-4301-820a-7adaf04d646f",
+        "targetId": "e295d246-a50f-4611-8996-01296d18e8b0"
+      },
+      "ea5799f5-4e68-4c4d-8d4a-a794c627a7fd": {
+        "id": "ea5799f5-4e68-4c4d-8d4a-a794c627a7fd",
+        "relationType": "satisfies",
+        "sourceId": "4c14fa54-c190-4c40-9412-92c5367b642b",
+        "targetId": "e2f2c59d-b26b-4b5c-9da8-bfe82f690a43"
+      },
+      "ea687edf-65a6-4bfd-a568-012acf549e84": {
+        "id": "ea687edf-65a6-4bfd-a568-012acf549e84",
+        "relationType": "performed-by",
+        "sourceId": "29666cfe-9001-46f8-bb9c-cf2c9562fe59",
+        "targetId": "26cef1b0-4d73-43fd-8f8a-3fed200d01a7"
+      },
+      "ea8e0c89-a188-4174-8ad7-2859480c5074": {
+        "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
+        "guard": "T. rex, after hunting or by chance (15%), prey closer than 30 m",
+        "id": "ea8e0c89-a188-4174-8ad7-2859480c5074",
+        "label": "Timer ends",
+        "relationType": "transition",
+        "sourceId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "targetId": "b0f214be-91c4-4af9-934a-b067fd7c2b40"
+      },
+      "eb7f00ed-2152-4b18-a7a1-cb7be7badd2d": {
+        "id": "eb7f00ed-2152-4b18-a7a1-cb7be7badd2d",
+        "label": "answers questions in",
+        "relationType": "interacts",
+        "sourceId": "cf3aa02b-3ec5-4ca6-bcec-7a4567edd051",
+        "targetId": "ad922df8-36fc-40f9-a46e-66d86f36b41c"
+      },
+      "ec971953-9b53-494d-bd96-0613d69497a7": {
+        "id": "ec971953-9b53-494d-bd96-0613d69497a7",
+        "label": "poses the bones and spine of",
+        "relationType": "interacts",
+        "sourceId": "e295d246-a50f-4611-8996-01296d18e8b0",
+        "targetId": "e5753c28-6109-48ce-812c-0447ff628001"
+      },
+      "ed6f7b26-dd08-404c-9c50-08222321672f": {
+        "id": "ed6f7b26-dd08-404c-9c50-08222321672f",
+        "quote": "work on the movement and the collisions, sometimes the animals pass through each other",
+        "relationType": "derives",
+        "sourceId": "a908c0f7-18e8-4689-bec4-ee7e6d56404b",
+        "targetId": "4e0f2eb2-10a9-4674-93dd-e063274abe75"
+      },
+      "ef9daa14-b4ab-4857-9f03-efdfabaa0e60": {
+        "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
+        "guard": "water under 60 m away, by chance (8-15%)",
+        "id": "ef9daa14-b4ab-4857-9f03-efdfabaa0e60",
+        "label": "Timer ends",
+        "relationType": "transition",
+        "sourceId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "targetId": "ebcbe80a-8edb-4652-b180-0fbf15b65a96"
+      },
+      "f0517e47-6767-46d1-a614-bb11401e3f49": {
+        "id": "f0517e47-6767-46d1-a614-bb11401e3f49",
+        "label": "asks for the body part at a point of",
+        "relationType": "interacts",
+        "sourceId": "d7cd4185-63b8-44b6-854b-753bb0da65f4",
+        "targetId": "e5753c28-6109-48ce-812c-0447ff628001"
+      },
+      "f0c5d07c-a460-4b7f-b32f-59b3641b75b4": {
+        "id": "f0c5d07c-a460-4b7f-b32f-59b3641b75b4",
+        "quote": "everything in json base64",
+        "relationType": "derives",
+        "sourceId": "1cc96359-14fa-4bbf-a234-dc39848f1c16",
+        "targetId": "bcc48d05-d361-484e-8ab1-cfa10746a9ca"
+      },
+      "f2d330db-78bc-4379-9bd8-2bdd521a6ea4": {
+        "id": "f2d330db-78bc-4379-9bd8-2bdd521a6ea4",
+        "relationType": "constrains",
+        "sourceId": "428eacf9-8de2-4645-8782-e83c433b888f",
+        "targetId": "c9ebe984-5088-4283-a529-b56cac796ab5"
+      },
+      "f323e5bf-60f1-49f2-bc0c-298b57ac30c5": {
+        "id": "f323e5bf-60f1-49f2-bc0c-298b57ac30c5",
+        "relationType": "constrains",
+        "sourceId": "d6f210bf-3206-42aa-a3f6-e09762f36a1a",
+        "targetId": "fc17c6b4-8b91-4273-9903-b94bc03a3a07"
+      },
+      "f555493c-3f91-4e4e-ae94-44d86e2cbe11": {
+        "id": "f555493c-3f91-4e4e-ae94-44d86e2cbe11",
+        "quote": "do not write this down as an adr, use what there is",
+        "relationType": "derives",
+        "sourceId": "1f71c63f-d29f-423d-bd46-255c05f02fa2",
+        "targetId": "49997a4c-604f-4017-873a-dfa94d84d356"
+      },
+      "f60683d0-91f6-4559-a20e-afa4e4202788": {
+        "id": "f60683d0-91f6-4559-a20e-afa4e4202788",
+        "relationType": "presented-by",
+        "sourceId": "c208cdcd-b821-4fc3-853f-1b77bebc8d7b",
+        "targetId": "96f133c9-ac86-454d-8974-0d18813a13d6"
+      },
+      "f65131cc-987b-4c66-8941-ed727c209bf1": {
+        "id": "f65131cc-987b-4c66-8941-ed727c209bf1",
+        "relationType": "constrains",
+        "sourceId": "1789db9e-3166-4014-876e-d27f2a20dc7e",
+        "targetId": "96f133c9-ac86-454d-8974-0d18813a13d6"
+      },
+      "f6b12fb9-1446-41e5-bbd8-bca5ce9809ee": {
+        "id": "f6b12fb9-1446-41e5-bbd8-bca5ce9809ee",
+        "relationType": "verifies",
+        "sourceId": "d2d74072-6fe4-4326-999e-094fed69434f",
+        "targetId": "a908c0f7-18e8-4689-bec4-ee7e6d56404b"
+      },
+      "f7f29081-ea1e-4ba4-bc4a-36c749d954a6": {
+        "id": "f7f29081-ea1e-4ba4-bc4a-36c749d954a6",
+        "relationType": "performed-by",
+        "sourceId": "2b605a3d-215d-415b-a028-9480c94e641f",
+        "targetId": "ad922df8-36fc-40f9-a46e-66d86f36b41c"
+      },
+      "f8b02f98-0680-4b0b-976a-27d2290940a2": {
+        "id": "f8b02f98-0680-4b0b-976a-27d2290940a2",
+        "label": "reads where trunks, logs and stones stand from",
+        "relationType": "interacts",
+        "sourceId": "c9ebe984-5088-4283-a529-b56cac796ab5",
+        "targetId": "e22c645e-2133-4401-b7c7-10c11d9d6616"
+      },
+      "fb65e676-6815-4e2d-a12d-3bacb1568634": {
+        "id": "fb65e676-6815-4e2d-a12d-3bacb1568634",
+        "relationType": "realises",
+        "sourceId": "ed3ea52d-4243-4b00-9586-2cb4acdbd0b5",
+        "targetId": "9155cc06-f221-41b0-a177-5594d6942122"
+      },
+      "fcfa35d2-d06d-4665-a2c6-617eab972138": {
+        "event": "93b57db8-b47e-489d-b745-68d19bd9e7c9",
+        "guard": "not Triceratops, under 45 m from the river, by chance (10-20%)",
+        "id": "fcfa35d2-d06d-4665-a2c6-617eab972138",
+        "label": "Timer ends",
+        "relationType": "transition",
+        "sourceId": "42f67c17-251c-4c1b-a2ab-de5f9106b14b",
+        "targetId": "2c3477bb-4412-4792-af12-9975dbac165e"
+      },
+      "fe101d18-7511-4945-b346-b194f3ae27b0": {
+        "id": "fe101d18-7511-4945-b346-b194f3ae27b0",
+        "quote": "it opens from a link",
+        "relationType": "derives",
+        "sourceId": "b7dd8d09-8461-459d-8425-ffe89daea167",
+        "targetId": "bcc48d05-d361-484e-8ab1-cfa10746a9ca"
+      },
+      "fe492792-5a16-4181-a364-b8a16cd895e8": {
+        "id": "fe492792-5a16-4181-a364-b8a16cd895e8",
+        "relationType": "presented-by",
+        "sourceId": "ff7da8e4-f476-421d-8ead-88d552ddb238",
+        "targetId": "96f133c9-ac86-454d-8974-0d18813a13d6"
+      },
+      "fe7a5580-5675-430b-a696-7e74ee63fd67": {
+        "id": "fe7a5580-5675-430b-a696-7e74ee63fd67",
+        "label": "reads the depth of the water from",
+        "relationType": "interacts",
+        "sourceId": "c9ebe984-5088-4283-a529-b56cac796ab5",
+        "targetId": "421ba4d6-8970-4622-b8ab-e6273d146c40"
+      },
+      "ffee4ac6-9716-4897-9d83-f91fe621d648": {
+        "id": "ffee4ac6-9716-4897-9d83-f91fe621d648",
+        "relationType": "satisfies",
+        "sourceId": "5340cf11-9f9b-4b2b-a47e-477b875046bc",
+        "targetId": "513a3057-bb98-4182-9c8d-dbb436b78c75"
+      }
+    },
+    "sequences": {},
+    "timestamp": 1797252760974
+  }
+]

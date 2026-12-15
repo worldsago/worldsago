@@ -1,0 +1,319 @@
+{
+  "implements": [
+    { "element": "96f133c9-ac86-454d-8974-0d18813a13d6", "name": "Simulator", "paths": ["src", "public"] },
+    { "element": "26cef1b0-4d73-43fd-8f8a-3fed200d01a7", "name": "3D Model Workshop", "paths": ["blender", "tools/packglb.py"] }
+  ],
+  "verifies": [
+    { "element": "3548ed20-ebcb-42a2-8465-9befc1ede8d6", "name": "Triceratops selected", "tests": [
+      "e2e/assay/learn-about-a-species.spec.ts › Learn about a species"
+    ] },
+    { "element": "ea4bcc19-5d29-430d-9997-fb6450abbeb0", "name": "T. rex lips", "tests": [
+      "e2e/assay/check-how-sure-a-t-rex-fact-is.spec.ts › Check how sure a T. rex fact is"
+    ] },
+    { "element": "dc1fabe1-7f92-4ed0-98d9-755eb1c62029", "name": "T. rex sound", "tests": [
+      "e2e/assay/check-how-sure-a-t-rex-fact-is.spec.ts › Check how sure a T. rex fact is"
+    ] },
+    { "element": "3de11b81-030b-44d2-93f1-38d416d17791", "name": "Triceratops sound unknown", "tests": [
+      "e2e/assay/learn-about-a-species.spec.ts › Learn about a species"
+    ] },
+    { "element": "35b17a8e-9496-4295-9596-df9e8d12daeb", "name": "Quiz started", "tests": [
+      "e2e/assay/start-the-quiz.spec.ts › Start the quiz"
+    ] },
+    { "element": "5ae1e39d-7223-4288-accc-2db35cce32cd", "name": "Hour set to 22:00", "tests": [
+      "e2e/assay/set-the-scene.spec.ts › Set the scene"
+    ] },
+    { "element": "d245d226-f70e-4f8f-9eb2-ec295ca71afa", "name": "Static export opened", "tests": [
+      "e2e/loading.spec.ts › Static export opened"
+    ] },
+    { "element": "197e394c-d9d8-49a9-99a6-676267cbb328", "name": "Rendering library blocked", "tests": [
+      "e2e/loading.spec.ts › Rendering library blocked"
+    ] },
+    { "element": "887c5cbc-eea1-41a2-96bf-645c6ecb6d36", "name": "Triceratops model blocked", "tests": [
+      "e2e/loading.spec.ts › Triceratops model blocked"
+    ] },
+    { "element": "d878df98-392a-40c8-9a82-2f7f4370aa40", "name": "Note after behaviour change", "tests": [
+      "e2e/panel.spec.ts › Note after behaviour change"
+    ] },
+    { "element": "d2d74072-6fe4-4326-999e-094fed69434f", "name": "An hour without overlaps", "tests": [
+      "e2e/movement.spec.ts › An hour without overlaps",
+      "e2e/movement.spec.ts › Long tails kept apart"
+    ] },
+    { "element": "c1927923-63e8-4edc-8895-00a7410dd9d3", "name": "Only its own actions", "tests": [
+      "e2e/movement.spec.ts › An hour without overlaps"
+    ] },
+    { "element": "409d0207-c21f-4197-b396-0906ed9c1022", "name": "Ornithomimus swims across", "tests": [
+      "e2e/movement.spec.ts › Ornithomimus swims across"
+    ] },
+    { "element": "af54d418-09fc-4baf-a4f6-d21528c6357f", "name": "Triceratops stops at deep water", "tests": [
+      "e2e/movement.spec.ts › Triceratops stays out of deep water"
+    ] },
+    { "element": "f0d3b466-a5ac-4d27-b665-9eada7a394a9", "name": "Ornithomimus flees", "tests": [
+      "e2e/movement.spec.ts › Ornithomimus flees"
+    ] },
+    { "element": "5abaa2cc-1285-4af8-9f08-5defc03943d1", "name": "Triceratops faces T. rex", "tests": [
+      "e2e/movement.spec.ts › Triceratops faces T. rex"
+    ] },
+    { "element": "46e12051-60d0-4b07-8e1f-fa221c2db8c8", "name": "Resting at 22:00", "tests": [
+      "e2e/movement.spec.ts › Resting at 22:00"
+    ] },
+    { "element": "50ea55ae-5c56-499e-9421-4f0eb163d77f", "name": "Waterfall marked as artistic", "tests": [
+      "e2e/knowledge.spec.ts › Waterfall marked as artistic"
+    ] },
+    { "element": "c57b3568-fe46-4127-b9a1-e0821d77705c", "name": "Every fact marked", "tests": [
+      "e2e/knowledge.spec.ts › Every fact marked",
+      "e2e/knowledge.spec.ts › Colours of the frill",
+      "e2e/knowledge.spec.ts › Answer explained"
+    ] },
+    { "element": "1137f355-f4fb-431e-9765-d2916fada6d1", "name": "Plants without grass", "tests": [
+      "e2e/scene.spec.ts › Plants without grass"
+    ] },
+    { "element": "806da02b-14b4-44c4-a02c-038a5e39b199", "name": "Human asked for without an animal", "tests": [
+      "e2e/knowledge.spec.ts › Human asked for without an animal"
+    ] },
+    { "element": "df598336-01dd-4a2c-ae02-b7264c771c8a", "name": "Mountains, waterfall and sun in sight", "tests": [
+      "e2e/scene.spec.ts › Mountains, waterfall and sun in sight"
+    ] },
+    { "element": "c35e39ba-3ef1-4704-9d65-6da20f0a3156", "name": "Interface in Polish", "tests": [
+      "e2e/knowledge.spec.ts › Interface in Polish"
+    ] },
+    { "element": "3581a4c0-9f9d-42df-826c-d070d47afa8f", "name": "Shadows by day", "tests": [
+      "e2e/scene.spec.ts › Shadows by day"
+    ] },
+    { "element": "15601ad6-ac67-4880-bfe6-d4e42b666f3c", "name": "Young Triceratops selected", "tests": [
+      "e2e/knowledge.spec.ts › Young Triceratops selected",
+      "e2e/scene.spec.ts › Young Triceratops has young horns"
+    ] },
+    { "element": "d0b51f32-2cd5-4f05-931f-1bb8b0b09c9e", "name": "All within reach", "tests": [
+      "e2e/interface.spec.ts › On a phone › All within reach",
+      "e2e/interface.spec.ts › On a computer › All within reach"
+    ] },
+    { "element": "b9dd3f98-527a-4150-bf54-6da36566d779", "name": "Animals of the scene", "tests": [
+      "e2e/scene.spec.ts › Animals of the scene"
+    ] },
+    { "element": "9ba957e9-9810-46ea-a248-2eedfe663f9c", "name": "Answer explained", "tests": [
+      "e2e/knowledge.spec.ts › Answer explained"
+    ] },
+    { "element": "ad13d0df-e7f3-4500-93fd-7417ad9095ec", "name": "Human beside T. rex", "tests": [
+      "e2e/scene.spec.ts › Human beside T. rex"
+    ] },
+    { "element": "9878459c-f666-4162-a462-6fa68b7498fe", "name": "Model from JSON", "tests": [
+      "e2e/loading.spec.ts › Model from JSON"
+    ] },
+    { "element": "64f43445-6937-4fbc-adbe-b58d8fba8cff", "name": "Moonlight at night", "tests": [
+      "e2e/scene.spec.ts › Moonlight at night"
+    ] },
+    { "element": "5583c910-d02e-41ee-8843-af3a826dc61e", "name": "Prorsus credited", "tests": [
+      "e2e/knowledge.spec.ts › Prorsus credited"
+    ] },
+    { "element": "03b43db4-7380-4e0f-b076-3ee529816519", "name": "Prorsus model loaded", "tests": [
+      "e2e/scene.spec.ts › Prorsus model loaded"
+    ] },
+    { "element": "18a03dda-9d95-4a77-817e-a1ba65c93377", "name": "Supporting foot still", "tests": [
+      "e2e/scene.spec.ts › Supporting foot still"
+    ] },
+    { "element": "a1a676d5-6727-4deb-884f-fece9036facc", "name": "Layers respected", "tests": [
+      "e2e/structure.spec.ts › Module boundaries"
+    ] },
+    { "element": "37790bfd-279b-4f9c-953f-59b0ee116206", "name": "Code formatted and typed", "tests": [
+      "e2e/structure.spec.ts › Code formatted and typed"
+    ] },
+    { "element": "c86a51eb-8d44-4a85-b7aa-8dfe8bef0d90", "name": "No WCAG violations found", "tests": [
+      "e2e/interface.spec.ts › On a phone › Accessible",
+      "e2e/interface.spec.ts › On a computer › Accessible",
+      "e2e/scene.spec.ts › Camera from the keyboard",
+      "e2e/weather.spec.ts › Lightning that harms nobody"
+    ] },
+    { "element": "6b2e7ad5-40b8-4c1a-9a71-c66673e4af61", "name": "Start within its limits", "tests": [
+      "e2e/interface.spec.ts › On a phone › Start-up",
+      "e2e/interface.spec.ts › On a computer › Start-up"
+    ] },
+    { "element": "4cd42cb6-5743-41f2-a486-4258152858e8", "name": "Dependencies locked, own server only", "tests": [
+      "e2e/structure.spec.ts › Dependencies pinned and free to use",
+      "e2e/structure.spec.ts › No HTML from text",
+      "e2e/loading.spec.ts › Nothing from other servers"
+    ] },
+    { "element": "52426d08-5c90-4d1d-b7f1-cd50be14444e", "name": "Failures shown", "tests": [
+      "e2e/loading.spec.ts › Rendering library blocked",
+      "e2e/loading.spec.ts › Start-up script blocked",
+      "e2e/loading.spec.ts › Triceratops model blocked",
+      "e2e/loading.spec.ts › Fonts blocked"
+    ] },
+    { "element": "416eea0b-c7c9-491e-8dae-942bcbb7255b", "name": "Known and invented told apart", "tests": [
+      "e2e/knowledge.spec.ts › Every fact marked",
+      "e2e/knowledge.spec.ts › Waterfall marked as artistic"
+    ] },
+    { "element": "66b40fc2-53d8-452c-b5fe-9c3260c40cbd", "name": "Assets only in JSON", "tests": [
+      "e2e/structure.spec.ts › Assets only in JSON",
+      "e2e/loading.spec.ts › Model from JSON"
+    ] },
+    { "element": "d369116c-a739-4527-ae40-1f4e345c4c45", "name": "Runs from plain files", "tests": [
+      "e2e/loading.spec.ts › Static export opened"
+    ] },
+    { "element": "08b14b98-c24f-4a47-8e77-37ee700b35a7", "name": "An hour of life without drawing", "tests": [
+      "e2e/structure.spec.ts › Module boundaries",
+      "e2e/movement.spec.ts › An hour without overlaps"
+    ] },
+    { "element": "037fb770-0059-4bfc-b5a5-9bd9ed7c8c23", "name": "No sky through the land", "tests": [
+      "e2e/scene.spec.ts › No sky through the land"
+    ] },
+    { "element": "297cda54-42a7-46ff-ab63-770a8dc354c8", "name": "Every species on its feet", "tests": [
+      "e2e/scene.spec.ts › Every species on its feet"
+    ] },
+    { "element": "80400cf3-4fad-4822-9e79-25750c8f9d5b", "name": "Panel slides in", "tests": [
+      "e2e/panel.spec.ts › Panel with the turning animal"
+    ] },
+    { "element": "4d8ce49b-9093-43b3-af5d-737baa814596", "name": "Body part clicked", "tests": [
+      "e2e/panel.spec.ts › Body part clicked",
+      "e2e/panel.spec.ts › Back of the frill"
+    ] },
+    { "element": "7eed66e3-0739-4d14-9443-db22ceb96b43", "name": "Full size and back", "tests": [
+      "e2e/panel.spec.ts › Panel at full size"
+    ] },
+    { "element": "fd123f72-f5ef-4aa8-b06c-2cab33f9d03c", "name": "Panel leaves camera still", "tests": [
+      "e2e/panel.spec.ts › Panel leaves the camera still"
+    ] },
+    { "element": "a859c5d7-3181-47d2-a955-93db3c6bdb99", "name": "Animal drawn to scale", "tests": [
+      "e2e/knowledge.spec.ts › Measures as pictures"
+    ] },
+    { "element": "685c3269-04c0-4102-8219-209cb337c608", "name": "Menu behind the logo", "tests": [
+      "e2e/interface.spec.ts › On a phone › Menu behind the logo",
+      "e2e/interface.spec.ts › On a computer › Menu behind the logo"
+    ] },
+    { "element": "45958845-cd67-494f-9cb1-59ec4a4b36e8", "name": "Label of the selected animal", "tests": [
+      "e2e/scene.spec.ts › Label of the selected animal"
+    ] },
+    { "element": "8420e4bf-bbcb-41c6-af65-4f58623c7bc7", "name": "Shadows and mirrored banks", "tests": [
+      "e2e/scene.spec.ts › Light and water as in nature"
+    ] },
+    { "element": "7f9d3f55-9c47-4669-9f31-016030e5dae2", "name": "Cost of a picture", "tests": [
+      "e2e/performance.spec.ts › On a computer › Cost of a picture",
+      "e2e/performance.spec.ts › On a phone › Cost of a picture"
+    ] },
+    { "element": "f6d47ead-3969-42eb-8283-b1a066bfed9b", "name": "Slow device", "tests": [
+      "e2e/performance.spec.ts › Simpler picture on a slow device"
+    ] },
+    { "element": "5f875787-a937-448c-83da-6f8e4e98ef08", "name": "Picture within its budget", "tests": [
+      "e2e/performance.spec.ts › On a computer › Cost of a picture",
+      "e2e/performance.spec.ts › On a phone › Cost of a picture"
+    ] },
+    { "element": "1d51a51d-d7d8-4f7c-a331-058551bc60c5", "name": "Each weather in turn", "tests": [
+      "e2e/weather.spec.ts › Weather chosen in the menu"
+    ] },
+    { "element": "c361bf8c-84e9-4588-82a1-ec8df521a781", "name": "Lightning that harms nobody", "tests": [
+      "e2e/weather.spec.ts › Lightning that harms nobody"
+    ] },
+    { "element": "0afdffa1-076d-4c24-90dc-6f67b0e50e04", "name": "No species named elsewhere", "tests": [
+      "e2e/structure.spec.ts › No species named elsewhere",
+      "e2e/structure.spec.ts › Species complete"
+    ] },
+    { "element": "6b387645-0f3e-4196-b335-f2dc80b24ef2", "name": "Species from the list", "tests": [
+      "e2e/scene.spec.ts › Species from the list"
+    ] },
+    { "element": "9c8c43ae-cd66-4e1d-b880-d66c212b2a7f", "name": "Two-legged model walks", "tests": [
+      "e2e/two-legs.spec.ts › Two-legged model walks"
+    ] },
+    { "element": "5c820f54-521c-46b7-ad50-0a340b97053f", "name": "Scenes apart in time", "tests": [
+      "e2e/structure.spec.ts › Scenes apart in time"
+    ] },
+    { "element": "388e1529-20db-491b-9dd4-7e5bbbd2bdca", "name": "To the Jurassic and back", "tests": [
+      "e2e/time.spec.ts › To the Jurassic and back"
+    ] },
+    { "element": "e7a427ff-fae9-4d11-8804-f2c6f4c24d1a", "name": "Only who lived then", "tests": [
+      "e2e/time.spec.ts › Only who lived then"
+    ] },
+    { "element": "5d21da18-336f-4dfa-8907-ef5088cd07e7", "name": "Nothing 100 million years ago", "tests": [
+      "e2e/time.spec.ts › Nothing 100 million years ago"
+    ] },
+    { "element": "65c21cab-336b-4233-be39-fa0571f98fcf", "name": "Land of the Morrison", "tests": [
+      "e2e/time.spec.ts › Land of the Morrison"
+    ] },
+    { "element": "88cbcd43-b486-4cd9-87b5-342e6d20d033", "name": "Weight over the feet", "tests": [
+      "e2e/two-legs.spec.ts › Weight over the feet"
+    ] },
+    { "element": "fbc17d32-de09-4b33-a2ad-0516de9faa76", "name": "Turns without hurried steps", "tests": [
+      "e2e/two-legs.spec.ts › Turns without hurried steps"
+    ] },
+    { "element": "a815861a-f4bd-4e82-8eb3-1e8c4aa83e5f", "name": "T. rex seen well in panel", "tests": [
+      "e2e/panel.spec.ts › T. rex seen well in panel"
+    ] },
+    { "element": "a67e8621-f3dc-431f-8689-fc3f496e85ff", "name": "Buttons around an Ornithomimus", "tests": [
+      "e2e/interface.spec.ts › On a phone › Buttons around the animal",
+      "e2e/interface.spec.ts › On a computer › Buttons around the animal"
+    ] },
+    { "element": "d7ab9ee7-856a-4c42-8101-1358c257693c", "name": "Told to drink", "tests": [
+      "e2e/movement.spec.ts › Told to drink"
+    ] },
+    { "element": "a5950eb6-406b-437a-a83c-ff183e488d1a", "name": "Impossible actions greyed out", "tests": [
+      "e2e/movement.spec.ts › Impossible actions greyed out"
+    ] },
+    { "element": "9e482785-0668-434c-abc7-733b27ccea36", "name": "Quality chosen or found", "tests": [
+      "e2e/interface.spec.ts › On a phone › Picture quality chosen or found",
+      "e2e/interface.spec.ts › On a computer › Picture quality chosen or found"
+    ] },
+    { "element": "17c1e5b2-3f4c-42f6-acab-0d9326ad20fc", "name": "Triceratops observed", "tests": [
+      "e2e/movement.spec.ts › Triceratops observed"
+    ] },
+    { "element": "dbd59a49-3a95-48a1-83f3-f4045e1ba755", "name": "Brontosaurus at a tree", "tests": [
+      "e2e/movement.spec.ts › Brontosaurus at a tree"
+    ] },
+    { "element": "d00c8f8d-0ce9-4760-be31-e2d69c91c87e", "name": "Every animal drinks", "tests": [
+      "e2e/movement.spec.ts › Every animal drinks"
+    ] },
+    { "element": "61f4d350-7152-4a62-9fa5-030be71b1f6e", "name": "Shadow goes with its animal", "tests": [
+      "e2e/scene.spec.ts › The shadow goes with the animal"
+    ] },
+    { "element": "f299d468-6d21-406e-b0d4-a33f47da7cec", "name": "Far trees keep their leaves", "tests": [
+      "e2e/scene.spec.ts › Far trees keep their leaves"
+    ] },
+    { "element": "e230ef26-5472-43e8-8238-1f991e5eb878", "name": "Added animals in Hell Creek", "tests": [
+      "e2e/scene.spec.ts › Animals of the scene"
+    ] },
+    { "element": "78215d70-6dd0-4b1f-8e66-c58c3d84d70b", "name": "Added animals stand on land", "tests": [
+      "e2e/scene.spec.ts › Added animals stand on land on their own models"
+    ] },
+    { "element": "2a7ee4a5-b185-4696-9bb0-65dbaf88b167", "name": "Models name their licence", "tests": [
+      "e2e/structure.spec.ts › Models name their licence"
+    ] },
+    { "element": "0c73b18e-7064-4bf8-8e69-014eabeeb620", "name": "Menus at their edges", "tests": [
+      "e2e/interface.spec.ts › On a phone › Menus at their edges",
+      "e2e/interface.spec.ts › On a computer › Menus at their edges"
+    ] },
+    { "element": "14acdd56-2855-4396-93ac-847be9bb693e", "name": "One look for every control", "tests": [
+      "e2e/interface.spec.ts › On a phone › One look for every control",
+      "e2e/interface.spec.ts › On a computer › One look for every control"
+    ] },
+    { "element": "77e78444-84a0-4af9-96b8-e06e0c65dd07", "name": "Animal chosen in the menu", "tests": [
+      "e2e/interface.spec.ts › On a phone › Animal chosen in the menu",
+      "e2e/interface.spec.ts › On a computer › Animal chosen in the menu"
+    ] },
+    { "element": "a680a16e-63f8-4a90-9b36-d1b144ebd67e", "name": "Mark while observing", "tests": [
+      "e2e/interface.spec.ts › On a phone › Animal chosen in the menu",
+      "e2e/interface.spec.ts › On a computer › Animal chosen in the menu"
+    ] },
+    { "element": "e49a4e51-9c41-4fbf-8a98-4039a44d5416", "name": "Mark clicked", "tests": [
+      "e2e/interface.spec.ts › On a phone › Animal chosen in the menu",
+      "e2e/interface.spec.ts › On a computer › Animal chosen in the menu"
+    ] },
+    { "element": "0c6aa2b9-2a25-486b-81cb-451d2ed1ed5f", "name": "Human walks beside the animal", "tests": [
+      "e2e/scene.spec.ts › Human walks beside the animal"
+    ] },
+    { "element": "7b00fb8f-8289-47f1-b8eb-e3f714f74a77", "name": "Human swims beside the animal", "tests": [
+      "e2e/scene.spec.ts › Human swims beside the animal"
+    ] },
+    { "element": "92f14b53-c6f6-4ec8-8397-20fb406ec110", "name": "Progress around the logo", "tests": [
+      "e2e/loading.spec.ts › Progress around the logo"
+    ] },
+    { "element": "5cc5ffb0-5797-4a3f-9685-ee6a21a31ad8", "name": "Language changed in the settings", "tests": [
+      "e2e/language.spec.ts › Language changed in the settings"
+    ] },
+    { "element": "7d28b039-49fa-4537-9c3c-71eb09b0b377", "name": "Language of the browser", "tests": [
+      "e2e/language.spec.ts › Language of the browser"
+    ] },
+    { "element": "abf0d9e3-06a3-40a8-a9da-1709c5ec990d", "name": "Every text in every language", "tests": [
+      "e2e/language.spec.ts › Every text in every language"
+    ] },
+    { "element": "c76a76f8-b671-4f50-9929-adfba33e6b8b", "name": "Finer models at higher quality", "tests": [
+      "e2e/loading.spec.ts › Finer models at higher quality"
+    ] }
+  ]
+}

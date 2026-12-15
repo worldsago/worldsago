@@ -1,0 +1,5 @@
+"Accurate Brontosaurus" by hsejira (https://sketchfab.com/hsejira)
+Source: https://sketchfab.com/3d-models/accurate-brontosaurus-2dd780c8c0ce4814bd2c9b6a7e81505e
+License as given on Sketchfab: CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)
+Changes: scaled to 22 m, data and texture compressed, texture tinted, procedural animation.
+Made by blender/pack.py; the result is public/models/brontosaurus.json.

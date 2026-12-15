@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+.DS_Store
+
+# Working material kept on the maker's disk only
+blender/*.blend
+web/
+screens/
+spec/
+.radical/assay/
